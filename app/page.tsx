@@ -12,7 +12,7 @@ import { TrustBand } from "@/components/home/TrustBand";
 import { Newsletter } from "@/components/home/Newsletter";
 
 export const metadata = {
-  title: "EverGreen — Build Your Future, One Property at a Time",
+  title: "Tner — Build Your Future, One Property at a Time",
   description:
     "A boutique real-estate agency. Curated homes and investments in the places worth living — thoughtful design, exceptional quality, prime locations.",
 };

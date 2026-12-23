@@ -5,6 +5,8 @@
 import { PROPERTIES, IMG, type Property } from "./data";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createSupabaseReadClient } from "./supabase/server";
+import { FIXTURE_HOMES, fixturesOn, isFixture } from "./checker/fixtures";
+import { checkedOnOf, getCheck, isHidden, readStore } from "./checker/store";
 
 // Shape rows coming back from Postgres into our Property type.
 // Tolerates gallery/features stored as jsonb arrays or plain text.
@@ -34,7 +36,28 @@ function mapRow(r: Record<string, unknown>): Property {
   };
 }
 
+// What the listing checker knows about a home decides two things for visitors: a home
+// the agent called "not free" is left out, and a home that passed gets its "Checked on" date.
+function withChecks(homes: Property[]): Property[] {
+  const store = readStore();
+  return homes
+    .filter((h) => !isHidden(getCheck(store, h.id)))
+    .map((h) => ({ ...h, checkedOn: checkedOnOf(getCheck(store, h.id)) }));
+}
+
+/** The homes visitors see. */
 export async function getProperties(): Promise<Property[]> {
+  return withChecks(await getAllHomes());
+}
+
+/** Every published home, also the ones hidden as "not free", plus the test homes when
+ *  CHECK_FIXTURES=true. For the admin's listing check only. */
+export async function getAllHomes(): Promise<Property[]> {
+  const homes = await loadHomes();
+  return fixturesOn() ? [...homes, ...FIXTURE_HOMES] : homes;
+}
+
+async function loadHomes(): Promise<Property[]> {
   if (!isSupabaseConfigured()) return PROPERTIES;
   try {
     const sb = createSupabaseReadClient();
@@ -51,6 +74,12 @@ export async function getProperties(): Promise<Property[]> {
 }
 
 export async function getPropertyById(id: number): Promise<Property | null> {
+  const home = await loadHomeById(id);
+  return home ? (withChecks([home])[0] ?? null) : null;
+}
+
+async function loadHomeById(id: number): Promise<Property | null> {
+  if (isFixture(id)) return fixturesOn() ? (FIXTURE_HOMES.find((p) => p.id === id) ?? null) : null;
   const fallback = PROPERTIES.find((p) => p.id === id) ?? null;
   if (!isSupabaseConfigured()) return fallback;
   try {

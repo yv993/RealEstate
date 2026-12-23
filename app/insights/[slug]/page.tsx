@@ -22,10 +22,10 @@ const fmtDate = (iso: string) =>
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const a = getArticle(slug);
-  if (!a) return { title: "Article not found — EverGreen" };
+  if (!a) return { title: "Article not found — Tner" };
   const url = `${SITE_URL}/insights/${a.slug}`;
   return {
-    title: `${a.title} — EverGreen`,
+    title: `${a.title} — Tner`,
     description: a.excerpt,
     alternates: { canonical: url },
     openGraph: { type: "article", title: a.title, description: a.excerpt, url, images: [{ url: sceneUrl(a.scene) }] },
@@ -60,13 +60,13 @@ export default async function ArticlePage({ params }: Params) {
     datePublished: a.date,
     dateModified: a.date,
     author: { "@type": "Person", name: a.author },
-    publisher: { "@type": "Organization", name: "EverGreen" },
+    publisher: { "@type": "Organization", name: "Tner" },
     mainEntityOfPage: `${SITE_URL}/insights/${a.slug}`,
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Nav />
       <article style={{ paddingTop: "calc(var(--header-h) + 32px)", paddingBottom: 80 }}>
         <div className="wrap" style={{ maxWidth: 760 }}>

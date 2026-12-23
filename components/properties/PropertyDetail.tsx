@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, BedDouble, Bath, Maximize, Maximize2, Car, CalendarDays, Home, Check, MapPin, Heart, Share2, CheckCheck } from "lucide-react";
+import { ChevronRight, BedDouble, Bath, Maximize, Maximize2, Car, CalendarDays, Home, Check, MapPin, Heart, Share2, CheckCheck, ShieldCheck } from "lucide-react";
+import { formatDay } from "@/lib/checker/date";
 import { BLUR_DATA_URL } from "@/lib/image";
 import { type Property } from "@/lib/data";
 import { Price } from "../Price";
@@ -184,6 +185,12 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
             <MapPin size={15} />
             {p.location}
           </div>
+          {p.checkedOn && (
+            <div style={dStyles.checked}>
+              <ShieldCheck size={15} aria-hidden />
+              Checked on {formatDay(p.checkedOn)}
+            </div>
+          )}
           <div style={dStyles.price}><Price p={p} /></div>
 
           <div style={dStyles.statGrid}>
@@ -297,6 +304,7 @@ const dStyles: Record<string, CSSProperties> = {
   thumbImg: { width: "100%", height: "100%", objectFit: "cover", display: "block" },
   infoCard: { position: "sticky", top: "calc(var(--header-h) + 24px)", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-card)", padding: 28, boxShadow: "var(--shadow-md)" },
   loc: { display: "flex", alignItems: "center", gap: 6, fontSize: 14, color: "var(--fg2)" },
+  checked: { display: "flex", alignItems: "center", gap: 6, marginTop: 8, fontSize: 13.5, fontWeight: 600, color: "var(--success)" },
   price: { fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em", color: "var(--fg1)", margin: "16px 0 4px" },
   statGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "22px 0 24px", paddingTop: 22, borderTop: "1px solid var(--border)" },
   statCell: { display: "flex", alignItems: "center", gap: 12 },

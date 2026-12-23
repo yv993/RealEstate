@@ -1,4 +1,4 @@
-// EverGreen — sticky site header
+// Tner — sticky site header
 function Nav({ active }) {
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
@@ -21,7 +21,7 @@ function Nav({ active }) {
       <div style={navStyles.inner}>
         <a href="index.html" style={navStyles.logo}>
           <span style={navStyles.mark}><i data-lucide="trees"></i></span>
-          EverGreen
+          Tner
         </a>
         <nav className="evg-navpill" style={navStyles.navPill}>
           {nav.map((n) => (

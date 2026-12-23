@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
-const KEY = "evergreen:compare";
+const KEY = "tner:compare";
 export const COMPARE_MAX = 3;
 
 type CompareCtx = {

@@ -33,7 +33,7 @@ export function AboutStory() {
             A boutique agency built on trust, not noise.
           </h2>
           <p className="lead" style={{ marginTop: 18 }}>
-            EverGreen began in Yerevan with a simple belief: finding a home in Armenia should feel
+            Tner began in Yerevan with a simple belief: finding a home in Armenia should feel
             calm, considered, and personal. We curate a small, exceptional collection of properties
             — across the city and the regions — and guide every client through it with patience.
           </p>

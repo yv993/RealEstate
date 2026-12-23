@@ -1,13 +1,14 @@
 import { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PROPERTIES } from "@/lib/data";
+import { getProperties } from "@/lib/properties";
 import { PropertyCard } from "../PropertyCard";
 import { Reveal } from "../motion/Reveal";
 import { RevealStagger } from "../motion/RevealStagger";
 
-export function PremierHouses() {
-  const list = PROPERTIES.slice(0, 6);
+export async function PremierHouses() {
+  // The same source as the lists, so a home the agent called "not free" leaves this row too.
+  const list = (await getProperties()).slice(0, 6);
   return (
     <section className="section wrap">
       <div style={prStyles.head}>

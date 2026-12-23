@@ -1,4 +1,4 @@
-// EverGreen — shared content data (Armenia edition, EstateDesg styling)
+// Tner — shared content data (Armenia edition, EstateDesg styling)
 export const IMG = (id: string, w?: number) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 900}&q=80`;
 
@@ -22,6 +22,8 @@ export type Property = {
   rentPeriod?: "month";
   lat: number;
   lng: number;
+  /** Date (YYYY-MM-DD) the listing checker last passed this home. Set in lib/properties.ts. */
+  checkedOn?: string;
 };
 
 // A small reusable gallery built from the existing IMG helper.
@@ -308,7 +310,7 @@ export const FAQS = [
 ];
 
 export const TESTIMONIALS = [
-  { quote: "We wanted a home near the Cascade, and EverGreen found it within a week. Calm, precise, and never pushy — buying in central Yerevan felt effortless.",
+  { quote: "We wanted a home near the Cascade, and Tner found it within a week. Calm, precise, and never pushy — buying in central Yerevan felt effortless.",
     name: "Areg Hakobyan", role: "Creative Director", img: IMG("1507003211169-0a1dd7228f2d", 400) },
   { quote: "They understood exactly what we pictured: a quiet house in Dilijan surrounded by forest. The whole process was warm, local, and professional.",
     name: "Anahit Sargsyan", role: "Architect", img: IMG("1494790108377-be9c29b29330", 400) },

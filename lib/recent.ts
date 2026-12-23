@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const KEY = "evergreen:recent";
+const KEY = "tner:recent";
 const MAX = 8;
 
 /** Records a viewed property id (most-recent first, de-duped, capped). */

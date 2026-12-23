@@ -1,4 +1,4 @@
-// EverGreen — PropertyCard
+// Tner — PropertyCard
 function fmtPrice(p) { return "$" + p.toLocaleString("en-US"); }
 
 function HeartIcon({ filled }) {

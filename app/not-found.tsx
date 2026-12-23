@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
-export const metadata = { title: "Page not found — EverGreen" };
+export const metadata = { title: "Page not found — Tner" };
 
 export default function NotFound() {
   return (

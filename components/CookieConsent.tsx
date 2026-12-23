@@ -4,7 +4,7 @@ import { useEffect, useState, CSSProperties } from "react";
 import Link from "next/link";
 import { Cookie, X } from "lucide-react";
 
-const KEY = "evergreen:cookie";
+const KEY = "tner:cookie";
 
 export function CookieConsent() {
   const [show, setShow] = useState(false);

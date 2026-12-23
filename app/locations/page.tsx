@@ -12,7 +12,7 @@ import { SCENES, sceneUrl } from "@/lib/scenes";
 import { BLUR_DATA_URL } from "@/lib/image";
 
 export const metadata = {
-  title: "Neighbourhoods & Regions in Armenia — EverGreen",
+  title: "Neighbourhoods & Regions in Armenia — Tner",
   description: "Explore the areas we cover across Armenia — from central Yerevan to Dilijan, Sevan, Gyumri, and Jermuk.",
 };
 

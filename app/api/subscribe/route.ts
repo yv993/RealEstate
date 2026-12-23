@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   console.log("[api/subscribe] POST start");
   try {
     const ip = getClientIp(request);
-    const rl = rateLimit(`subscribe:${ip}`, 5, 60_000);
+    const rl = await rateLimit(`subscribe:${ip}`, 5, 60_000);
     if (!rl.ok) {
       console.log("[api/subscribe] POST end — rate limited", ip);
       return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429, headers: { "Retry-After": String(rl.retryAfter) } });

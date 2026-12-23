@@ -22,8 +22,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const area = getArea(slug);
-  if (!area) return { title: "Area not found — EverGreen" };
-  const title = `Property in ${area.name}, Armenia — EverGreen`;
+  if (!area) return { title: "Area not found — Tner" };
+  const title = `Property in ${area.name}, Armenia — Tner`;
   return {
     title,
     description: area.guide.slice(0, 155),
@@ -67,7 +67,7 @@ export default async function AreaPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Nav />
       <PageHero eyebrow="Neighbourhood guide" title={area.name} sub={area.short} img={sceneUrl(area.scene)} />
       <div className="section wrap">

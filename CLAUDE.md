@@ -26,8 +26,8 @@ Rule 4: Test before you respond After making any code changes, run the relevant 
 Core Rule Do exactly what is asked. Nothing more, nothing less. If something is unclear, ask before starting.
 
 Design tools
-- design.md is the source of truth for the EverGreen look — its green/bronze accent, light + dark palette, spacing, and type. Always follow it for colors, typography, and layout, and never override its brand colors.
-- ui-ux-pro-max skill: use it to choose refined color palettes, font pairings, spacing, and UX patterns — but keep every choice inside the EverGreen direction set by design.md.
+- design.md is the source of truth for the Tner look — its green/bronze accent, light + dark palette, spacing, and type. Always follow it for colors, typography, and layout, and never override its brand colors.
+- ui-ux-pro-max skill: use it to choose refined color palettes, font pairings, spacing, and UX patterns — but keep every choice inside the Tner direction set by design.md.
 - frontend-design skill: use it for polish and distinctive, non-generic detailing (states, micro-interactions, layout finesse). It may refine how things look and feel, but must never change design.md's brand colors.
 
 How to Respond

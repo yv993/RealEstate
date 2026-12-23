@@ -27,7 +27,7 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
           ))}
 
           <p className="t-meta" style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid var(--border)" }}>
-            Questions? Contact us at <a href="mailto:hello@evergreen.am">hello@evergreen.am</a> or (+374) 10 539 853.
+            Questions? Contact us at <a href="mailto:hello@tner.am">hello@tner.am</a> or (+374) 10 539 853.
           </p>
         </div>
       </div>

@@ -1,23 +1,21 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { checkAdmin } from "@/lib/supabase/admin";
 
 // Called by the admin after creating/editing/deleting a listing, so the public
 // (ISR-cached) pages refresh immediately instead of waiting for the 5-min window.
-// Auth-gated: only a signed-in agency user can trigger it.
+// Auth-gated: only an admin (public.admins) can trigger it.
 export async function POST() {
   console.log("[api/revalidate] POST start");
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
-    console.log("[api/revalidate] POST end — unauthorized");
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // Admin only (security audit 2026-12-11), not just any signed-in account.
+  const admin = await checkAdmin();
+  if (!admin.ok) {
+    console.log("[api/revalidate] POST end — " + admin.reason);
+    return NextResponse.json({ error: admin.reason === "signed-out" ? "Unauthorized" : "Forbidden" }, { status: admin.reason === "signed-out" ? 401 : 403 });
   }
 
   revalidatePath("/");

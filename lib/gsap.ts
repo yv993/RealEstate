@@ -1,4 +1,4 @@
-// EverGreen — GSAP singleton with plugins registered once (client-side only)
+// Tner — GSAP singleton with plugins registered once (client-side only)
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 

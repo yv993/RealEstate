@@ -5,7 +5,7 @@ import { CompareTable } from "@/components/CompareTable";
 import { getProperties } from "@/lib/properties";
 
 export const metadata = {
-  title: "Compare Properties — EverGreen",
+  title: "Compare Properties — Tner",
   description: "Compare your shortlisted homes side by side.",
   robots: { index: false },
 };

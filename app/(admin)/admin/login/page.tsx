@@ -2,7 +2,7 @@
 
 import { useState, CSSProperties } from "react";
 import { useRouter } from "next/navigation";
-import { Trees, Lock, Mail, Loader2 } from "lucide-react";
+import { Home, Lock, Mail, Loader2 } from "lucide-react";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { AdminNotice } from "@/components/admin/AdminNotice";
@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
     <div style={styles.wrap}>
       <form onSubmit={submit} style={styles.card}>
         <span style={styles.mark}>
-          <Trees size={20} />
+          <Home size={20} />
         </span>
         <h1 style={styles.title}>Agency sign in</h1>
         <p className="t-meta" style={{ textAlign: "center", marginBottom: 22 }}>
@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
         <label style={styles.label}>Email</label>
         <div style={styles.inputWrap}>
           <Mail size={17} color="var(--fg2)" style={styles.icon} />
-          <input className="field" style={styles.input} type="email" value={email} placeholder="you@evergreen.com" onChange={(e) => setEmail(e.target.value)} />
+          <input className="field" style={styles.input} type="email" value={email} placeholder="you@tner.com" onChange={(e) => setEmail(e.target.value)} />
         </div>
 
         <label style={styles.label}>Password</label>

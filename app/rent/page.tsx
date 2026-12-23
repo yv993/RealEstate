@@ -6,7 +6,7 @@ import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { getProperties } from "@/lib/properties";
 
 export const metadata = {
-  title: "Homes for Rent in Armenia — EverGreen",
+  title: "Homes for Rent in Armenia — Tner",
   description: "Furnished apartments and houses for rent across Yerevan, Dilijan, Sevan and beyond.",
 };
 

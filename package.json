@@ -1,5 +1,5 @@
 {
-  "name": "evergreen",
+  "name": "tner",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,11 +15,11 @@
     "@types/leaflet": "^1.9.21",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "eslint-config-next": "^15.5.18",
+    "eslint-config-next": "^15.5.31",
     "gsap": "^3.13.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.469.0",
-    "next": "^15.5.18",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-leaflet": "^5.0.0",

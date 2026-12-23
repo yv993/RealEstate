@@ -1,4 +1,4 @@
-// EverGreen — motion utilities (scroll reveal + count-up)
+// Tner — motion utilities (scroll reveal + count-up)
 
 // Adds .in to any .reveal element when it scrolls into view.
 function useRevealObserver(deps) {

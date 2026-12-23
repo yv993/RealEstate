@@ -11,7 +11,7 @@ type FormState = { name: string; email: string; phone: string; interest: string;
 
 const METHODS = [
   { Icon: Phone, h: "Call us", t: "(+374) 10 539 853", s: "Mon–Sat, 9am–7pm" },
-  { Icon: Mail, h: "Email us", t: "hello@evergreen.am", s: "We reply within a day" },
+  { Icon: Mail, h: "Email us", t: "hello@tner.am", s: "We reply within a day" },
   { Icon: MapPin, h: "Visit us", t: "12 Northern Avenue", s: "Yerevan, Armenia" },
 ];
 

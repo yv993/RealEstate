@@ -1,4 +1,4 @@
-// EverGreen — shared content data (EstateDesg styling)
+// Tner — shared content data (EstateDesg styling)
 const IMG = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 900}&q=80`;
 
 const PROPERTIES = [
@@ -36,7 +36,7 @@ const FAQS = [
 const TESTIMONIALS = [
   { quote: "Working with this team was a pleasure. They understood our vision and helped us find a property that exceeded our expectations. We couldn't have done it without them.",
     name: "Sajibur Rahman", role: "Creative Director", img: IMG("1507003211169-0a1dd7228f2d", 400) },
-  { quote: "Calm, precise, and never pushy. EverGreen turned what we feared would be stressful into the easiest decision we've made all year.",
+  { quote: "Calm, precise, and never pushy. Tner turned what we feared would be stressful into the easiest decision we've made all year.",
     name: "Amara Okafor", role: "Architect", img: IMG("1494790108377-be9c29b29330", 400) },
   { quote: "The level of curation is unmatched. Every home they showed us felt hand-picked for how we actually wanted to live.",
     name: "Daniel Mercer", role: "Founder, Northwind", img: IMG("1500648767791-00dcc994a43e", 400) },

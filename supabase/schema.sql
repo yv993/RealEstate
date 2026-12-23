@@ -1,5 +1,5 @@
 -- ============================================================================
--- EverGreen — Database schema (run this in Supabase → SQL Editor)
+-- Tner — Database schema (run this in Supabase → SQL Editor)
 -- ----------------------------------------------------------------------------
 -- Plain-English overview:
 --   * "properties" holds every listing. Visitors can READ only the ones marked

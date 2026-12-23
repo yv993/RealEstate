@@ -6,7 +6,7 @@ import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { getProperties } from "@/lib/properties";
 
 export const metadata = {
-  title: "Property List — EverGreen",
+  title: "Property List — Tner",
   description: "Curated homes and investments — chosen with care, presented with calm.",
 };
 

@@ -1,7 +1,7 @@
 import { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { BedDouble, Bath, MapPin, ArrowUpRight } from "lucide-react";
+import { BedDouble, Bath, MapPin, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { type Property } from "@/lib/data";
 import { BLUR_DATA_URL } from "@/lib/image";
 import { Tilt } from "./motion/Tilt";
@@ -10,6 +10,7 @@ import { FavoriteButton } from "./FavoriteButton";
 import { CompareButton } from "./CompareButton";
 import { Price } from "./Price";
 import { InterestButton } from "./InterestButton";
+import { formatDay } from "@/lib/checker/date";
 
 // Shared component: server-rendered wherever possible. Hover is pure CSS; the only
 // interactive bits are small client islands. Tilt/SpotlightCard are client wrappers.
@@ -73,6 +74,12 @@ export function PropertyCard({ p }: { p: Property }) {
                   {p.location}
                 </span>
               </div>
+              {p.checkedOn && (
+                <div style={pcStyles.checked}>
+                  <ShieldCheck size={14} aria-hidden />
+                  Checked on {formatDay(p.checkedOn)}
+                </div>
+              )}
               <InterestButton id={p.id} />
             </div>
           </article>
@@ -97,4 +104,5 @@ const pcStyles: Record<string, CSSProperties> = {
   priceRow: { display: "flex", alignItems: "center", gap: 12, marginTop: 8, flexWrap: "wrap" },
   price: { fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", color: "var(--fg1)" },
   loc: { display: "flex", alignItems: "center", gap: 4, fontSize: 13, color: "var(--fg2)" },
+  checked: { display: "flex", alignItems: "center", gap: 5, marginTop: 8, fontSize: 12.5, fontWeight: 600, color: "var(--success)" },
 };

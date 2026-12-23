@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
-const KEY = "evergreen:favorites";
+const KEY = "tner:favorites";
 
 type FavoritesCtx = {
   ids: number[];

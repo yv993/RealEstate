@@ -11,7 +11,7 @@ import { SCENES, sceneUrl } from "@/lib/scenes";
 import { BLUR_DATA_URL } from "@/lib/image";
 
 export const metadata = {
-  title: "Insights — The Armenian Property Market — EverGreen",
+  title: "Insights — The Armenian Property Market — Tner",
   description: "Guides and perspective on buying, renting, and investing in property across Armenia.",
 };
 

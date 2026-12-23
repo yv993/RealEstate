@@ -3,12 +3,13 @@
 import { useState, CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Building2, LogOut, Trees } from "lucide-react";
+import { LayoutDashboard, Building2, LogOut, Home, ScanSearch } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const LINKS = [
   { href: "/admin", label: "Leads", Icon: LayoutDashboard },
   { href: "/admin/listings", label: "Listings", Icon: Building2 },
+  { href: "/admin/checks", label: "Listing check", Icon: ScanSearch },
 ];
 
 export function AdminShell({ email, children }: { email: string; children: React.ReactNode }) {
@@ -31,9 +32,9 @@ export function AdminShell({ email, children }: { email: string; children: React
         <div style={styles.inner}>
           <Link href="/" style={styles.logo}>
             <span style={styles.mark}>
-              <Trees size={16} />
+              <Home size={16} />
             </span>
-            EverGreen <span style={{ color: "var(--fg2)", fontWeight: 500, fontSize: 14 }}>Admin</span>
+            Tner <span style={{ color: "var(--fg2)", fontWeight: 500, fontSize: 14 }}>Admin</span>
           </Link>
           <nav style={styles.nav}>
             {LINKS.map(({ href, label, Icon }) => {

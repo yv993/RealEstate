@@ -1,8 +1,8 @@
 import { LegalPage } from "@/components/LegalPage";
 
 export const metadata = {
-  title: "Privacy Policy — EverGreen",
-  description: "How EverGreen collects, uses, and protects your personal data in Armenia.",
+  title: "Privacy Policy — Tner",
+  description: "How Tner collects, uses, and protects your personal data in Armenia.",
 };
 
 export default function PrivacyPage() {
@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="June 2026"
-      intro="This Policy explains how EverGreen collects, uses, and protects your personal data when you use our website or engage our services in Armenia. We aim to keep it plain and honest."
+      intro="This Policy explains how Tner collects, uses, and protects your personal data when you use our website or engage our services in Armenia. We aim to keep it plain and honest."
       sections={[
         {
           heading: "What we collect",
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         {
           heading: "Your rights",
           body: [
-            "Under Armenian data-protection law you may request access to, correction of, or deletion of your personal data. To exercise these rights, email hello@evergreen.am and we'll respond promptly.",
+            "Under Armenian data-protection law you may request access to, correction of, or deletion of your personal data. To exercise these rights, email hello@tner.am and we'll respond promptly.",
           ],
         },
       ]}

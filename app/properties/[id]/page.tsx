@@ -22,8 +22,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   const p = await getPropertyById(Number(id));
-  if (!p) return { title: "Property not found — EverGreen" };
-  const title = `${p.title} — ${p.location} | EverGreen`;
+  if (!p) return { title: "Property not found — Tner" };
+  const title = `${p.title} — ${p.location} | Tner`;
   const description = p.description.slice(0, 155);
   const url = `${SITE_URL}/properties/${p.id}`;
   const ogImage = (p.gallery && p.gallery[0]) || p.img;
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url,
       title,
       description,
-      siteName: "EverGreen",
+      siteName: "Tner",
       images: [{ url: ogImage, width: 1200, height: 630, alt: p.title }],
     },
     twitter: {
@@ -80,7 +80,7 @@ export default async function PropertyDetailPage({ params }: Params) {
   return (
     <>
       {jsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       )}
       <Nav active="Property List" />
       {p ? (

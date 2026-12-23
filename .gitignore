@@ -12,4 +12,6 @@ __pycache__/
 *.pyc
 .seedtmp/
 .imgcheck/
+# The listing checker's local results (laptop demo)
+/.data/
 /.next/analyze

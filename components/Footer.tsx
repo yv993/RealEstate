@@ -4,10 +4,10 @@ import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
 
 const SOCIALS = [
-  { n: "telegram", l: "Telegram", href: "https://t.me/EverGreenArmenia" },
+  { n: "telegram", l: "Telegram", href: "https://t.me/TnerArmenia" },
   { n: "whatsapp", l: "WhatsApp", href: "https://wa.me/37410539853" },
-  { n: "instagram", l: "Instagram", href: "https://instagram.com/evergreen.am" },
-  { n: "youtube", l: "YouTube", href: "https://youtube.com/@evergreenarmenia" },
+  { n: "instagram", l: "Instagram", href: "https://instagram.com/tner.am" },
+  { n: "youtube", l: "YouTube", href: "https://youtube.com/@tnerarmenia" },
 ];
 
 export function Footer() {
@@ -15,9 +15,9 @@ export function Footer() {
     <footer style={ftStyles.foot}>
       <div style={ftStyles.top}>
         <h2 style={ftStyles.bigHead}>
-          Discover Nature&apos;s Wonders
+          Find the Place You&apos;ll
           <br />
-          with <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Expert Guidance</span>
+          Call <span style={{ fontStyle: "italic", color: "var(--accent)" }}>Home</span>
         </h2>
         <div style={ftStyles.contactCol}>
           <div style={ftStyles.cRow}>
@@ -34,7 +34,7 @@ export function Footer() {
           </div>
           <div style={ftStyles.social}>
             {SOCIALS.map((s) => (
-              <a key={s.n} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`EverGreen on ${s.l}`} style={ftStyles.socialLink}>
+              <a key={s.n} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Tner on ${s.l}`} style={ftStyles.socialLink}>
                 <Image src={`https://cdn.simpleicons.org/${s.n}/9A9A98`} width={17} height={17} alt="" unoptimized />
               </a>
             ))}
@@ -50,7 +50,7 @@ export function Footer() {
           <Link href="/rent" style={ftStyles.link}>For Rent</Link>
         </div>
         <Link href="/" style={ftStyles.logo}>
-          EverGreen<span style={ftStyles.dot} />
+          Tner<span style={ftStyles.dot} />
         </Link>
         <div style={ftStyles.navGroup}>
           <Link href="/locations" style={ftStyles.link}>Neighbourhoods</Link>
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
       </div>
       <div style={ftStyles.base}>
-        <span>© 2026 EverGreen. All rights reserved.</span>
+        <span>© 2026 Tner. All rights reserved.</span>
         <span style={{ display: "flex", gap: 24 }}>
           <Link href="/terms" style={ftStyles.baseLink}>Terms &amp; Conditions</Link>
           <Link href="/privacy" style={ftStyles.baseLink}>Privacy Policy</Link>

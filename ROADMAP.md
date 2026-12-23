@@ -1,16 +1,16 @@
-# EverGreen — Build Roadmap (skill-aware, copy-paste into Claude Code)
+# Tner — Build Roadmap (skill-aware, copy-paste into Claude Code)
 
 How to use: paste each command block into Claude Code **one at a time, in order** (A → G).
 Wait for each to finish and test it in the browser before pasting the next. The order keeps
 the site working at every step while applying the design skills without breaking the green
-EverGreen look.
+Tner look.
 
 **Prerequisites for the design skills**
 - These commands reference two skills, `ui-ux-pro-max` and `frontend-design`.
 - `ui-ux-pro-max` needs **Python installed**, and Claude Code must be **restarted** after the
   skill is added so it loads.
 - `design.md` is always the source of truth — the skills refine within it and must never
-  override the EverGreen brand colors.
+  override the Tner brand colors.
 
 > **Status:** A–G have already been implemented in this codebase. Re-running a block is safe —
 > Claude will refine rather than rebuild. Keep the blocks here as the canonical, skill-aware plan.
@@ -20,8 +20,8 @@ EverGreen look.
 ## A — Teach Claude when to use each style guide (do this first)   ✅ done
 ```
 Update CLAUDE.md to add a short "Design tools" section with these rules:
-- design.md is the source of truth for the EverGreen look (green accent, light/dark palette, spacing) — always follow it for colors, type, and layout.
-- Use the ui-ux-pro-max skill to pick refined color palettes, font pairings, spacing, and UX patterns that stay within the EverGreen direction.
+- design.md is the source of truth for the Tner look (green accent, light/dark palette, spacing) — always follow it for colors, type, and layout.
+- Use the ui-ux-pro-max skill to pick refined color palettes, font pairings, spacing, and UX patterns that stay within the Tner direction.
 - Use the frontend-design skill for polish and distinctive, non-generic detailing — but never override design.md's brand colors.
 Keep the section brief and in plain English.
 ```
@@ -32,7 +32,7 @@ Keep the section brief and in plain English.
 ```
 Use the ui-ux-pro-max skill for tasteful copywriting tone. Change all text content to be about Armenia only — do NOT change any image URLs or IMG ids, the photos must stay exactly as they are.
 In lib/data.ts: rewrite every property location to real Armenian places (Yerevan – Kentron, Arabkir, Dilijan, Tsaghkadzor, Sevan, Gyumri, Jermuk, Goris, Ijevan), set realistic USD prices (sales ~$90,000–$600,000; rentals ~$400–$2,500/month), and rewrite each title and description to fit its town. Rewrite STATS labels, FAQS, and TESTIMONIALS with Armenian names and local references.
-Also update hero, value section, map band, CTA banner, and footer (Yerevan address + a +374 phone). Keep the EverGreen brand and green design. Do not touch /public or /project/uploads. Run npm run build and confirm it renders.
+Also update hero, value section, map band, CTA banner, and footer (Yerevan address + a +374 phone). Keep the Tner brand and green design. Do not touch /public or /project/uploads. Run npm run build and confirm it renders.
 ```
 
 ---
@@ -74,7 +74,7 @@ Run npm run build and confirm no layout shift or console errors.
 
 ## G — Final design polish pass with the skills   ✅ done
 ```
-Do a final UI polish pass using frontend-design and ui-ux-pro-max while staying 100% within design.md's EverGreen brand colors. Refine spacing, visual hierarchy, button and card states, empty/loading states, and mobile responsiveness in both light and dark mode. No emoji, no generic gradients. Run npm run build and fix every warning, then list what you changed.
+Do a final UI polish pass using frontend-design and ui-ux-pro-max while staying 100% within design.md's Tner brand colors. Refine spacing, visual hierarchy, button and card states, empty/loading states, and mobile responsiveness in both light and dark mode. No emoji, no generic gradients. Run npm run build and fix every warning, then list what you changed.
 ```
 
 ---

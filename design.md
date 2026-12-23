@@ -1,6 +1,6 @@
-# EverGreen — Design Spec (design.md)
+# Tner — Design Spec (design.md)
 
-The single source of truth for how the EverGreen site looks and moves. Claude must
+The single source of truth for how the Tner site looks and moves. Claude must
 follow this for all UI work. The actual tokens live in `app/globals.css` (CSS
 variables) and `tailwind.config.ts`; this file explains them in plain English.
 

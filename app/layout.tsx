@@ -31,15 +31,15 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "EverGreen — Build Your Future, One Property at a Time",
+  title: "Tner — Build Your Future, One Property at a Time",
   description:
     "A boutique real-estate agency in Armenia. Curated homes and investments in the places worth living.",
   openGraph: {
     type: "website",
-    siteName: "EverGreen",
+    siteName: "Tner",
     locale: "en_US",
     url: SITE_URL,
-    images: [{ url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1200&q=80", width: 1200, height: 800, alt: "EverGreen — real estate in Armenia" }],
+    images: [{ url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1200&q=80", width: 1200, height: 800, alt: "Tner — real estate in Armenia" }],
   },
   twitter: {
     card: "summary_large_image",

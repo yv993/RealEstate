@@ -1,5 +1,5 @@
 -- ============================================================================
--- EverGreen — Seed data: the current listings (Armenia).
+-- Tner — Seed data: the current listings (Armenia).
 -- Run this AFTER schema.sql, in Supabase -> SQL Editor. Safe to re-run.
 -- ============================================================================
 insert into public.properties

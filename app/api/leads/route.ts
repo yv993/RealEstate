@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   console.log("[api/leads] POST start");
   try {
     const ip = getClientIp(request);
-    const rl = rateLimit(`leads:${ip}`, 5, 60_000);
+    const rl = await rateLimit(`leads:${ip}`, 5, 60_000);
     if (!rl.ok) {
       console.log("[api/leads] POST end — rate limited", ip);
       return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429, headers: { "Retry-After": String(rl.retryAfter) } });

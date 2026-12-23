@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, CSSProperties } from "react";
+import { useActionState, useEffect, useState, CSSProperties } from "react";
 import Image from "next/image";
 import { Plus, Pencil, Trash2, Upload, Loader2, X } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { saveListing, deleteListing, type ActionState } from "@/app/(admin)/admin/(protected)/listings/actions";
 
 type Row = {
   id: number;
@@ -37,7 +38,10 @@ export function ListingsManager() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [form, setForm] = useState<FormShape | null>(null);
-  const [saving, setSaving] = useState(false);
+  // Ladder 6: writes go through a Server Action (auth + staff + zod on the server).
+  // The browser client below is used for READS and the photo upload only.
+  const [state, formAction, saving] = useActionState<ActionState, FormData>(saveListing, { ok: false });
+  const fe = (k: string) => (state.ok ? undefined : state.fieldErrors?.[k]?.[0]);
   const [uploading, setUploading] = useState(false);
 
   const load = async () => {
@@ -49,8 +53,15 @@ export function ListingsManager() {
     setLoading(false);
   };
 
-  // Refresh the public ISR-cached pages after a mutation.
-  const revalidatePublic = () => fetch("/api/revalidate", { method: "POST" }).catch(() => {});
+
+  // after a successful save: close the dialog and reload the table
+  useEffect(() => {
+    if (state.ok) {
+      setForm(null);
+      load();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.savedAt]);
 
   useEffect(() => {
     load();
@@ -80,39 +91,11 @@ export function ListingsManager() {
     }
   };
 
-  const save = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form) return;
-    setSaving(true);
-    setError("");
-    const features = form.featuresText.split(",").map((s) => s.trim()).filter(Boolean);
-    const payload = {
-      title: form.title, location: form.location, price: Number(form.price), type: form.type,
-      beds: Number(form.beds), baths: Number(form.baths), area: Number(form.area), badge: form.badge,
-      img: form.img || "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80",
-      description: form.description, gallery: form.img ? [form.img] : [], features,
-      year_built: Number(form.year_built), garage: Number(form.garage), published: form.published,
-    };
-    const res = form.id
-      ? await supabase.from("properties").update(payload).eq("id", form.id)
-      : await supabase.from("properties").insert(payload);
-    if (res.error) setError(res.error.message);
-    else {
-      setForm(null);
-      await load();
-      revalidatePublic();
-    }
-    setSaving(false);
-  };
-
   const remove = async (id: number) => {
     if (!confirm("Delete this listing? This can't be undone.")) return;
-    const { error } = await supabase.from("properties").delete().eq("id", id);
-    if (error) setError(error.message);
-    else {
-      await load();
-      revalidatePublic();
-    }
+    const res = await deleteListing(id);
+    if (!res.ok) setError(res.error ?? "Could not delete the listing.");
+    else await load();
   };
 
   return (
@@ -179,7 +162,9 @@ export function ListingsManager() {
 
       {form && (
         <div style={styles.overlay} onClick={() => !saving && setForm(null)}>
-          <form style={styles.modal} onClick={(e) => e.stopPropagation()} onSubmit={save}>
+          <form style={styles.modal} onClick={(e) => e.stopPropagation()} action={formAction}>
+            {form.id && <input type="hidden" name="id" value={form.id} />}
+            <input type="hidden" name="img" value={form.img} />
             <div style={styles.modalHead}>
               <h2 style={{ fontSize: 20, fontWeight: 600 }}>{form.id ? "Edit listing" : "New listing"}</h2>
               <button type="button" style={styles.close} onClick={() => setForm(null)} aria-label="Close">
@@ -187,46 +172,49 @@ export function ListingsManager() {
               </button>
             </div>
 
+            {!state.ok && state.error && (
+              <div role="alert" style={{ ...styles.errorBox, margin: "16px 24px 0" }}>{state.error}</div>
+            )}
             <div style={styles.formGrid}>
-              <L label="Title" full>
-                <input className="field" style={styles.input} value={form.title} onChange={(e) => set("title", e.target.value)} required />
+              <L label="Title" full error={fe("title")} name="title">
+                <input className="field" style={styles.input} name="title" value={form.title} onChange={(e) => set("title", e.target.value)} required />
               </L>
-              <L label="Location">
-                <input className="field" style={styles.input} value={form.location} onChange={(e) => set("location", e.target.value)} required />
+              <L label="Location" error={fe("location")} name="location">
+                <input className="field" style={styles.input} name="location" value={form.location} onChange={(e) => set("location", e.target.value)} required />
               </L>
-              <L label="Price (USD)">
-                <input className="field" style={styles.input} type="number" value={form.price} onChange={(e) => set("price", Number(e.target.value))} required />
+              <L label="Price (USD)" error={fe("price")} name="price">
+                <input className="field" style={styles.input} type="number" name="price" value={form.price} onChange={(e) => set("price", Number(e.target.value))} required />
               </L>
               <L label="Type">
-                <select className="field" style={styles.input} value={form.type} onChange={(e) => set("type", e.target.value)}>
-                  {["House", "Villa", "Estate"].map((o) => <option key={o}>{o}</option>)}
+                <select className="field" name="type" style={styles.input} value={form.type} onChange={(e) => set("type", e.target.value)}>
+                  {["Apartment", "House", "Villa", "Estate"].map((o) => <option key={o}>{o}</option>)}
                 </select>
               </L>
               <L label="Badge">
-                <select className="field" style={styles.input} value={form.badge} onChange={(e) => set("badge", e.target.value)}>
+                <select className="field" name="badge" style={styles.input} value={form.badge} onChange={(e) => set("badge", e.target.value)}>
                   {["For Sale", "New", "Available"].map((o) => <option key={o}>{o}</option>)}
                 </select>
               </L>
-              <L label="Beds">
-                <input className="field" style={styles.input} type="number" value={form.beds} onChange={(e) => set("beds", Number(e.target.value))} />
+              <L label="Beds" error={fe("beds")} name="beds">
+                <input className="field" style={styles.input} type="number" name="beds" value={form.beds} onChange={(e) => set("beds", Number(e.target.value))} />
               </L>
-              <L label="Baths">
-                <input className="field" style={styles.input} type="number" value={form.baths} onChange={(e) => set("baths", Number(e.target.value))} />
+              <L label="Baths" error={fe("baths")} name="baths">
+                <input className="field" style={styles.input} type="number" name="baths" value={form.baths} onChange={(e) => set("baths", Number(e.target.value))} />
               </L>
-              <L label="Area (m²)">
-                <input className="field" style={styles.input} type="number" value={form.area} onChange={(e) => set("area", Number(e.target.value))} />
+              <L label="Area (m²)" error={fe("area")} name="area">
+                <input className="field" style={styles.input} type="number" name="area" value={form.area} onChange={(e) => set("area", Number(e.target.value))} />
               </L>
-              <L label="Garage">
-                <input className="field" style={styles.input} type="number" value={form.garage} onChange={(e) => set("garage", Number(e.target.value))} />
+              <L label="Garage" error={fe("garage")} name="garage">
+                <input className="field" style={styles.input} type="number" name="garage" value={form.garage} onChange={(e) => set("garage", Number(e.target.value))} />
               </L>
-              <L label="Year built">
-                <input className="field" style={styles.input} type="number" value={form.year_built} onChange={(e) => set("year_built", Number(e.target.value))} />
+              <L label="Year built" error={fe("year_built")} name="year_built">
+                <input className="field" style={styles.input} type="number" name="year_built" value={form.year_built} onChange={(e) => set("year_built", Number(e.target.value))} />
               </L>
               <L label="Description" full>
-                <textarea className="field" style={{ ...styles.input, minHeight: 80, resize: "vertical", fontFamily: "var(--font-sans)" }} value={form.description} onChange={(e) => set("description", e.target.value)} />
+                <textarea className="field" style={{ ...styles.input, minHeight: 80, resize: "vertical", fontFamily: "var(--font-sans)" }} name="description" value={form.description} onChange={(e) => set("description", e.target.value)} />
               </L>
-              <L label="Features (comma separated)" full>
-                <input className="field" style={styles.input} value={form.featuresText} placeholder="Hardwood floors, Private garden" onChange={(e) => set("featuresText", e.target.value)} />
+              <L label="Features (comma separated)" full error={fe("features")} name="features">
+                <input className="field" style={styles.input} name="features" value={form.featuresText} placeholder="Hardwood floors, Private garden" onChange={(e) => set("featuresText", e.target.value)} />
               </L>
               <L label="Main image" full>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
@@ -242,7 +230,7 @@ export function ListingsManager() {
               </L>
               <L label="" full>
                 <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-                  <input type="checkbox" checked={form.published} onChange={(e) => set("published", e.target.checked)} style={{ accentColor: "var(--accent)", width: 16, height: 16 }} />
+                  <input type="checkbox" name="published" checked={form.published} onChange={(e) => set("published", e.target.checked)} style={{ accentColor: "var(--accent)", width: 16, height: 16 }} />
                   <span style={{ fontSize: 14 }}>Published (visible on the public site)</span>
                 </label>
               </L>
@@ -264,11 +252,16 @@ export function ListingsManager() {
   );
 }
 
-function L({ label, full, children }: { label: string; full?: boolean; children: React.ReactNode }) {
+function L({ label, full, error, name, children }: { label: string; full?: boolean; error?: string; name?: string; children: React.ReactNode }) {
   return (
     <label style={{ display: "block", gridColumn: full ? "1 / -1" : "auto" }}>
       {label && <span style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>{label}</span>}
       {children}
+      {error && (
+        <span role="alert" data-field-error={name} style={{ display: "block", marginTop: 6, fontSize: 12.5, color: "#C0392B" }}>
+          {error}
+        </span>
+      )}
     </label>
   );
 }

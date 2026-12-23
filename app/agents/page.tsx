@@ -10,8 +10,8 @@ import { sceneUrl } from "@/lib/scenes";
 import { BLUR_DATA_URL } from "@/lib/image";
 
 export const metadata = {
-  title: "Our Team — EverGreen",
-  description: "Meet the EverGreen advisors — a small Yerevan-based team fluent in Armenian, Russian, and English.",
+  title: "Our Team — Tner",
+  description: "Meet the Tner advisors — a small Yerevan-based team fluent in Armenian, Russian, and English.",
 };
 
 export default function AgentsPage() {

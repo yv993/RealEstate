@@ -3,9 +3,9 @@ import { Footer } from "@/components/Footer";
 import { SignupBody } from "@/components/signup/SignupBody";
 
 export const metadata = {
-  title: "Sign Up — EverGreen",
+  title: "Sign Up — Tner",
   description:
-    "Join EverGreen — save listings, get curated matches, and book private viewings, all in one calm place.",
+    "Join Tner — save listings, get curated matches, and book private viewings, all in one calm place.",
 };
 
 export default function SignupPage() {

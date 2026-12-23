@@ -25,3 +25,24 @@ export const subscribeSchema = z.object({
 
 export type LeadInput = z.infer<typeof leadSchema>;
 export type SubscribeInput = z.infer<typeof subscribeSchema>;
+
+// Ladder 6: the admin "save listing" form, validated on the server.
+const intField = (min: number, max: number, msg: string) => z.coerce.number({ error: msg }).int(msg).min(min, msg).max(max, msg);
+export const listingSchema = z.object({
+  id: z.coerce.number().int().positive().optional(),
+  title: z.string().trim().min(1, "Title is required").max(160),
+  location: z.string().trim().min(1, "Location is required").max(160),
+  price: intField(1, 1_000_000_000, "Price must be a whole number above 0"),
+  type: z.enum(["Apartment", "House", "Villa", "Estate"], { error: "Pick a type" }),
+  badge: z.enum(["For Sale", "New", "Available"], { error: "Pick a badge" }),
+  beds: intField(0, 50, "Beds must be 0 to 50"),
+  baths: intField(0, 50, "Baths must be 0 to 50"),
+  area: intField(0, 100_000, "Area must be 0 to 100,000 m²"),
+  garage: intField(0, 50, "Garage must be 0 to 50"),
+  year_built: intField(0, 2100, "Year must be 0 to 2100"),
+  img: z.union([z.literal(""), z.url({ protocol: /^https?$/, error: "Image must be a web address" })]).default(""),
+  description: z.string().trim().max(5000).default(""),
+  features: z.string().max(2000).default("").transform((s) => s.split(",").map((x) => x.trim()).filter(Boolean)),
+  published: z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean()),
+});
+export type ListingInput = z.infer<typeof listingSchema>;

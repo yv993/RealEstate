@@ -2,9 +2,9 @@ import { Resend } from "resend";
 
 const KEY = process.env.RESEND_API_KEY;
 // Resend's shared sandbox sender works out of the box; set EMAIL_FROM once you
-// verify your own domain in Resend (e.g. "EverGreen <hello@evergreen.am>").
-const FROM = process.env.EMAIL_FROM || "EverGreen <onboarding@resend.dev>";
-const AGENCY = process.env.AGENCY_EMAIL || "hello@evergreen.am";
+// verify your own domain in Resend (e.g. "Tner <hello@tner.am>").
+const FROM = process.env.EMAIL_FROM || "Tner <onboarding@resend.dev>";
+const AGENCY = process.env.AGENCY_EMAIL || "hello@tner.am";
 
 export const emailEnabled = () => Boolean(KEY);
 
@@ -32,10 +32,10 @@ async function send(opts: { to: string; subject: string; html: string; replyTo?:
 
 const shell = (inner: string) =>
   `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1A1A1A">
-    <div style="font-size:22px;font-weight:700;color:#B08D57;margin-bottom:16px">EverGreen</div>
+    <div style="font-size:22px;font-weight:700;color:#B08D57;margin-bottom:16px">Tner</div>
     ${inner}
     <hr style="border:none;border-top:1px solid #EAEAEA;margin:24px 0"/>
-    <div style="font-size:12px;color:#6B6B6B">EverGreen · 12 Northern Avenue, Yerevan, Armenia · (+374) 10 539 853</div>
+    <div style="font-size:12px;color:#6B6B6B">Tner · 12 Northern Avenue, Yerevan, Armenia · (+374) 10 539 853</div>
   </div>`;
 
 export async function notifyLead(lead: { name: string; email: string; phone?: string | null; message: string; property_id?: number | null }) {
@@ -60,7 +60,7 @@ export async function notifyLead(lead: { name: string; email: string; phone?: st
   // 2) Auto-reply to the visitor.
   await send({
     to: lead.email,
-    subject: "We received your message — EverGreen",
+    subject: "We received your message — Tner",
     html: shell(
       `<h2 style="font-size:18px;margin:0 0 12px">Thank you, ${lead.name.split(" ")[0]}.</h2>
        <p style="font-size:14px;line-height:1.6;color:#444">Your message has reached our team and a dedicated advisor will be in touch shortly. In the meantime, feel free to call us at (+374) 10 539 853.</p>`
@@ -76,7 +76,7 @@ export async function notifySubscriber(email: string) {
   });
   await send({
     to: email,
-    subject: "You're subscribed — EverGreen",
+    subject: "You're subscribed — Tner",
     html: shell(
       `<h2 style="font-size:18px;margin:0 0 12px">Welcome aboard.</h2>
        <p style="font-size:14px;line-height:1.6;color:#444">You'll be among the first to hear about new homes across Armenia. No noise — just the good stuff.</p>`

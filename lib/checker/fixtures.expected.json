@@ -1,0 +1,18 @@
+{
+  "note": "The right answers for the test homes in fixtures.ts. 'planted' lists the findings that must appear for a home (a finding counts when its key starts with the text given). A home with an empty list is a good home: any finding on it is a wrong flag.",
+  "homes": {
+    "901": { "what": "good flat", "planted": [] },
+    "902": { "what": "good house", "planted": [] },
+    "903": { "what": "good flat; says '3-room' with 2 bedrooms, which is normal", "planted": [] },
+    "904": { "what": "text says three bedrooms, facts say 2", "planted": ["text:bedrooms"] },
+    "905": { "what": "text says for rent, facts say for sale", "planted": ["text:sale_or_rent"] },
+    "906": { "what": "text says 120 m², facts say 85", "planted": ["text:area"] },
+    "907": { "what": "text says $185,000, facts say $140,000", "planted": ["text:price"] },
+    "908": { "what": "text says detached house, facts say apartment", "planted": ["text:type"] },
+    "909": { "what": "same home as 910", "planted": ["duplicate:910"] },
+    "910": { "what": "same home as 909", "planted": ["duplicate:909"] },
+    "911": { "what": "close to 912 in numbers, but a different home", "planted": [] },
+    "912": { "what": "close to 911 in numbers, but a different home", "planted": [] },
+    "913": { "what": "a sixth-floor flat whose main photo is a villa with a pool and whose gallery has a lake", "planted": ["photo:"] }
+  }
+}

@@ -1,4 +1,4 @@
-// EverGreen — charcoal footer
+// Tner — charcoal footer
 function Footer() {
   React.useEffect(() => { if (window.lucide) window.lucide.createIcons(); });
   const socials = [
@@ -31,7 +31,7 @@ function Footer() {
           <a href="properties.html" style={ftStyles.link}>Properties</a>
           <a href="contact.html" style={ftStyles.link}>Services</a>
         </div>
-        <a href="index.html" style={ftStyles.logo}>EverGreen<span style={ftStyles.dot} /></a>
+        <a href="index.html" style={ftStyles.logo}>Tner<span style={ftStyles.dot} /></a>
         <div style={ftStyles.navGroup}>
           <a href="properties.html" style={ftStyles.link}>Gallery</a>
           <a href="index.html" style={ftStyles.link}>FAQ</a>
@@ -40,7 +40,7 @@ function Footer() {
         </div>
       </div>
       <div style={ftStyles.base}>
-        <span>© 2026 EverGreen. All rights reserved.</span>
+        <span>© 2026 Tner. All rights reserved.</span>
         <span style={{ display: "flex", gap: 24 }}>
           <a href="#" style={ftStyles.baseLink}>Terms & Conditions</a>
           <a href="#" style={ftStyles.baseLink}>Privacy Policy</a>

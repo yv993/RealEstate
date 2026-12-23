@@ -79,7 +79,7 @@ export function SignupBody() {
             <>
               <p className="eyebrow su-anim">Create account</p>
               <h1 className="h-hero su-anim" style={{ fontSize: 38, marginBottom: 10 }}>
-                Join EverGreen
+                Join Tner
               </h1>
               <p className="lead su-anim" style={{ marginBottom: 26 }}>
                 Save listings, get curated matches, and book private viewings — all in one calm place.
@@ -125,7 +125,7 @@ export function SignupBody() {
                 <label style={suStyles.agreeRow}>
                   <input type="checkbox" checked={form.agree} onChange={(e) => set("agree", e.target.checked)} style={{ accentColor: "var(--accent)", width: 16, height: 16, marginTop: 2 }} />
                   <span style={{ fontSize: 13.5, color: "var(--fg2)", lineHeight: 1.5 }}>
-                    I agree to EverGreen&apos;s <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
+                    I agree to Tner&apos;s <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
                   </span>
                 </label>
                 {errors.agree && (

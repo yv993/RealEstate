@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 
 // Listing data is stored in USD internally; we convert to AMD for display only.
 export const USD_TO_AMD = 387;
-const KEY = "evergreen:currency";
+const KEY = "tner:currency";
 
 export type Currency = "USD" | "AMD";
 

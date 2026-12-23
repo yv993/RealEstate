@@ -1,4 +1,4 @@
-# EverGreen — Setup & Deploy Guide
+# Tner — Setup & Deploy Guide
 
 Written for someone who has **never coded**. Follow the parts in order. You can stop
 after Part A and still have a fully working, animated website — the database and
@@ -79,14 +79,14 @@ you manage listings. It's free to start.
 
 ### C1. Put the code on GitHub
 1. Make a free account at **https://github.com**.
-2. Create a **New repository** (e.g. `evergreen`), keep it private if you like.
+2. Create a **New repository** (e.g. `tner`), keep it private if you like.
 3. Follow GitHub's "push an existing folder" instructions, OR use the GitHub Desktop app
    (easier with no coding): open the `realest` folder, commit, and publish.
    *(The `.gitignore` already keeps your secret `.env.local` out of GitHub.)*
 
 ### C2. Import into Vercel
 1. Make a free account at **https://vercel.com** and click **Add New → Project**.
-2. Choose **Import** next to your `evergreen` GitHub repo.
+2. Choose **Import** next to your `tner` GitHub repo.
 3. Vercel auto-detects Next.js — you don't need to change build settings.
 
 ### C3. Add your keys to Vercel
@@ -96,7 +96,7 @@ you manage listings. It's free to start.
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
 2. Click **Deploy**. After ~1–2 minutes you'll get a live web address (e.g.
-   `evergreen.vercel.app`).
+   `tner.vercel.app`).
 
 ### C4. Confirm it works
 1. Open your live address — the site should look exactly like local.
@@ -158,8 +158,8 @@ Vercel → your project → **Settings → Environment Variables**. Add these (t
 2. Add `RESEND_API_KEY` and `AGENCY_EMAIL` in Vercel → Redeploy.
 3. Submit the contact form on your live site — you get an email, and the visitor gets an
    auto-reply. (Without the key, leads still save; emails are just skipped.)
-4. To send from your own domain later: Resend → **Domains** → verify `evergreen.am`, then set
-   `EMAIL_FROM` to e.g. `EverGreen <hello@evergreen.am>`.
+4. To send from your own domain later: Resend → **Domains** → verify `tner.am`, then set
+   `EMAIL_FROM` to e.g. `Tner <hello@tner.am>`.
 
 ## D4. Analytics & error alerts (optional)
 - **Vercel Analytics + Speed Insights**: no keys — open the **Analytics** and **Speed Insights**

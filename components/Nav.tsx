@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, CSSProperties } from "react";
 import Link from "next/link";
-import { Trees, Search, Menu, X, Heart } from "lucide-react";
+import { Home, Search, Menu, X, Heart } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { ThemeToggle } from "./ThemeToggle";
 import { CurrencyToggle } from "./CurrencyToggle";
@@ -59,9 +59,9 @@ export function Nav({ active }: { active?: string }) {
       <div style={navStyles.inner}>
         <Link href="/" style={navStyles.logo}>
           <span style={navStyles.mark}>
-            <Trees size={18} />
+            <Home size={18} />
           </span>
-          EverGreen
+          Tner
         </Link>
         <nav className="evg-navpill" style={navStyles.navPill}>
           {NAV.map((n) => (

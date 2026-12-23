@@ -4,7 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { ContactBody } from "@/components/contact/ContactBody";
 
 export const metadata = {
-  title: "Contact Us — EverGreen",
+  title: "Contact Us — Tner",
   description:
     "Get a consultation. Reach out and we'll guide you, calmly, toward your next home — no pressure, no clutter.",
 };

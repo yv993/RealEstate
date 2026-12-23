@@ -5,8 +5,8 @@ import { SavedList } from "@/components/SavedList";
 import { getProperties } from "@/lib/properties";
 
 export const metadata = {
-  title: "Saved Properties — EverGreen",
-  description: "The homes you've saved across EverGreen.",
+  title: "Saved Properties — Tner",
+  description: "The homes you've saved across Tner.",
   robots: { index: false },
 };
 
