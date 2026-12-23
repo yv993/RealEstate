@@ -67,7 +67,11 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     return { min: Math.floor(min / step) * step, max: Math.ceil(max / step) * step, step };
   }, [all, mode]);
 
+  // A shared link may set only one end (the other is open: -Infinity / Infinity), or an end past
+  // the slider's range. Filter on the price as given; show the handles clamped to the slider.
   const effPrice: [number, number] = price ?? [bounds.min, bounds.max];
+  const clampP = (n: number) => Math.min(Math.max(n, bounds.min), bounds.max);
+  const shownPrice: [number, number] = [clampP(effPrice[0]), clampP(effPrice[1])];
 
   // ---- URL sync: read once on mount, write on change ----------------------
   useEffect(() => {
@@ -78,9 +82,11 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     setF({ loc: sp.get("loc") ?? "", type: sp.get("type") ?? "", beds: sp.get("beds") ?? "", area: sp.get("area") ?? "" });
     if (sp.get("sort")) setSort(sp.get("sort")!);
     if (sp.get("view") === "map") setView("map");
-    const pmin = sp.get("pmin");
-    const pmax = sp.get("pmax");
-    if (pmin && pmax) setPrice([Number(pmin), Number(pmax)]);
+    // Read each price end on its own: links from the home search carry only one ("Under $200k").
+    const num = (v: string | null) => (v !== null && v.trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
+    const pmin = num(sp.get("pmin"));
+    const pmax = num(sp.get("pmax"));
+    if (pmin !== null || pmax !== null) setPrice([pmin ?? -Infinity, pmax ?? Infinity]);
     setHydrated(true);
   }, []);
 
@@ -93,23 +99,22 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     if (f.type) sp.set("type", f.type);
     if (f.beds) sp.set("beds", f.beds);
     if (f.area) sp.set("area", f.area);
-    if (price && price[0] > bounds.min) sp.set("pmin", String(price[0]));
-    if (price && price[1] < bounds.max) sp.set("pmax", String(price[1]));
+    // Keep every set end that is not just the slider's own end (an open end stays out of the link).
+    if (price && Number.isFinite(price[0]) && price[0] !== bounds.min) sp.set("pmin", String(price[0]));
+    if (price && Number.isFinite(price[1]) && price[1] !== bounds.max) sp.set("pmax", String(price[1]));
     if (sort !== "Newest") sp.set("sort", sort);
     if (view !== "list") sp.set("view", view);
     const qs = sp.toString();
     window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
   }, [mode, query, f, price, sort, view, hydrated, bounds]);
 
-  // Reset the price range when the Buy/Rent mode changes (skip the first render).
-  const firstMode = useRef(true);
-  useEffect(() => {
-    if (firstMode.current) {
-      firstMode.current = false;
-      return;
-    }
+  // Reset the price range only when the visitor switches Buy/Rent/All. (An effect on [mode] also
+  // fired when the link's own ?mode= was read on load, and wiped the link's price.)
+  const pickMode = (m: Mode) => {
+    if (m === mode) return;
+    setMode(m);
     setPrice(null);
-  }, [mode]);
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -164,7 +169,7 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     <>
       <div style={catStyles.modeRow}>
         {([{ k: "all", label: "All" }, { k: "buy", label: "Buy" }, { k: "rent", label: "Rent" }] as { k: Mode; label: string }[]).map((m) => (
-          <button key={m.k} onClick={() => setMode(m.k)} style={{ ...catStyles.modeBtn, ...(mode === m.k ? catStyles.modeBtnOn : {}) }}>
+          <button key={m.k} onClick={() => pickMode(m.k)} style={{ ...catStyles.modeBtn, ...(mode === m.k ? catStyles.modeBtnOn : {}) }}>
             {m.label}
           </button>
         ))}
@@ -182,7 +187,7 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
       </div>
 
       <div style={catStyles.priceCard}>
-        <PriceRange min={bounds.min} max={bounds.max} step={bounds.step} value={effPrice} onChange={(v) => setPrice(v)} format={format} />
+        <PriceRange min={bounds.min} max={bounds.max} step={bounds.step} value={shownPrice} onChange={(v) => setPrice(v)} format={format} />
       </div>
 
       <div style={catStyles.toolbar}>
