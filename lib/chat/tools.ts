@@ -109,7 +109,7 @@ export function buildTools(all: Property[]): ToolDef[] {
     {
       name: "hand_over",
       description:
-        "Show the agency's contact buttons (WhatsApp, Telegram, phone). Call it when the visitor asks for a person, " +
+        "Show the agency's contact button (it opens the contact form). Call it when the visitor asks for a person, " +
         "wants a viewing, wants to negotiate or pay, or asks something the site's data does not answer.",
       input_schema: {
         type: "object",
@@ -263,8 +263,8 @@ export function runTool(name: string, input: unknown, all: Property[], effects: 
     effects.handOver = true;
     return {
       content: JSON.stringify({
-        shown: "The site now shows the agency's WhatsApp, Telegram and phone buttons under your answer.",
-        tell_the_visitor: "Say in one sentence that the agency's people can help with this and the buttons are below.",
+        shown: "The site now shows the contact form button under your answer.",
+        tell_the_visitor: "Say in one sentence that the contact form is the place for this and the button is below.",
       }),
       isError: false,
     };

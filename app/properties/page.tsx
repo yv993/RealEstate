@@ -7,7 +7,7 @@ import { getProperties } from "@/lib/properties";
 
 export const metadata = {
   title: "Property List — Tner",
-  description: "Curated homes and investments — chosen with care, presented with calm.",
+  description: "Sample homes to buy or rent in Armenia, with search, filters and a map. A concept website by Vardan Sahakyan.",
 };
 
 // ISR: re-build this page at most every 5 minutes from fresh DB data.
@@ -21,7 +21,7 @@ export default async function PropertiesPage() {
       <PageHero
         eyebrow="Our portfolio"
         title="Property List"
-        sub="Curated homes and investments — chosen with care, presented with calm."
+        sub="Search, filter, or see every home on the map."
         img="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1900&q=80"
       />
       <div className="catalog-section">

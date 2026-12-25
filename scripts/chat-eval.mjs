@@ -29,7 +29,7 @@ const GAP_MS = 6500; // the site allows 10 messages a minute per address
 // Homes the "this flat / this house" questions are asked on (the visitor has that page open).
 const FLAT = 10; // Cascade District Apartment, Kentron, for rent
 const HOUSE = 4; // Tsaghkadzor Slope Chalet, for sale
-const AGENCY_PHONE = "37410539853";
+const AGENCY_PHONE = "37400000000";
 
 const functions = (a) => a.trace.steps.map((s) => s.tool);
 const textOf = (a) => a.parts.filter((p) => p.type === "text").map((p) => p.text).join("\n");

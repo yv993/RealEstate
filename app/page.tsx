@@ -6,15 +6,13 @@ import { StatsBand } from "@/components/home/StatsBand";
 import { MapBand } from "@/components/home/MapBand";
 import { PremierHouses } from "@/components/home/PremierHouses";
 import { Faq } from "@/components/home/Faq";
-import { Testimonials } from "@/components/home/Testimonials";
 import { CtaBanner } from "@/components/home/CtaBanner";
-import { TrustBand } from "@/components/home/TrustBand";
 import { Newsletter } from "@/components/home/Newsletter";
 
 export const metadata = {
   title: "Tner — Build Your Future, One Property at a Time",
   description:
-    "A boutique real-estate agency. Curated homes and investments in the places worth living — thoughtful design, exceptional quality, prime locations.",
+    "Concept website for a real-estate agency in Armenia, by Vardan Sahakyan. Search sample homes to buy or rent in Yerevan, Dilijan, Sevan and Gyumri.",
 };
 
 export default function HomePage() {
@@ -22,13 +20,11 @@ export default function HomePage() {
     <>
       <Nav active="Home" />
       <Hero />
-      <TrustBand />
       <ValueSection />
       <StatsBand />
       <MapBand />
       <PremierHouses />
       <Faq />
-      <Testimonials />
       <Newsletter />
       <CtaBanner />
       <Footer />

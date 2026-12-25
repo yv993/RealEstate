@@ -6,7 +6,7 @@ import { Clock, ChevronRight } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ARTICLES, getArticle, readingMinutes } from "@/lib/insights";
-import { SCENES, sceneUrl } from "@/lib/scenes";
+import { SCENES, sceneOg, sceneUrl } from "@/lib/scenes";
 import { BLUR_DATA_URL } from "@/lib/image";
 import { SITE_URL } from "@/lib/site";
 
@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${a.title} — Tner`,
     description: a.excerpt,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: a.title, description: a.excerpt, url, images: [{ url: sceneUrl(a.scene) }] },
-    twitter: { card: "summary_large_image", title: a.title, description: a.excerpt },
+    openGraph: { type: "article", title: a.title, description: a.excerpt, url, images: [sceneOg(a.scene)] },
+    twitter: { card: "summary_large_image", title: a.title, description: a.excerpt, images: [sceneOg(a.scene)] },
   };
 }
 
@@ -59,8 +59,7 @@ export default async function ArticlePage({ params }: Params) {
     image: sceneUrl(a.scene),
     datePublished: a.date,
     dateModified: a.date,
-    author: { "@type": "Person", name: a.author },
-    publisher: { "@type": "Organization", name: "Tner" },
+    creativeWorkStatus: "Sample article for a concept website",
     mainEntityOfPage: `${SITE_URL}/insights/${a.slug}`,
   };
 
@@ -77,7 +76,7 @@ export default async function ArticlePage({ params }: Params) {
           </nav>
           <h1 className="h-hero" style={{ fontSize: "clamp(30px, 4vw, 44px)", marginBottom: 16 }}>{a.title}</h1>
           <div style={byline}>
-            <span>By {a.author}</span>
+            <span>Sample article, not market advice</span>
             <span style={dot} />
             <span>{fmtDate(a.date)}</span>
             <span style={dot} />

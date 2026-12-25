@@ -49,7 +49,7 @@ export function useToast(): ToastCtx {
   return c ?? { toast: () => {} };
 }
 
-const color = (t: ToastType) => (t === "success" ? "var(--success)" : t === "error" ? "#C0392B" : "var(--accent)");
+const color = (t: ToastType) => (t === "success" ? "var(--success)" : t === "error" ? "var(--danger)" : "var(--accent)");
 const accent = (t: ToastType): CSSProperties => ({ borderLeft: `3px solid ${color(t)}` });
 
 const stack: CSSProperties = { position: "fixed", top: "calc(var(--header-h) + 12px)", right: 20, zIndex: 300, display: "flex", flexDirection: "column", gap: 10, maxWidth: "calc(100vw - 40px)", width: 340, pointerEvents: "none" };

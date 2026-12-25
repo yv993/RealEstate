@@ -23,7 +23,7 @@ export function CtaBanner() {
           Explore a curated selection of homes across Armenia — to buy or rent — that align with
           your vision and goals.
         </Reveal>
-        <Reveal delay={0.2}>
+        <Reveal delay={0.2} style={{ marginTop: 28 }}>
           <Magnetic strength={10}>
             <Link href="/signup" className="btn btn-primary btn-pill btn-lg">
               Get Started

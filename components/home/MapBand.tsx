@@ -14,18 +14,18 @@ export function MapBand() {
           </PointerParallax>
         </Reveal>
         <Reveal delay={0.1} style={mapStyles.textCol} x={30}>
-          <p className="eyebrow">Local expertise</p>
+          <p className="eyebrow">Where to look</p>
           <h2 className="h-section" style={{ fontSize: 32 }}>
             Find Value Across Every Region of Armenia
           </h2>
           <p className="lead" style={{ marginTop: 14 }}>
             From the avenues of central Yerevan to the forests of Dilijan and the shores of Lake
-            Sevan — we know each district and region, and surface the right home in it.
+            Sevan: read a short guide to each place, then see the homes in it.
           </p>
           <div style={{ display: "flex", gap: 12, marginTop: 24, flexWrap: "wrap" }}>
-            <Link href="/properties" className="btn btn-primary btn-pill">
+            <Link href="/properties?view=map" className="btn btn-primary btn-pill">
               <Navigation size={16} />
-              Find Nearest Properties
+              See homes on the map
             </Link>
             <Link href="/locations" className="btn btn-outline btn-pill">
               Browse by neighbourhood

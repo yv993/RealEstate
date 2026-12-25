@@ -1,6 +1,7 @@
 import { CSSProperties } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { CONCEPT_NOTE } from "@/lib/site";
 
 export type LegalSection = { heading: string; body: string[] };
 
@@ -27,7 +28,7 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
           ))}
 
           <p className="t-meta" style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid var(--border)" }}>
-            Questions? Contact us at <a href="mailto:hello@tner.am">hello@tner.am</a> or (+374) 10 539 853.
+            {CONCEPT_NOTE}
           </p>
         </div>
       </div>

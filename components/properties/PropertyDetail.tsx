@@ -158,7 +158,7 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
 
         {/* Info card */}
         <Reveal style={dStyles.infoCard} x={24}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div className="t-label" style={{ color: "var(--accent)" }}>
               {p.type}
             </div>
@@ -215,7 +215,7 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
           <Link href="/agents" style={dStyles.agentBlock}>
             <Image src={agent.img} alt={agent.name} width={48} height={48} style={dStyles.agentImg} />
             <div>
-              <div className="t-label" style={{ color: "var(--fg2)" }}>Your agent</div>
+              <div className="t-label" style={{ color: "var(--fg2)" }}>Your agent (sample)</div>
               <div style={{ fontSize: 15, fontWeight: 600 }}>{agent.name}</div>
               <div className="t-meta" style={{ fontSize: 12.5 }}>{agent.role}</div>
             </div>

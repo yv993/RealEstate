@@ -22,6 +22,7 @@
 
   /* ---- Color: semantic & dark ------------------------------------------ */
   --success:       #3F7D5A;
+  --danger:        #C0392B;  /* form errors */
   --charcoal:      #181818;
   --on-charcoal:   #FFFFFF;
   --on-charcoal-2: #9A9A98;
@@ -97,6 +98,7 @@
   --accent-tint:   rgba(198,160,106,0.14);
 
   --success:       #4F9E72;
+  --danger:        #F1948A;  /* readable on dark surfaces */
   --charcoal:      #0B0F0C;
   --on-charcoal:   #FFFFFF;
   --on-charcoal-2: #A6ABA3;
@@ -277,6 +279,9 @@ a:hover { color: var(--accent-hover); }
 
 /* Cross-page fade (opacity only — safe for position:fixed elements). */
 #main-content:focus { outline: none; }
+/* Blocks that slide in from the side wait 30px outside the window. On a phone that made the whole
+   page wider than the screen. "clip", not "hidden": sticky parts inside keep working. */
+#main-content { overflow-x: clip; }
 .page-fade { animation: pageFade 350ms var(--ease) both; }
 @keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .page-fade { animation: none; } }
@@ -305,6 +310,11 @@ a:hover { color: var(--accent-hover); }
 /* Declutter the header on small screens (these are reachable in the mobile menu). */
 @media (max-width: 600px) {
   .nav-hide-sm { display: none !important; }
+  .nav-inner { padding: 0 20px !important; }
+}
+/* Phone: the slide dots and arrows lay on top of the home type links. Move them under the search card. */
+@media (max-width: 639px) {
+  .hero-controls { top: auto !important; right: 20px !important; bottom: 14px; }
 }
 
 /* Visible keyboard focus on custom search inputs/selects/sliders that reset outline. */
@@ -340,7 +350,7 @@ a:hover { color: var(--accent-hover); }
   .search-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .val-grid { grid-template-columns: 1fr 1fr !important; }
   .val-big { grid-column: 1 / -1 !important; }
-  .map-grid, .faq-layout, .ts-card { grid-template-columns: 1fr !important; }
+  .map-grid, .faq-layout { grid-template-columns: minmax(0, 1fr) !important; }
   .premier-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .faq-left { position: static !important; }
 }
@@ -348,7 +358,6 @@ a:hover { color: var(--accent-hover); }
   .search-grid, .val-grid, .premier-grid, .stat-row { grid-template-columns: 1fr !important; }
   .stat-cell { border-left: none !important; border-top: 1px solid var(--border); padding: 18px 0 !important; }
   .stat-cell:first-child { border-top: none; }
-  .ts-photo { min-height: 240px !important; }
 }
 
 /* ---- About page collapses ---- */
@@ -394,8 +403,8 @@ a:hover { color: var(--accent-hover); }
 
 /* ---- Property detail collapses ---- */
 @media (max-width: 1023px) {
-  .pd-grid { grid-template-columns: 1fr !important; }
-  .pd-lower { grid-template-columns: 1fr !important; }
+  .pd-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .pd-lower { grid-template-columns: minmax(0, 1fr) !important; }
 }
 @media (max-width: 639px) {
   .pd-thumbs { grid-template-columns: repeat(4, 1fr) !important; }
@@ -703,4 +712,13 @@ a:hover { color: var(--accent-hover); }
 @media (prefers-reduced-motion: reduce) {
   .chat-panel { animation: none; }
   .chat-dots i { animation: none; opacity: 0.6; }
+}
+
+/* Map tiles: quiet in light, dark in the dark theme */
+.map-tiles { filter: saturate(0.55); }
+.map-tiles-dark { filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.85) contrast(0.9); }
+
+/* Phone: keep the last footer line clear of the round contact button */
+@media (max-width: 760px) {
+  .foot-base { padding-bottom: 104px !important; }
 }

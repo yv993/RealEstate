@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, ReactNode, CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { User, Mail, Lock, Check, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { User, Mail, Lock, Heart, Info, ArrowUpRight } from "lucide-react";
 import { IMG } from "@/lib/data";
 import { BLUR_DATA_URL } from "@/lib/image";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { ConceptNote } from "../ConceptNote";
 
 type FormState = { name: string; email: string; password: string; agree: boolean };
 
@@ -60,15 +61,15 @@ export function SignupBody() {
       <div style={suStyles.formSide}>
         <div style={suStyles.formInner}>
           {done ? (
-            <div style={suStyles.success}>
+            <div style={suStyles.success} role="status">
               <span style={suStyles.successIcon}>
-                <Check size={30} />
+                <Info size={30} />
               </span>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: 30, margin: "20px 0 8px" }}>
-                Welcome aboard, {form.name.split(" ")[0]}.
+                Thank you, {form.name.trim().split(" ")[0]}.
               </h2>
               <p className="t-meta" style={{ maxWidth: 340, margin: "0 auto" }}>
-                Your account is ready. An advisor will help you start curating your first collection.
+                This is a concept site, so no account was made and nothing you typed was sent or saved. You can still save homes with the heart: they stay in this browser.
               </p>
               <Link href="/properties" className="btn btn-primary btn-pill" style={{ marginTop: 24 }}>
                 Browse properties
@@ -82,43 +83,32 @@ export function SignupBody() {
                 Join Tner
               </h1>
               <p className="lead su-anim" style={{ marginBottom: 26 }}>
-                Save listings, get curated matches, and book private viewings — all in one calm place.
+                Save homes, compare them, and ask for a viewing, all in one calm place.
               </p>
 
-              <div className="su-anim" style={suStyles.socialRow}>
-                {[
-                  { n: "google", l: "Google" },
-                  { n: "apple", l: "Apple" },
-                ].map((s) => (
-                  <button key={s.n} type="button" style={suStyles.socialBtn}>
-                    <Image src={`https://cdn.simpleicons.org/${s.n}/1A1A1A`} width={18} height={18} alt={s.l} unoptimized />
-                    {s.l}
-                  </button>
-                ))}
-              </div>
-              <div className="su-anim" style={suStyles.divider}>
-                <span style={suStyles.dividerLine} />
-                <span style={{ fontSize: 13, color: "var(--fg2)" }}>or sign up with email</span>
-                <span style={suStyles.dividerLine} />
+              <div className="su-anim">
+                <ConceptNote style={{ marginBottom: 22 }}>
+                  Concept site: this form is a sample and makes no account. Please do not type a password you use elsewhere.
+                </ConceptNote>
               </div>
 
               <form onSubmit={submit} noValidate className="su-anim">
                 <Field label="Full name" err={errors.name}>
                   <div style={suStyles.inputWrap}>
                     <User size={17} color="var(--fg2)" style={suStyles.inputIcon} />
-                    <input className="field" style={suStyles.input} value={form.name} placeholder="Your name" onChange={(e) => set("name", e.target.value)} />
+                    <input className="field" style={suStyles.input} name="name" autoComplete="name" value={form.name} placeholder="Your name" onChange={(e) => set("name", e.target.value)} />
                   </div>
                 </Field>
                 <Field label="Email" err={errors.email}>
                   <div style={suStyles.inputWrap}>
                     <Mail size={17} color="var(--fg2)" style={suStyles.inputIcon} />
-                    <input className="field" style={suStyles.input} value={form.email} placeholder="you@email.com" onChange={(e) => set("email", e.target.value)} />
+                    <input className="field" style={suStyles.input} type="email" name="email" autoComplete="email" value={form.email} placeholder="you@email.com" onChange={(e) => set("email", e.target.value)} />
                   </div>
                 </Field>
                 <Field label="Password" err={errors.password}>
                   <div style={suStyles.inputWrap}>
                     <Lock size={17} color="var(--fg2)" style={suStyles.inputIcon} />
-                    <input type="password" className="field" style={suStyles.input} value={form.password} placeholder="At least 6 characters" onChange={(e) => set("password", e.target.value)} />
+                    <input type="password" name="password" autoComplete="off" className="field" style={suStyles.input} value={form.password} placeholder="At least 6 characters" onChange={(e) => set("password", e.target.value)} />
                   </div>
                 </Field>
 
@@ -141,7 +131,7 @@ export function SignupBody() {
               </form>
 
               <p className="su-anim t-meta" style={{ textAlign: "center", marginTop: 20 }}>
-                Already have an account? <Link href="/contact">Contact us</Link>
+                Questions? <Link href="/contact">Contact us</Link>
               </p>
             </>
           )}
@@ -154,14 +144,14 @@ export function SignupBody() {
         <div style={suStyles.asideScrim} />
         <div style={suStyles.asideContent}>
           <span style={suStyles.asideBadge}>
-            <ShieldCheck size={15} />
-            Trusted by 500+ families
+            <Heart size={15} />
+            Saving homes works without an account
           </span>
           <h2 style={suStyles.asideHead}>
             Your next home is closer than you think.
           </h2>
           <p style={suStyles.asideSub}>
-            Join a calm, curated way to buy — no clutter, no pressure, just the right home.
+            A calm way to look: no clutter, no pressure, just the right home.
           </p>
         </div>
       </aside>
@@ -173,18 +163,14 @@ const suStyles: Record<string, CSSProperties> = {
   grid: { display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "calc(100vh - var(--header-h))", maxWidth: "var(--content-max)", margin: "0 auto" },
   formSide: { display: "flex", alignItems: "center", justifyContent: "center", padding: "60px 32px" },
   formInner: { width: "100%", maxWidth: 420 },
-  socialRow: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 },
-  socialBtn: { display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "11px 14px", borderRadius: "var(--radius-btn)", border: "1px solid var(--border)", background: "var(--surface)", fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500, color: "var(--fg1)", cursor: "pointer", transition: "all 200ms var(--ease)" },
-  divider: { display: "flex", alignItems: "center", gap: 14, margin: "4px 0 22px" },
-  dividerLine: { flex: 1, height: 1, background: "var(--border)" },
   fieldLabel: { display: "block", fontSize: 13, fontWeight: 600, color: "var(--fg1)", marginBottom: 7 },
   inputWrap: { position: "relative" },
   inputIcon: { position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", pointerEvents: "none" },
   input: { width: "100%", fontSize: 14.5, paddingLeft: 38 },
   agreeRow: { display: "flex", gap: 10, alignItems: "flex-start", margin: "4px 0 14px", cursor: "pointer" },
-  err: { display: "block", fontSize: 12.5, color: "#C0392B", marginTop: 6 },
+  err: { display: "block", fontSize: 12.5, color: "var(--danger)", marginTop: 6 },
   success: { textAlign: "center", padding: "20px 0" },
-  successIcon: { width: 68, height: 68, borderRadius: 999, background: "var(--success)", color: "#fff", display: "inline-grid", placeItems: "center" },
+  successIcon: { width: 68, height: 68, borderRadius: 999, background: "var(--accent-tint)", color: "var(--accent-hover)", display: "inline-grid", placeItems: "center" },
   aside: { position: "relative", overflow: "hidden", borderRadius: "0 0 0 0" },
   asideImg: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", animation: "kenburns 22s var(--ease) infinite alternate" },
   asideScrim: { position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(15,18,14,0.30), rgba(15,18,14,0.72))" },

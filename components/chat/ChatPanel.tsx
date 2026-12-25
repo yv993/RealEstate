@@ -155,7 +155,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           ]);
         } else if (data?.error === "not_connected") {
           setStatus("off");
-          fail("The adviser is not connected yet.", true);
+          fail("The adviser is switched off in this demo.", true);
         } else {
           fail(data?.message || "The adviser could not answer just now. Please try again.", true);
         }
@@ -214,9 +214,12 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             <span className="chat-chip" aria-hidden>
               <CircleAlert size={18} />
             </span>
-            <p className="chat-off-title">The adviser is not connected yet.</p>
-            <p className="chat-off-text">It cannot answer right now. You can reach the agency&apos;s people directly:</p>
-            <People />
+            <p className="chat-off-title">The adviser is switched off in this demo.</p>
+            <p className="chat-off-text">
+              When it is on, it answers questions about the homes on this site. For now, use the search and
+              filters, or the contact form:
+            </p>
+            <People onNavigate={onCardClick} />
           </div>
         )}
 
@@ -255,7 +258,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
               {m.parts.map((part, i) => (
                 <PartView key={i} part={part} onCardClick={onCardClick} />
               ))}
-              {m.handOver && <People />}
+              {m.handOver && <People onNavigate={onCardClick} />}
             </div>
           );
         })}
@@ -276,13 +279,13 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             <p className="chat-note chat-note-warn" role="status">
               <CircleAlert size={14} aria-hidden /> This chat has reached its limit of {MAX_MESSAGES} messages.
             </p>
-            <People />
+            <People onNavigate={onCardClick} />
           </div>
         )}
 
         {showPeople && (
           <div id="chat-people" className="chat-turn">
-            <People />
+            <People onNavigate={onCardClick} />
           </div>
         )}
       </div>
@@ -305,7 +308,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             rows={1}
             value={draft}
             maxLength={MAX_CHARS + 50}
-            placeholder={status === "off" ? "The adviser is not connected" : atLimit ? "Message limit reached" : "Write your question…"}
+            placeholder={status === "off" ? "The adviser is switched off" : atLimit ? "Message limit reached" : "Write your question…"}
             disabled={!canType}
             aria-invalid={over}
             aria-describedby="chat-hint"
@@ -337,21 +340,16 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
 
 // ── Pieces ────────────────────────────────────────────────────────────────────
 
-function People() {
+function People({ onNavigate }: { onNavigate: () => void }) {
   return (
     <div className="chat-people">
       <p className="chat-people-title">Talk to a person</p>
       <div className="chat-people-row">
         {CONTACT_ACTIONS.map((a) => (
-          <a
-            key={a.label}
-            href={a.href}
-            className="chat-person"
-            {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
+          <Link key={a.label} href={a.href} className="chat-person" onClick={onNavigate}>
             <a.Icon size={16} />
             {a.label}
-          </a>
+          </Link>
         ))}
       </div>
     </div>

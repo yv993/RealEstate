@@ -56,7 +56,7 @@ export function Nav({ active }: { active?: string }) {
         borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
       }}
     >
-      <div style={navStyles.inner}>
+      <div className="nav-inner" style={navStyles.inner}>
         <Link href="/" style={navStyles.logo}>
           <span style={navStyles.mark}>
             <Home size={18} />
@@ -87,14 +87,15 @@ export function Nav({ active }: { active?: string }) {
           <Link href="/properties" aria-label="Search" className="nav-hide-sm" style={navStyles.iconBtn}>
             <Search size={18} />
           </Link>
-          <Link href="/signup" className="btn btn-primary btn-pill">
+          <Link href="/signup" className="btn btn-primary btn-pill nav-hide-sm">
             Sign Up
           </Link>
           <button
             className="evg-burger"
             style={navStyles.burger}
             onClick={() => setOpen(!open)}
-            aria-label="Menu"
+            aria-label={open ? "Close menu" : "Menu"}
+            aria-expanded={open}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>

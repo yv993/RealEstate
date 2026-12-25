@@ -11,7 +11,7 @@ import { BLUR_DATA_URL } from "@/lib/image";
 
 export const metadata = {
   title: "Our Team — Tner",
-  description: "Meet the Tner advisors — a small Yerevan-based team fluent in Armenian, Russian, and English.",
+  description: "Sample team page of Tner, a concept real-estate website. The names are made up and the photos are stock photos.",
 };
 
 export default function AgentsPage() {
@@ -21,7 +21,7 @@ export default function AgentsPage() {
       <PageHero
         eyebrow="The people"
         title="Our Team"
-        sub="A small, dedicated team in Yerevan — fluent in Armenian, Russian, and English."
+        sub="Sample profiles for a concept site: the names are made up and the photos are stock photos."
         img={sceneUrl("city")}
       />
       <div className="section wrap">
@@ -40,14 +40,14 @@ export default function AgentsPage() {
                   ))}
                 </div>
                 <div style={contactRow}>
-                  <a href={`tel:${a.phone.replace(/\s/g, "")}`} style={contactLink} aria-label={`Call ${a.name}`}>
-                    <Phone size={15} />
+                  <span style={contactLink}>
+                    <Phone size={15} aria-hidden />
                     {a.phone}
-                  </a>
-                  <a href={`mailto:${a.email}`} style={contactLink} aria-label={`Email ${a.name}`}>
-                    <Mail size={15} />
+                  </span>
+                  <span style={contactLink}>
+                    <Mail size={15} aria-hidden />
                     {a.email}
-                  </a>
+                  </span>
                 </div>
               </div>
             </div>

@@ -12,7 +12,7 @@ import { BLUR_DATA_URL } from "@/lib/image";
 
 export const metadata = {
   title: "Insights — The Armenian Property Market — Tner",
-  description: "Guides and perspective on buying, renting, and investing in property across Armenia.",
+  description: "Sample articles on buying and renting a home in Armenia, from a concept real-estate website.",
 };
 
 const fmtDate = (iso: string) =>
@@ -25,7 +25,7 @@ export default function InsightsPage() {
       <PageHero
         eyebrow="Insights"
         title="The Armenian Property Market"
-        sub="Practical guides and perspective on buying, renting, and investing across Armenia."
+        sub="Sample articles for a concept site. Please do not take them as market advice."
         img={sceneUrl("mountains")}
       />
       <div className="section wrap">

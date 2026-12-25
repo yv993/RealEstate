@@ -1,12 +1,12 @@
 // Content-Security-Policy allowing exactly what the app needs: Supabase, Unsplash,
-// simpleicons, Google Fonts, CARTO/OSM map tiles, and Vercel analytics. Uses
+// simpleicons, Google Fonts, OpenStreetMap map tiles, and Vercel analytics. Uses
 // 'unsafe-inline' for scripts because Next ships a small inline theme script and
 // hydration without a nonce pipeline.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://images.unsplash.com https://cdn.simpleicons.org https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://*.supabase.co",
+  "img-src 'self' data: blob: https://images.unsplash.com https://cdn.simpleicons.org https://tile.openstreetmap.org https://*.supabase.co",
   "font-src 'self' https://fonts.gstatic.com",
   "connect-src 'self' https://*.supabase.co https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.ingest.sentry.io",
   "worker-src 'self' blob:",

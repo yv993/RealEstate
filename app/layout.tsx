@@ -14,6 +14,7 @@ import { CompareProvider } from "@/lib/compare";
 import { CurrencyProvider } from "@/lib/currency";
 import { ToastProvider } from "@/lib/toast";
 import { SITE_URL } from "@/lib/site";
+import { sceneOg } from "@/lib/scenes";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -33,17 +34,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Tner — Build Your Future, One Property at a Time",
   description:
-    "A boutique real-estate agency in Armenia. Curated homes and investments in the places worth living.",
+    "Concept website for a real-estate agency in Armenia, by Vardan Sahakyan. Search sample homes to buy or rent in Yerevan, Dilijan, Sevan and Gyumri.",
   openGraph: {
     type: "website",
     siteName: "Tner",
     locale: "en_US",
-    url: SITE_URL,
-    images: [{ url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1200&q=80", width: 1200, height: 800, alt: "Tner — real estate in Armenia" }],
+    url: "./", // the page's own address, not the home page's
+    images: [sceneOg("villa")],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1200&q=80"],
+    images: [sceneOg("villa")],
   },
 };
 

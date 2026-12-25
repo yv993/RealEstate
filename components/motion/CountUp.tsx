@@ -17,6 +17,7 @@ export function CountUp({ end, suffix = "", duration = 1.8 }: CountUpProps) {
       el.textContent = end.toLocaleString("en-US") + suffix;
       return;
     }
+    el.textContent = "0" + suffix;
     const obj = { v: 0 };
     const ctx = gsap.context(() => {
       gsap.to(obj, {
@@ -32,5 +33,6 @@ export function CountUp({ end, suffix = "", duration = 1.8 }: CountUpProps) {
     return () => ctx.revert();
   }, [end, suffix, duration]);
 
-  return <span ref={ref}>0{suffix}</span>;
+  // The page's HTML carries the real number (search engines, no JavaScript); the count starts at 0 on screen.
+  return <span ref={ref}>{end.toLocaleString("en-US") + suffix}</span>;
 }

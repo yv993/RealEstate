@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, CSSProperties } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, Headset, Sparkles } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/gsap";
@@ -67,17 +68,17 @@ export function FloatingContact() {
           </button>
         )}
         {CONTACT_ACTIONS.map((a, i) => (
-          <a
+          <Link
             key={a.label}
             href={a.href}
+            onClick={() => setOpen(false)}
             aria-label={a.label}
             title={a.label}
-            {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             style={{ ...action, ...reveal(CONTACT_ACTIONS.length - 1 - i) }}
             tabIndex={open ? 0 : -1}
           >
             <a.Icon size={20} />
-          </a>
+          </Link>
         ))}
       </div>
       <button

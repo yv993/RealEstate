@@ -1,7 +1,7 @@
 import { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { BedDouble, Bath, MapPin, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { BedDouble, Bath, Maximize, MapPin, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { type Property } from "@/lib/data";
 import { BLUR_DATA_URL } from "@/lib/image";
 import { Tilt } from "./motion/Tilt";
@@ -22,16 +22,11 @@ export function PropertyCard({ p }: { p: Property }) {
       ? { background: "var(--surface)", color: "var(--fg1)", border: "1px solid var(--border)" }
       : {};
 
-  // Freshness tag — deterministic "days on market" so it's stable across renders.
-  const isNew = p.badge === "New";
-  const daysOnMarket = ((p.id * 13) % 55) + 2;
-  const freshness = isNew ? "New this week" : `${daysOnMarket} days on market`;
-
   return (
     <SpotlightCard>
       <Tilt max={5} scale={1.015}>
         <Link href={`/properties/${p.id}`} className="pcard" style={{ textDecoration: "none" }}>
-          <article className="pcard-article" style={pcStyles.card}>
+          <div className="pcard-article" style={pcStyles.card}>
             <div style={pcStyles.media}>
               <Image
                 src={p.img}
@@ -63,8 +58,11 @@ export function PropertyCard({ p }: { p: Property }) {
                     <Bath size={16} />
                     {p.baths} Ba
                   </span>
+                  <span style={pcStyles.meta}>
+                    <Maximize size={15} />
+                    {p.area} m²
+                  </span>
                 </div>
-                <span style={{ ...pcStyles.fresh, ...(isNew ? pcStyles.freshNew : {}) }}>{freshness}</span>
               </div>
               <div style={pcStyles.title}>{p.title}</div>
               <div style={pcStyles.priceRow}>
@@ -82,7 +80,7 @@ export function PropertyCard({ p }: { p: Property }) {
               )}
               <InterestButton id={p.id} />
             </div>
-          </article>
+          </div>
         </Link>
       </Tilt>
     </SpotlightCard>
@@ -96,8 +94,6 @@ const pcStyles: Record<string, CSSProperties> = {
   viewCue: { position: "absolute", right: 14, bottom: 14, width: 36, height: 36, borderRadius: 999, background: "var(--accent)", color: "#fff", display: "grid", placeItems: "center", pointerEvents: "none" },
   body: { padding: 18 },
   topRow: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 10 },
-  fresh: { fontSize: 11.5, fontWeight: 600, color: "var(--fg2)", whiteSpace: "nowrap" },
-  freshNew: { color: "var(--accent-hover)" },
   metaRow: { display: "flex", gap: 18 },
   meta: { display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--fg2)" },
   title: { fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--fg1)" },

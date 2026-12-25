@@ -22,7 +22,7 @@ function FaqItem({
   const bodyRef = useRef<HTMLDivElement>(null);
   return (
     <div style={{ ...faqStyles.item, ...(open ? faqStyles.itemOpen : {}) }}>
-      <button style={faqStyles.q} onClick={onToggle}>
+      <button style={faqStyles.q} onClick={onToggle} aria-expanded={open}>
         <span style={{ fontWeight: open ? 600 : 500, fontSize: 16 }}>{item.q}</span>
         <span style={{ ...faqStyles.chev, transform: open ? "rotate(180deg)" : "none" }}>
           <ChevronDown size={18} />
@@ -59,8 +59,7 @@ export function Faq() {
             Frequently asked questions
           </h2>
           <p className="lead" style={{ marginTop: 14 }}>
-            Our experts guide you in making informed investment decisions based on market insight —
-            residential, commercial, and luxury properties tailored to your goals and budget.
+            Short answers about finding, viewing and buying a home in Armenia.
           </p>
           <Link href="/contact" className="btn btn-outline btn-pill" style={{ marginTop: 22 }}>
             Ask a question

@@ -5,7 +5,7 @@ import { SignupBody } from "@/components/signup/SignupBody";
 export const metadata = {
   title: "Sign Up — Tner",
   description:
-    "Join Tner — save listings, get curated matches, and book private viewings, all in one calm place.",
+    "The sample sign-up page of Tner, a concept real-estate website by Vardan Sahakyan. No account is created.",
 };
 
 export default function SignupPage() {

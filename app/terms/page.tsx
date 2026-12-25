@@ -2,58 +2,39 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata = {
   title: "Terms & Conditions — Tner",
-  description: "The terms governing your use of the Tner website and services in Armenia.",
+  description: "What this concept website is, and what it is not.",
 };
 
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      updated="June 2026"
-      intro="These Terms govern your use of the Tner website and the property advisory services we provide in Armenia. By using our site or engaging our team, you agree to these Terms."
+      updated="December 2026"
+      intro="Tner is a concept project. It shows how a real-estate agency's website can look and work. It is not a business, and nothing here is an offer."
       sections={[
         {
           heading: "About Tner",
           body: [
-            "Tner is a boutique real-estate advisory based in Yerevan, Armenia, assisting clients with buying, selling, and renting residential property across the country.",
-            "Our registered office is 12 Northern Avenue, Yerevan 0001, Armenia. You can reach us at hello@tner.am.",
+            "Tner is an invented agency, designed and built by Vardan Sahakyan as an example of his work. It is not a registered company and it does not buy, sell, rent or advise on property.",
           ],
         },
         {
-          heading: "Property information",
+          heading: "Homes, prices and people",
           body: [
-            "Listings, prices, dimensions, and images are provided for general guidance and may change without notice. While we take care to keep details accurate, we do not warrant that every listing is current, error-free, or available at the time of enquiry.",
-            "Prices shown in Armenian Dram (AMD) are converted from USD at an indicative rate for display only; the binding price is agreed in writing for each transaction.",
+            "The homes, their prices, sizes and descriptions are made up. So are the names in the team. The photos are stock photos from Unsplash and do not show the homes or places described. Any likeness to a real listing, person or company is by chance.",
+            "Prices in Armenian drams are worked out from US dollars at a fixed sample rate, for display only.",
           ],
         },
         {
-          heading: "Enquiries and viewings",
+          heading: "Forms and viewings",
           body: [
-            "When you submit an enquiry, viewing, or tour request, you authorise us to contact you about that property and related services. Requested dates and times are preferences, not confirmed bookings, until an advisor confirms them.",
+            "You can try the contact form, the viewing request and the sign-up form. No agent will answer, no viewing will be booked and no account will be made.",
           ],
         },
         {
-          heading: "Your account",
+          heading: "Calculator and articles",
           body: [
-            "If you create an account, you are responsible for keeping your credentials secure and for activity under your account. You agree to provide accurate information and to use the site lawfully.",
-          ],
-        },
-        {
-          heading: "Intellectual property",
-          body: [
-            "The Tner name, brand, site design, and original content are owned by Tner and may not be copied or reused without permission. Property photography may be licensed from third parties and is used for illustration.",
-          ],
-        },
-        {
-          heading: "Limitation of liability",
-          body: [
-            "To the extent permitted by Armenian law, Tner is not liable for indirect or consequential losses arising from use of the site. Nothing in these Terms limits liability that cannot be limited by law.",
-          ],
-        },
-        {
-          heading: "Governing law",
-          body: [
-            "These Terms are governed by the laws of the Republic of Armenia, and any disputes will be subject to the jurisdiction of the courts of Yerevan.",
+            "The mortgage calculator and the articles are samples. Please do not use them to make a financial or legal decision.",
           ],
         },
       ]}

@@ -20,8 +20,8 @@ export async function PremierHouses() {
             Explore our premier houses
           </Reveal>
           <Reveal as="p" className="lead" style={{ marginTop: 12 }} delay={0.1}>
-            Each listing offers unique features, exceptional quality, and prime locations — ensuring
-            an exclusive living experience.
+            Six of the sample homes. Open one for photos, the map, a mortgage calculator and a
+            viewing request.
           </Reveal>
         </div>
         <Reveal delay={0.1} style={{ flexShrink: 0 }}>

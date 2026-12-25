@@ -6,7 +6,7 @@ import { AboutStory, Values, AboutStats, Team } from "@/components/about/AboutSe
 export const metadata = {
   title: "About Us — Tner",
   description:
-    "A boutique real-estate agency built on trust, not noise. Meet the small team behind Tner's curated approach to buying a home.",
+    "About Tner, a concept real-estate website by Vardan Sahakyan. The agency, its team and its homes are made up.",
 };
 
 export default function AboutPage() {

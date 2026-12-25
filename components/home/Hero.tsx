@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Home, Tag, MapPin, BedDouble, ChevronDown, Search, ArrowLeft, ArrowRight } from "lucide-react";
 import { PROPERTIES } from "@/lib/data";
@@ -12,7 +13,7 @@ import { useIsomorphicLayoutEffect } from "../motion/useIsoLayoutEffect";
 import { Magnetic } from "../motion/Magnetic";
 import { PointerParallax } from "../motion/PointerParallax";
 
-// Armenia scenery: Ararat-like peak, Lake Sevan, highland valley, Dilijan forest.
+// Stock scenery that stands in for Armenia: a snowy peak, a lake, a valley, a forest.
 const SLIDES: { src: string; alt: string }[] = [
   { src: sceneUrl("araratPeak"), alt: SCENES.araratPeak.alt },
   { src: sceneUrl("lakeSevan"), alt: SCENES.lakeSevan.alt },
@@ -65,7 +66,7 @@ function HeroSlideshow() {
         ))}
       </PointerParallax>
       <div style={ssStyles.scrim} />
-      <div style={ssStyles.controls}>
+      <div className="hero-controls" style={ssStyles.controls}>
         <div style={ssStyles.dots}>
           {SLIDES.map((_, i) => (
             <button
@@ -111,9 +112,9 @@ export function Hero() {
       <div className="wrap" style={heroStyles.content}>
         <div style={heroStyles.chips}>
           {["Apartment", "House", "Villa"].map((c, i) => (
-            <span key={c} className="hero-chip" style={{ ...heroStyles.chip, ...(i === 0 ? heroStyles.chipOn : {}) }}>
+            <Link key={c} href={`/properties?type=${c}`} className="hero-chip" style={{ ...heroStyles.chip, ...(i === 0 ? heroStyles.chipOn : {}) }}>
               {c}
-            </span>
+            </Link>
           ))}
         </div>
         <h1 className="h-hero hero-title" style={heroStyles.title}>
@@ -252,7 +253,7 @@ const heroStyles: Record<string, CSSProperties> = {
   content: { position: "relative", zIndex: 2 },
   chips: { display: "flex", gap: 10, marginBottom: 22 },
   chip: { padding: "7px 16px", borderRadius: 999, fontSize: 13, fontWeight: 500, color: "#fff", background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)", backdropFilter: "blur(6px)" },
-  chipOn: { background: "#fff", color: "var(--fg1)" },
+  chipOn: { background: "#fff", color: "#1A1A1A" },
   title: { color: "#fff", fontSize: "clamp(40px, 5.4vw, 62px)", maxWidth: 760 },
   sub: { color: "rgba(255,255,255,0.86)", fontSize: 16.5, lineHeight: 1.6, maxWidth: 540, marginTop: 18 },
 };

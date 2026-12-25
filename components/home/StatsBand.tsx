@@ -1,20 +1,22 @@
 import { CSSProperties } from "react";
-import { STATS } from "@/lib/data";
+import { homeStats } from "@/lib/data";
+import { getProperties } from "@/lib/properties";
 import { CountUp } from "../motion/CountUp";
 import { RevealStagger } from "../motion/RevealStagger";
 
-export function StatsBand() {
+export async function StatsBand() {
+  const stats = homeStats(await getProperties());
   return (
     <section style={statStyles.band}>
       <RevealStagger className="wrap stat-row" style={statStyles.row} y={20} stagger={0.1}>
-        {STATS.map((s, i) => (
+        {stats.map((s, i) => (
           <div
             key={s.label}
             className="stat-cell"
             style={{ ...statStyles.cell, borderLeft: i ? "1px solid var(--border)" : "none" }}
           >
             <div style={statStyles.num}>
-              <CountUp end={s.value} suffix={s.suffix} />
+              <CountUp end={s.value} />
             </div>
             <div className="t-meta">{s.label}</div>
           </div>

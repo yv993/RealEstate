@@ -239,7 +239,7 @@ const RAW: Omit<Property, "lat" | "lng">[] = [
     features: ["Historic Kumayri district", "Renovated interior", "High ceilings", "Furnished", "Central location", "Great value"],
   },
   {
-    id: 19, listingType: "sale", price: 470000, title: "Harsnaqar Lakeview Villa", location: "Sevan",
+    id: 19, listingType: "sale", price: 470000, title: "Sevan Bay Villa", location: "Sevan",
     type: "Villa", beds: 5, baths: 3, area: 360, badge: "Available", img: IMG("1560185007-cde436f6a4d0"),
     yearBuilt: 2020, garage: 2,
     description:
@@ -258,7 +258,7 @@ const RAW: Omit<Property, "lat" | "lng">[] = [
   },
 ];
 
-// Real Armenian coordinates per listing (lat, lng).
+// Approximate town or district coordinates for the sample listings (lat, lng).
 const COORDS: Record<number, { lat: number; lng: number }> = {
   1: { lat: 40.1792, lng: 44.5152 }, // Yerevan – Kentron
   2: { lat: 40.207, lng: 44.49 }, // Yerevan – Arabkir
@@ -289,31 +289,28 @@ export const PROPERTIES: Property[] = RAW.map((p) => ({
   gallery: buildGallery(p),
 }));
 
-export const STATS = [
-  { value: 100, suffix: "%", label: "Satisfied clients" },
-  { value: 500, suffix: "+", label: "Homes sold across Armenia" },
-  { value: 30, suffix: "+", label: "Cities & regions" },
-  { value: 1500, suffix: "+", label: "Positive reviews" },
-];
+/** "Yerevan – Kentron" and "Yerevan – Nork" are one town. */
+const townOf = (location: string) => location.split("–")[0].trim();
+
+/** Numbers for the stat bands, counted from the homes on the site. Nothing here is a claim. */
+export function homeStats(homes: Pick<Property, "location" | "listingType">[]) {
+  return [
+    { value: homes.length, label: "Sample homes" },
+    { value: new Set(homes.map((h) => townOf(h.location))).size, label: "Towns & cities" },
+    { value: homes.filter((h) => h.listingType === "sale").length, label: "Homes to buy" },
+    { value: homes.filter((h) => h.listingType === "rent").length, label: "Homes to rent" },
+  ];
+}
 
 export const FAQS = [
   { q: "What types of properties do you offer?",
-    a: "We focus on homes across Armenia — apartments in central Yerevan, family houses in Arabkir and Nork, and getaways in Dilijan, Tsaghkadzor, and by Lake Sevan. Listings span a wide range of budgets, for both buying and renting." },
+    a: "We focus on homes across Armenia — apartments in central Yerevan, family houses in Arabkir and Nork, and getaways in Dilijan, Tsaghkadzor, and by Lake Sevan. You can buy or rent, on a wide range of budgets." },
   { q: "How do I know if a property is a good investment?",
-    a: "Our advisors share local market data for each district and region — from Kentron to Gyumri — so you can weigh value, demand, and long-term appreciation with confidence rather than guesswork." },
+    a: "Compare it with similar homes in the same place: price, area, year built and condition. Save the ones you like, put them side by side with Compare, and use the mortgage calculator on each home's page to see the monthly cost." },
   { q: "Do I need a real estate agent in Armenia?",
-    a: "Not at all — our Yerevan-based team represents you end to end, from the first viewing to the notary, at no extra cost on listed properties." },
+    a: "No, you can buy or sell on your own. An agent helps with finding homes, viewings, price talks and the paperwork. Ask about the fee before you start." },
   { q: "What's the process for buying a property?",
-    a: "Discovery, viewing, agreement, and registration at the State Committee of the Real Property Cadastre. We manage each stage and keep you informed throughout with a single dedicated point of contact." },
+    a: "Search, viewing, a written agreement, then registration of the sale at the Cadastre Committee. Check the seller's ownership papers before you sign or pay anything." },
   { q: "Can I tour a property before deciding?",
-    a: "Yes. Every listing can be viewed in person or through a live guided video walkthrough, scheduled around your time in Yerevan or the regions." },
-];
-
-export const TESTIMONIALS = [
-  { quote: "We wanted a home near the Cascade, and Tner found it within a week. Calm, precise, and never pushy — buying in central Yerevan felt effortless.",
-    name: "Areg Hakobyan", role: "Creative Director", img: IMG("1507003211169-0a1dd7228f2d", 400) },
-  { quote: "They understood exactly what we pictured: a quiet house in Dilijan surrounded by forest. The whole process was warm, local, and professional.",
-    name: "Anahit Sargsyan", role: "Architect", img: IMG("1494790108377-be9c29b29330", 400) },
-  { quote: "The level of curation is unmatched. Every home they showed us across Yerevan felt hand-picked for how we actually wanted to live.",
-    name: "Davit Petrosyan", role: "Founder, Noric Studio", img: IMG("1500648767791-00dcc994a43e", 400) },
+    a: "Yes. Open the home's page, press the booking button, and choose the day and time that suit you." },
 ];

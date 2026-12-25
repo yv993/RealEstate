@@ -122,9 +122,9 @@ async function walk({ name, width, height, mobile, motion, dark }) {
 
     // ── A. The true answer of the server: not connected ─────────────────────
     check("corner menu opens the panel", await openPanel());
-    check("no key: the panel says it is not connected", await until(`document.querySelector(".chat-off-title")?.textContent.includes("not connected")`));
+    check("no key: the panel says it is switched off", await until(`document.querySelector(".chat-off-title")?.textContent.includes("switched off")`));
     check("no key: the message box and send button cannot be used", await k.ev(`document.querySelector("#chat-input").disabled && document.querySelector(".chat-send").disabled`));
-    check("no key: the three contact buttons are offered", (await k.ev(`document.querySelectorAll(".chat-off .chat-person, .chat-people .chat-person").length`)) >= 3);
+    check("no key: the contact form is offered", (await k.ev(`document.querySelectorAll(".chat-off .chat-person, .chat-people .chat-person").length`)) >= 1);
     check("no key: keyboard focus starts inside the panel", await inPanel());
     await k.sleep(800); // let the panel's entrance finish before measuring
     const layA = await layout();

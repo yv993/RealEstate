@@ -5,8 +5,9 @@ import { leadSchema } from "@/lib/validation";
 import { rateLimit, getClientIp } from "@/lib/ratelimit";
 import { notifyLead } from "@/lib/email";
 
-// Thin handler: rate-limit → validate → save → email. Each external piece degrades
-// gracefully (no Supabase / no Resend still returns success and logs).
+// Thin handler: rate-limit → validate → save → email. Works without Supabase and Resend,
+// and then answers { ok: true, delivered: false }: the message was fine but went nowhere,
+// so the form must tell the visitor that instead of "sent".
 export async function POST(request: Request) {
   console.log("[api/leads] POST start");
   try {
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
     const { name, email, phone, message, property_id } = parsed.data;
     const lead = { name, email, phone: phone || null, message: message ?? "", property_id: property_id ?? null };
 
+    let saved = false;
     if (isSupabaseAdminConfigured()) {
       const supabase = createSupabaseAdminClient();
       const { error } = await supabase.from("leads").insert(lead);
@@ -39,14 +41,15 @@ export async function POST(request: Request) {
         console.log("[api/leads] POST end — insert error:", error.message);
         return NextResponse.json({ error: "Could not save your message" }, { status: 500 });
       }
+      saved = true;
     } else {
-      console.log("[api/leads] Supabase not configured — lead logged only:", email);
+      console.log("[api/leads] Supabase not configured — lead not kept");
     }
 
-    await notifyLead(lead);
+    const mailed = await notifyLead(lead);
 
-    console.log("[api/leads] POST end — saved & notified");
-    return NextResponse.json({ ok: true });
+    console.log("[api/leads] POST end —", { saved, mailed });
+    return NextResponse.json({ ok: true, delivered: saved || mailed });
   } catch (err) {
     console.log("[api/leads] POST end — unexpected error:", err);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

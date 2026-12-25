@@ -29,6 +29,7 @@ export async function POST(request: Request) {
 
     const { email } = parsed.data;
 
+    let saved = false;
     if (isSupabaseAdminConfigured()) {
       const supabase = createSupabaseAdminClient();
       const { error } = await supabase.from("subscribers").upsert({ email }, { onConflict: "email" });
@@ -36,14 +37,15 @@ export async function POST(request: Request) {
         console.log("[api/subscribe] POST end — insert error:", error.message);
         return NextResponse.json({ error: "Could not subscribe. Please try again." }, { status: 500 });
       }
+      saved = true;
     } else {
-      console.log("[api/subscribe] Supabase not configured — subscriber logged only:", email);
+      console.log("[api/subscribe] Supabase not configured — address not kept");
     }
 
-    await notifySubscriber(email);
+    const mailed = await notifySubscriber(email);
 
-    console.log("[api/subscribe] POST end — subscribed & notified");
-    return NextResponse.json({ ok: true });
+    console.log("[api/subscribe] POST end —", { saved, mailed });
+    return NextResponse.json({ ok: true, delivered: saved || mailed });
   } catch (err) {
     console.log("[api/subscribe] POST end — unexpected error:", err);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

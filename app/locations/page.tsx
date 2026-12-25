@@ -13,7 +13,7 @@ import { BLUR_DATA_URL } from "@/lib/image";
 
 export const metadata = {
   title: "Neighbourhoods & Regions in Armenia — Tner",
-  description: "Explore the areas we cover across Armenia — from central Yerevan to Dilijan, Sevan, Gyumri, and Jermuk.",
+  description: "Short guides to places in Armenia, from central Yerevan to Dilijan, Sevan, Gyumri and Jermuk. A concept website by Vardan Sahakyan.",
 };
 
 export const revalidate = 300;
@@ -26,9 +26,9 @@ export default async function LocationsPage() {
     <>
       <Nav />
       <PageHero
-        eyebrow="Where we work"
+        eyebrow="Where to look"
         title="Neighbourhoods & Regions"
-        sub="Get to know the places we cover — and find the corner of Armenia that fits you."
+        sub="Get to know the places, and find the corner of Armenia that fits you."
         img={sceneUrl("valley")}
       />
       <div className="section wrap">

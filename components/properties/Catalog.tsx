@@ -11,6 +11,8 @@ import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 const SORTS = ["Newest", "Price: Low to High", "Price: High to Low"];
 const PAGE_SIZE = 9;
+// Links carry "200" (the home page search too) or, from older links, "200+"; the lists show "200+".
+const plus = (v: string) => (v ? v.replace("+", "") + "+" : "");
 type Mode = "all" | "buy" | "rent";
 
 function Dropdown({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
@@ -25,14 +27,14 @@ function Dropdown({ label, value, options, onChange }: { label: string; value: s
   }, []);
   return (
     <div ref={ref} style={{ position: "relative" }}>
-      <button style={{ ...catStyles.field, ...(open ? catStyles.fieldOpen : {}) }} onClick={() => setOpen(!open)}>
+      <button style={{ ...catStyles.field, ...(open ? catStyles.fieldOpen : {}) }} onClick={() => setOpen(!open)} aria-label={value ? `${label}: ${value}` : label} aria-expanded={open}>
         <span style={{ color: value ? "var(--fg1)" : "var(--fg2)" }}>{value || label}</span>
         <ChevronDown size={16} color="var(--fg2)" />
       </button>
       {open && (
         <div style={catStyles.panel}>
           {options.map((o) => (
-            <button key={o} style={{ ...catStyles.opt, ...(o === value ? catStyles.optOn : {}) }} onClick={() => { onChange(o === value ? "" : o); setOpen(false); }}>
+            <button key={o} aria-pressed={o === value} style={{ ...catStyles.opt, ...(o === value ? catStyles.optOn : {}) }} onClick={() => { onChange(o === value ? "" : o); setOpen(false); }}>
               {o}
             </button>
           ))}
@@ -169,7 +171,7 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     <>
       <div style={catStyles.modeRow}>
         {([{ k: "all", label: "All" }, { k: "buy", label: "Buy" }, { k: "rent", label: "Rent" }] as { k: Mode; label: string }[]).map((m) => (
-          <button key={m.k} onClick={() => pickMode(m.k)} style={{ ...catStyles.modeBtn, ...(mode === m.k ? catStyles.modeBtnOn : {}) }}>
+          <button key={m.k} onClick={() => pickMode(m.k)} aria-pressed={mode === m.k} style={{ ...catStyles.modeBtn, ...(mode === m.k ? catStyles.modeBtnOn : {}) }}>
             {m.label}
           </button>
         ))}
@@ -182,8 +184,8 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
         </div>
         <Dropdown label="Location" value={f.loc} options={locs} onChange={(v) => set("loc", v)} />
         <Dropdown label="Type" value={f.type} options={["Apartment", "House", "Villa", "Estate"]} onChange={(v) => set("type", v)} />
-        <Dropdown label="Bedrooms" value={f.beds} options={["3+", "4+", "5+"]} onChange={(v) => set("beds", v)} />
-        <Dropdown label="Min area" value={f.area} options={["100+", "200+", "300+", "400+"]} onChange={(v) => set("area", v.replace("+", ""))} />
+        <Dropdown label="Bedrooms" value={plus(f.beds)} options={["3+", "4+", "5+"]} onChange={(v) => set("beds", v.replace("+", ""))} />
+        <Dropdown label="Min area" value={plus(f.area)} options={["100+", "200+", "300+", "400+"]} onChange={(v) => set("area", v.replace("+", ""))} />
       </div>
 
       <div style={catStyles.priceCard}>

@@ -7,7 +7,7 @@ import { getProperties } from "@/lib/properties";
 
 export const metadata = {
   title: "Homes for Rent in Armenia — Tner",
-  description: "Furnished apartments and houses for rent across Yerevan, Dilijan, Sevan and beyond.",
+  description: "Sample apartments and houses for rent in Yerevan, Dilijan, Sevan and Gyumri. A concept website by Vardan Sahakyan.",
 };
 
 export const revalidate = 300;

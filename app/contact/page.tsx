@@ -6,7 +6,7 @@ import { ContactBody } from "@/components/contact/ContactBody";
 export const metadata = {
   title: "Contact Us — Tner",
   description:
-    "Get a consultation. Reach out and we'll guide you, calmly, toward your next home — no pressure, no clutter.",
+    "The contact page of Tner, a concept real-estate website by Vardan Sahakyan. You can try the form; no agent will answer.",
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Get a Consultation"
-        sub="Reach out and we'll guide you, calmly, toward your next home."
+        sub="Tell us about the home you are looking for."
         img="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1900&q=80"
       />
       <ContactBody />

@@ -252,3 +252,22 @@ The build kept to 9.1–9.3 except for the points below. Each is small; none add
 - `node scripts/panel-walk.mjs`: real clicks and keys on the chat panel at phone and desktop width, light and dark, motion on and reduced (needs the dev server and `Desktop/tools/page-kit`).
 
 **Tests that need the key** (each real request costs money): `node scripts/chat-eval.mjs --yes` and, after "Check all homes" with `CHECK_FIXTURES=true`, `node scripts/checker-eval.mjs`. Both write a report into `research/`.
+
+---
+
+## 10. Ready to show to agencies (2026-12-26, branch `client-ready-2026-12`)
+
+**What this round is.** Tner stays what it is: an invented agency, a concept site that shows Vardan's work. Before real
+agencies see it, nothing on it may look like a real claim or reach a stranger. No redesign, no new library.
+
+- **Said on every page:** `CONCEPT_NOTE` (`lib/site.ts`) in the footer, `components/ConceptNote.tsx` next to every form.
+- **Removed:** press logos, client reviews, "500+ families", "12+ years", days on market, dead Google/Apple buttons.
+- **Numbers:** `homeStats()` in `lib/data.ts` counts them from the homes on the site.
+- **Contacts:** a number and addresses that belong to nobody, as plain text. No WhatsApp, Telegram, phone or social links.
+- **Forms:** `/api/leads` and `/api/subscribe` answer `delivered: true` only when something was saved or mailed. If not, the
+  visitor reads that nothing was sent. Without `AGENCY_EMAIL` nothing is mailed.
+- **Site address:** `NEXT_PUBLIC_SITE_URL`, then Vercel's own address, then localhost. `tner.am` is not ours and is gone.
+- **Map:** CARTO's free tiles started to print "API KEY REQUIRED" over the map (also on the live site), so tiles come from
+  OpenStreetMap, tinted by CSS in the dark theme. For a client with real traffic, choose a paid or keyed tile service.
+- **For a real client:** put back the real contacts in `components/chat/contacts.ts`, `Footer.tsx`, `ContactBody.tsx`, `lib/agents.ts`,
+  the `offers` block in the home's JSON-LD, and real legal pages.

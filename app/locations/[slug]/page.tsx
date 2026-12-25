@@ -8,7 +8,7 @@ import { PropertyCard } from "@/components/PropertyCard";
 import { RevealStagger } from "@/components/motion/RevealStagger";
 import { getProperties } from "@/lib/properties";
 import { AREAS, getArea } from "@/lib/locations";
-import { SCENES, sceneUrl } from "@/lib/scenes";
+import { SCENES, sceneOg, sceneUrl } from "@/lib/scenes";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title,
     description: area.guide.slice(0, 155),
     alternates: { canonical: `${SITE_URL}/locations/${area.slug}` },
-    openGraph: { title, description: area.short, url: `${SITE_URL}/locations/${area.slug}` },
+    openGraph: { title, description: area.short, url: `${SITE_URL}/locations/${area.slug}`, images: [sceneOg(area.scene)] },
+    twitter: { card: "summary_large_image", title, description: area.short, images: [sceneOg(area.scene)] },
   };
 }
 

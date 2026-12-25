@@ -55,22 +55,29 @@ export function PropertyMap({ properties, height = 560, single = false, zoom }: 
     return [avgLat, avgLng];
   }, [properties, single]);
 
-  const tileUrl = dark
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+  // Several homes and no fixed zoom: open the map around the pins, as close as they all fit.
+  const bounds =
+    !single && zoom === undefined && properties.length > 1
+      ? L.latLngBounds(properties.map((p) => [p.lat, p.lng] as [number, number]))
+      : undefined;
 
+  // CARTO's free tiles now print "API KEY REQUIRED" over the map, so the tiles come from
+  // OpenStreetMap (no key; fine for a demo's traffic). Dark theme tints them in globals.css.
   return (
     <div style={{ height, width: "100%", borderRadius: "var(--radius-card)", overflow: "hidden", border: "1px solid var(--border)" }}>
       <MapContainer
-        center={center}
-        zoom={zoom ?? (single ? 13 : 7)}
+        {...(bounds
+          ? { bounds, boundsOptions: { padding: [36, 36] as [number, number], maxZoom: 13 } }
+          : { center, zoom: zoom ?? (single ? 13 : 7) })}
         scrollWheelZoom={false}
         style={{ height: "100%", width: "100%", background: "var(--band)" }}
       >
         <TileLayer
+          className={dark ? "map-tiles map-tiles-dark" : "map-tiles"}
           key={dark ? "dark" : "light"}
-          url={tileUrl}
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         {properties.map((p) => (
           <Marker key={p.id} position={[p.lat, p.lng]} icon={pin(false)}>

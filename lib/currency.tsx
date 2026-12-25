@@ -9,7 +9,8 @@ const KEY = "tner:currency";
 export type Currency = "USD" | "AMD";
 
 export function formatMoney(usd: number, currency: Currency): string {
-  if (currency === "AMD") return "֏" + Math.round(usd * USD_TO_AMD).toLocaleString("en-US");
+  // The dram sign goes after the number, as it is written in Armenia (no-break space between them).
+  if (currency === "AMD") return Math.round(usd * USD_TO_AMD).toLocaleString("en-US") + "\u00a0֏";
   return "$" + Math.round(usd).toLocaleString("en-US");
 }
 
