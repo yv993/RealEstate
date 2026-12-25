@@ -51,9 +51,19 @@ function sceneIdForLocation(loc: string): string {
   if (loc.includes("Tsaghkadzor")) return "1506905925346-21bda4d32df4"; // mountains
   if (loc.includes("Sevan")) return "1439066615861-d1af74d74000"; // lake
   if (loc.includes("Jermuk") || loc.includes("Goris")) return "1464822759023-fed622ff2c3b"; // valley
-  return "1565008576549-57569a49371d"; // Yerevan / Gyumri / default → city
+  if (loc.includes("Gyumri")) return "1624429864426-6630a4f766c9"; // Holy Saviour Church, Gyumri
+  return "1745817238923-8b07c1e4b7f9"; // Yerevan (default)
 }
 
+// Flats photographed room by room: every photo of a listing is the same home.
+const SAME_HOME: Record<number, string[]> = {
+  1: ["1781249144484-f5969c55e54e", "1781249144389-4174c1164955", "1781249144411-e6495e75e889", "1781249144562-e15ab4c9f63c", "1781249144056-ec397e444dfa", "1781249144499-b71924068997"],
+  11: ["1682418460684-673bb7293f65", "1682418460518-848f7aa242bb", "1682418460482-4554cced7be9", "1682418460489-46ae0ae7617a", "1682418460530-e44b20890394", "1682418460531-251ac2b522fe"],
+  14: ["1750764611091-93ac9e7d4c92", "1750764484555-58d055fdd2c7", "1750764515068-80d222d974bb", "1750764673942-11e683ec65b0", "1750764766618-0c47bb1802f1", "1750764788063-24d3f59f6d85"],
+  20: ["1737103515455-ce1751de5868", "1737103515192-b7e7226b1054", "1737103515275-ebc1b6934c13", "1737103515231-42e0200a1ac7", "1737103515295-cabd3696cd8f"],
+};
+
+// A flat in SAME_HOME shows its own rooms and its town. The others get
 // 6–7 images: the property's own exterior, three interiors, two more exteriors,
 // and one scenic shot of its town.
 function buildGallery(p: { id: number; img: string; location: string }): string[] {
@@ -61,6 +71,7 @@ function buildGallery(p: { id: number; img: string; location: string }): string[
   const inter = rotate(INTERIOR_POOL, p.id).slice(0, 3).map((id) => IMG(id, 1200));
   const ext = rotate(HOUSE_POOL, p.id + 2).slice(0, 2).map((id) => IMG(id, 1200));
   const scene = IMG(sceneIdForLocation(p.location), 1200);
+  if (SAME_HOME[p.id]) return [...SAME_HOME[p.id].map((id) => IMG(id, 1200)), scene];
   return [...new Set([main, ...inter, ...ext, scene])].slice(0, 7);
 }
 
@@ -74,11 +85,11 @@ const RAW: Omit<Property, "lat" | "lng">[] = [
   // ---- For sale -----------------------------------------------------------
   {
     id: 1, listingType: "sale", price: 285000, title: "Kentron Central Apartment", location: "Yerevan – Kentron",
-    type: "Apartment", beds: 3, baths: 2, area: 110, badge: "For Sale", img: IMG("1568605114967-8130f3a36994"),
+    type: "Apartment", beds: 3, baths: 2, area: 110, badge: "For Sale", img: IMG("1781249144484-f5969c55e54e"),
     yearBuilt: 2018, garage: 1,
     description:
       "A bright apartment just steps from Republic Square and the Cascade, in the lively heart of Yerevan. Tall windows, a renovated kitchen, and a balcony overlooking the tree-lined avenue make city living feel calm.",
-    gallery: gallery("1568605114967-8130f3a36994", "1600585154340-be6161a56a0c", "1600607687939-ce8a6c25118c", "1512917774080-9991f1c4c750", "1580587771525-78b9dba3b914"),
+    gallery: gallery("1781249144484-f5969c55e54e", "1781249144389-4174c1164955", "1781249144411-e6495e75e889", "1781249144562-e15ab4c9f63c", "1781249144056-ec397e444dfa", "1781249144499-b71924068997"),
     features: ["Renovated kitchen", "City-center location", "Balcony over the avenue", "Central heating", "Walk to the Cascade", "Secure entrance"],
   },
   {
@@ -166,11 +177,11 @@ const RAW: Omit<Property, "lat" | "lng">[] = [
   },
   {
     id: 11, listingType: "rent", rentPeriod: "month", price: 900, title: "Arabkir Modern Flat", location: "Yerevan – Arabkir",
-    type: "Apartment", beds: 2, baths: 1, area: 70, badge: "For Rent", img: IMG("1580587771525-78b9dba3b914"),
+    type: "Apartment", beds: 2, baths: 1, area: 70, badge: "For Rent", img: IMG("1682418460684-673bb7293f65"),
     yearBuilt: 2020, garage: 0,
     description:
       "A newly renovated flat on a calm Arabkir street, fully furnished and ready for comfortable everyday living. Close to shops, schools, and quick transport into the city center.",
-    gallery: gallery("1580587771525-78b9dba3b914", "1570129477492-45c003edd2be", "1600596542815-ffad4c1539a9", "1568605114967-8130f3a36994", "1576941089067-2de3c901e126"),
+    gallery: gallery("1682418460684-673bb7293f65", "1682418460518-848f7aa242bb", "1682418460482-4554cced7be9", "1682418460489-46ae0ae7617a", "1682418460530-e44b20890394", "1682418460531-251ac2b522fe"),
     features: ["Furnished", "Newly renovated", "Quiet street", "Balcony", "Parking nearby", "Internet ready"],
   },
   {
@@ -193,11 +204,11 @@ const RAW: Omit<Property, "lat" | "lng">[] = [
   },
   {
     id: 14, listingType: "rent", rentPeriod: "month", price: 2200, title: "Nork Panorama Apartment", location: "Yerevan – Nork",
-    type: "Apartment", beds: 3, baths: 2, area: 130, badge: "For Rent", img: IMG("1613490493576-7fde63acd811"),
+    type: "Apartment", beds: 3, baths: 2, area: 130, badge: "For Rent", img: IMG("1750764611091-93ac9e7d4c92"),
     yearBuilt: 2021, garage: 1,
     description:
       "A premium apartment on the Nork heights with panoramic views across Yerevan to Mount Ararat. Fully furnished, with two balconies, underground parking, and a building concierge.",
-    gallery: gallery("1613490493576-7fde63acd811", "1564013799919-ab600027ffc6", "1600585154340-be6161a56a0c", "1568605114967-8130f3a36994", "1580587771525-78b9dba3b914"),
+    gallery: gallery("1750764611091-93ac9e7d4c92", "1750764484555-58d055fdd2c7", "1750764515068-80d222d974bb", "1750764673942-11e683ec65b0", "1750764766618-0c47bb1802f1", "1750764788063-24d3f59f6d85"),
     features: ["Panoramic city views", "Furnished", "Underground parking", "Two balconies", "Air conditioning", "Concierge"],
   },
 
@@ -249,11 +260,11 @@ const RAW: Omit<Property, "lat" | "lng">[] = [
   },
   {
     id: 20, listingType: "rent", rentPeriod: "month", price: 1050, title: "Komitas Avenue Apartment", location: "Yerevan – Arabkir",
-    type: "Apartment", beds: 2, baths: 1, area: 78, badge: "For Rent", img: IMG("1570129477492-45c003edd2be"),
+    type: "Apartment", beds: 2, baths: 1, area: 78, badge: "For Rent", img: IMG("1737103515455-ce1751de5868"),
     yearBuilt: 2018, garage: 0,
     description:
       "A comfortable, furnished apartment on leafy Komitas Avenue in Arabkir — close to shops, schools, and quick transport into the centre. An easy, everyday Yerevan home.",
-    gallery: [],
+    gallery: gallery("1737103515455-ce1751de5868", "1737103515192-b7e7226b1054", "1737103515275-ebc1b6934c13", "1737103515231-42e0200a1ac7", "1737103515295-cabd3696cd8f"),
     features: ["Furnished", "On Komitas Avenue", "Quiet & leafy", "Balcony", "Parking nearby", "Internet ready"],
   },
 ];

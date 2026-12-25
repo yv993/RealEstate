@@ -13,7 +13,8 @@ import { useIsomorphicLayoutEffect } from "../motion/useIsoLayoutEffect";
 import { Magnetic } from "../motion/Magnetic";
 import { PointerParallax } from "../motion/PointerParallax";
 
-// Stock scenery that stands in for Armenia: a snowy peak, a lake, a valley, a forest.
+// First Yerevan with Mount Ararat (a real view), then stock scenery that stands in for
+// Armenia: a lake, a valley, a forest.
 const SLIDES: { src: string; alt: string }[] = [
   { src: sceneUrl("araratPeak"), alt: SCENES.araratPeak.alt },
   { src: sceneUrl("lakeSevan"), alt: SCENES.lakeSevan.alt },
@@ -240,7 +241,7 @@ function SearchCard() {
 const ssStyles: Record<string, CSSProperties> = {
   clip: { position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 },
   img: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "opacity 1.1s var(--ease)" },
-  scrim: { position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(15,18,14,0.74) 0%, rgba(15,18,14,0.42) 45%, rgba(15,18,14,0.18) 100%)" },
+  scrim: { position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(15,18,14,0.74) 0%, rgba(15,18,14,0.54) max(45%, 640px), rgba(15,18,14,0.18) max(100%, 1400px))" }, // the lengths keep it dark behind the text on phones
   controls: { position: "absolute", right: 32, top: 96, zIndex: 3, display: "flex", alignItems: "center", gap: 16 },
   dots: { display: "flex", gap: 8 },
   dot: { width: 8, height: 8, borderRadius: 999, border: 0, background: "rgba(255,255,255,0.5)", cursor: "pointer", padding: 0, transition: "all 250ms var(--ease)" },

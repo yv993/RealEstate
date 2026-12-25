@@ -26,7 +26,7 @@ export const AREAS: Area[] = [
     short: "Leafy, calm, family-friendly Yerevan.",
     guide:
       "Arabkir rises north of the centre — a calm, leafy district popular with families for its quiet streets, parks, and clear views toward Mount Ararat, yet still only minutes from downtown.",
-    scene: "city",
+    scene: "cityWide",
     match: (l) => l.includes("Arabkir"),
   },
   {
@@ -62,7 +62,7 @@ export const AREAS: Area[] = [
     short: "Historic charm at gentle prices.",
     guide:
       "Gyumri, Armenia's second city, charms with its historic Kumayri district, black-and-red tuff architecture, and a warm, creative community — all at notably gentle prices compared with the capital.",
-    scene: "city",
+    scene: "gyumri",
     match: (l) => l.includes("Gyumri"),
   },
   {

@@ -3,6 +3,7 @@
 import { useEffect, useRef, CSSProperties } from "react";
 import Image from "next/image";
 import { X, ArrowLeft, ArrowRight } from "lucide-react";
+import { photoAlt } from "@/lib/scenes";
 
 type LightboxProps = {
   images: string[];
@@ -53,7 +54,7 @@ export function Lightbox({ images, index, onClose, onIndex, title }: LightboxPro
           else if (dx < -50) next();
         }}
       >
-        <Image src={images[index]} alt={title ?? ""} fill sizes="100vw" style={{ objectFit: "contain" }} priority />
+        <Image src={images[index]} alt={photoAlt(images[index], title ?? "Property", index)} fill sizes="100vw" style={{ objectFit: "contain" }} priority />
       </div>
       {images.length > 1 && (
         <button style={{ ...s.icon, ...s.right }} onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next image">

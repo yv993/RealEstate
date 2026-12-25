@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ChevronRight, BedDouble, Bath, Maximize, Maximize2, Car, CalendarDays, Home, Check, MapPin, Heart, Share2, CheckCheck, ShieldCheck } from "lucide-react";
 import { formatDay } from "@/lib/checker/date";
 import { BLUR_DATA_URL } from "@/lib/image";
+import { photoAlt } from "@/lib/scenes";
 import { type Property } from "@/lib/data";
 import { Price } from "../Price";
 import { useFavorites } from "@/lib/favorites";
@@ -129,7 +130,7 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
               ref={mainRef}
               className="pd-main"
               src={images[active]}
-              alt={p.title}
+              alt={photoAlt(images[active], p.title, active)}
               fill
               priority
               sizes="(max-width: 1023px) 100vw, 60vw"
