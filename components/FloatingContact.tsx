@@ -94,7 +94,8 @@ export function FloatingContact() {
   );
 }
 
-const wrap: CSSProperties = { position: "fixed", right: 24, bottom: 24, zIndex: 85, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 12 };
+// The box around the closed menu is wider than the button: without "none" it swallows taps on the page under it.
+const wrap: CSSProperties = { pointerEvents: "none", position: "fixed", right: 24, bottom: 24, zIndex: 85, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 12 };
 const list: CSSProperties = { display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-end" };
 const action: CSSProperties = { width: 48, height: 48, borderRadius: 999, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--accent)", display: "grid", placeItems: "center", boxShadow: "var(--shadow-md)", marginRight: 4 };
-const fab: CSSProperties = { width: 56, height: 56, borderRadius: 999, background: "var(--accent)", color: "#fff", border: 0, display: "grid", placeItems: "center", cursor: "pointer", boxShadow: "var(--shadow-lg)" };
+const fab: CSSProperties = { pointerEvents: "auto", width: 56, height: 56, borderRadius: 999, background: "var(--accent)", color: "#fff", border: 0, display: "grid", placeItems: "center", cursor: "pointer", boxShadow: "var(--shadow-lg)" };

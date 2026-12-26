@@ -13,13 +13,13 @@ import { useIsomorphicLayoutEffect } from "../motion/useIsoLayoutEffect";
 import { Magnetic } from "../motion/Magnetic";
 import { PointerParallax } from "../motion/PointerParallax";
 
-// First Yerevan with Mount Ararat (a real view), then stock scenery that stands in for
-// Armenia: a lake, a valley, a forest.
-const SLIDES: { src: string; alt: string }[] = [
-  { src: sceneUrl("araratPeak"), alt: SCENES.araratPeak.alt },
-  { src: sceneUrl("lakeSevan"), alt: SCENES.lakeSevan.alt },
-  { src: sceneUrl("valley"), alt: SCENES.valley.alt },
-  { src: sceneUrl("dilijanForest"), alt: SCENES.dilijanForest.alt },
+// Four real places in Armenia. `focus` is the part of the picture a phone keeps
+// (left-right only: on a wide screen the full width always shows).
+const SLIDES: { src: string; alt: string; focus: string }[] = [
+  { src: sceneUrl("araratPeak"), alt: SCENES.araratPeak.alt, focus: "84%" },
+  { src: sceneUrl("lakeSevan"), alt: SCENES.lakeSevan.alt, focus: "50%" },
+  { src: sceneUrl("mountains"), alt: SCENES.mountains.alt, focus: "50%" },
+  { src: sceneUrl("dilijanForest"), alt: SCENES.dilijanForest.alt, focus: "50%" },
 ];
 
 function HeroSlideshow() {
@@ -48,7 +48,7 @@ function HeroSlideshow() {
 
   return (
     <div style={ssStyles.clip}>
-      <PointerParallax strength={12} scale={1.06} style={{ position: "absolute", inset: 0 }}>
+      <PointerParallax className="hero-photo" strength={12} scale={1.06} style={{ position: "absolute", inset: 0 }}>
         {SLIDES.map((slide, i) => (
           <Image
             key={slide.src}
@@ -59,14 +59,14 @@ function HeroSlideshow() {
             alt={i === idx ? slide.alt : ""}
             fill
             priority={i === 0}
-            sizes="100vw"
+            sizes="(max-width: 639px) 720px, 100vw"
             placeholder="blur"
             blurDataURL={BLUR_DATA_URL}
-            style={{ ...ssStyles.img, opacity: i === idx ? 1 : 0 }}
+            style={{ ...ssStyles.img, objectPosition: `${slide.focus} 50%`, opacity: i === idx ? 1 : 0 }}
           />
         ))}
       </PointerParallax>
-      <div style={ssStyles.scrim} />
+      <div className="hero-scrim" style={ssStyles.scrim} />
       <div className="hero-controls" style={ssStyles.controls}>
         <div style={ssStyles.dots}>
           {SLIDES.map((_, i) => (
@@ -108,10 +108,10 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={ref} style={heroStyles.wrap}>
+    <section ref={ref} className="hero" style={heroStyles.wrap}>
       <HeroSlideshow />
-      <div className="wrap" style={heroStyles.content}>
-        <div style={heroStyles.chips}>
+      <div className="wrap hero-text" style={heroStyles.content}>
+        <div className="hero-chips" style={heroStyles.chips}>
           {["Apartment", "House", "Villa"].map((c, i) => (
             <Link key={c} href={`/properties?type=${c}`} className="hero-chip" style={{ ...heroStyles.chip, ...(i === 0 ? heroStyles.chipOn : {}) }}>
               {c}
@@ -125,7 +125,7 @@ export function Hero() {
         </h1>
         <p className="hero-sub" style={heroStyles.sub}>
           Curated homes across Yerevan, Dilijan, Tsaghkadzor and Lake Sevan — to buy or rent.
-          Thoughtful design, prime locations, and people who know Armenia, chosen with care.
+          <span className="hero-sub-more"> Thoughtful design, prime locations, and people who know Armenia, chosen with care.</span>
         </p>
       </div>
       <div className="wrap">
@@ -199,8 +199,8 @@ function SearchCard() {
   };
 
   return (
-    <form onSubmit={submit} style={searchStyles.card}>
-      <div style={searchStyles.head}>Find the best place</div>
+    <form onSubmit={submit} className="search-card" style={searchStyles.card}>
+      <div className="search-head" style={searchStyles.head}>Find the best place</div>
       <div className="search-grid" style={searchStyles.grid}>
         <SearchSelect label="Looking for" icon={Home} value={type} onChange={setType} options={[{ value: "", label: "Any type" }, { value: "Apartment", label: "Apartment" }, { value: "House", label: "House" }, { value: "Villa", label: "Villa" }, { value: "Estate", label: "Estate" }]} />
         <SearchSelect label="Price" icon={Tag} value={priceIdx} onChange={setPriceIdx} options={PRICE_OPTIONS.map((o, i) => ({ value: String(i), label: o.label }))} />
@@ -218,7 +218,7 @@ function SearchCard() {
         </label>
         <SearchSelect label="Number of rooms" icon={BedDouble} value={beds} onChange={setBeds} options={[{ value: "", label: "Any rooms" }, { value: "3", label: "3+ bedrooms" }, { value: "4", label: "4+ bedrooms" }, { value: "5", label: "5+ bedrooms" }]} />
       </div>
-      <div style={searchStyles.foot}>
+      <div className="search-foot" style={searchStyles.foot}>
         <div style={searchStyles.filterRow}>
           <span style={searchStyles.filterLabel}>Popular:</span>
           {["Yerevan", "Dilijan", "Sevan", "Gyumri"].map((f) => (
@@ -241,7 +241,7 @@ function SearchCard() {
 const ssStyles: Record<string, CSSProperties> = {
   clip: { position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 },
   img: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "opacity 1.1s var(--ease)" },
-  scrim: { position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(15,18,14,0.74) 0%, rgba(15,18,14,0.54) max(45%, 640px), rgba(15,18,14,0.18) max(100%, 1400px))" }, // the lengths keep it dark behind the text on phones
+  scrim: { position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(15,18,14,0.76) 0%, rgba(15,18,14,0.66) max(55%, 640px), rgba(15,18,14,0.6) max(70%, 760px), rgba(15,18,14,0.14) max(100%, 1400px))" }, // the lengths keep it dark behind the text on phones
   controls: { position: "absolute", right: 32, top: 96, zIndex: 3, display: "flex", alignItems: "center", gap: 16 },
   dots: { display: "flex", gap: 8 },
   dot: { width: 8, height: 8, borderRadius: 999, border: 0, background: "rgba(255,255,255,0.5)", cursor: "pointer", padding: 0, transition: "all 250ms var(--ease)" },

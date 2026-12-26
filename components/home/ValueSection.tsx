@@ -56,7 +56,7 @@ export async function ValueSection() {
 
         <Reveal delay={0.2} style={valStyles.priceCard} x={26}>
           <div style={{ position: "relative", width: "100%", height: 150 }}>
-            <Image src={IMG("1512917774080-9991f1c4c750", 700)} alt="Property" fill sizes="(max-width: 1023px) 100vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+            <Image src={IMG("1760290015028-30961439b717", 700)} alt="Stone cottage with wooden shutters" fill sizes="(max-width: 1023px) 100vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
           </div>
           <div style={{ padding: "16px 18px 18px" }}>
             <span className="t-label" style={{ color: "var(--fg2)" }}>Homes to buy from</span>

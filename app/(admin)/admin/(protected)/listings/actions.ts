@@ -13,7 +13,7 @@ import { listingSchema } from "@/lib/validation";
 // the page that renders the form is not a security boundary.
 
 export type ActionState = { ok: boolean; error?: string; fieldErrors?: Record<string, string[] | undefined>; savedAt?: number };
-const DEFAULT_IMG = "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80";
+const DEFAULT_IMG = "https://images.unsplash.com/photo-1798110596006-66b13f20c04d?auto=format&fit=crop&w=900&q=80";
 
 async function staffClient() {
   const supabase = await createSupabaseServerClient();

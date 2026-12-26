@@ -312,8 +312,23 @@ a:hover { color: var(--accent-hover); }
   .nav-hide-sm { display: none !important; }
   .nav-inner { padding: 0 20px !important; }
 }
-/* Phone: the slide dots and arrows lay on top of the home type links. Move them under the search card. */
+/* Phone first screen: words on the sky, the open picture under them, then a short search card.
+   The picture is a band (not the whole tall section), so the mountain and the city stay in view. */
 @media (max-width: 639px) {
+  .hero { padding-top: 92px !important; padding-bottom: 72px !important; gap: 0 !important; background: #12160f; }
+  .hero-photo { inset: 92px 0 auto 0 !important; height: 440px; }
+  .hero-scrim {
+    background: linear-gradient(180deg, #12160f 92px, rgba(15,18,14,0.72) 150px, rgba(15,18,14,0.7) 246px, rgba(15,18,14,0.06) 300px, rgba(15,18,14,0.06) 450px, #12160f 533px) !important;
+  }
+  .hero-text { min-height: 386px; }
+  .hero-chips, .hero-sub-more { display: none !important; } /* the same types are in the search card */
+  .hero-title { font-size: clamp(27px, 8.8vw, 40px) !important; }
+  .hero-sub { margin-top: 12px !important; font-size: 16px !important; line-height: 1.5 !important; }
+  .search-card { padding: 16px !important; }
+  .search-head { margin-bottom: 10px !important; }
+  .search-foot { flex-direction: column-reverse; align-items: stretch !important; margin-top: 14px !important; }
+  .search-foot .btn { width: 100%; justify-content: center; }
+  .search-card label svg:first-child { display: none; } /* room for the words in two columns */
   .hero-controls { top: auto !important; right: 20px !important; bottom: 14px; }
 }
 
@@ -355,7 +370,8 @@ a:hover { color: var(--accent-hover); }
   .faq-left { position: static !important; }
 }
 @media (max-width: 639px) {
-  .search-grid, .val-grid, .premier-grid, .stat-row { grid-template-columns: 1fr !important; }
+  .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .val-grid, .premier-grid, .stat-row { grid-template-columns: 1fr !important; }
   .stat-cell { border-left: none !important; border-top: 1px solid var(--border); padding: 18px 0 !important; }
   .stat-cell:first-child { border-top: none; }
 }

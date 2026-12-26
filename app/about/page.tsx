@@ -17,7 +17,7 @@ export default function AboutPage() {
         eyebrow="About Tner"
         title="Curated living, calmly delivered"
         sub="A boutique real-estate agency for people who value quality over quantity."
-        img="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1900&q=80"
+        img="https://images.unsplash.com/photo-1745817238984-ecdc3877d066?auto=format&fit=crop&w=1900&q=80"
       />
       <AboutStory />
       <Values />

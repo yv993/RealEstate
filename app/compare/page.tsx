@@ -21,7 +21,7 @@ export default async function ComparePage() {
         eyebrow="Side by side"
         title="Compare Properties"
         sub="Weigh your options at a glance — specs, price, and location together."
-        img="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1900&q=80"
+        img="https://images.unsplash.com/photo-1723639907256-637c40886953?auto=format&fit=crop&w=1900&q=80"
       />
       <div className="catalog-section">
         <CompareTable properties={properties} />

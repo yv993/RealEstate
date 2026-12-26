@@ -71,7 +71,7 @@ export const AREAS: Area[] = [
     short: "Spa-town air and mineral springs.",
     guide:
       "Jermuk is a tranquil spa town famous for its mineral waters, waterfall, and crisp mountain air — a restorative setting for a getaway home surrounded by forested gorges.",
-    scene: "valley",
+    scene: "jermuk",
     match: (l) => l.includes("Jermuk"),
   },
 ];

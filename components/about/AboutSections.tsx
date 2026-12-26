@@ -15,10 +15,10 @@ export async function AboutStory() {
       <div className="about-story" style={abStyles.story}>
         <Reveal style={abStyles.storyImgs} x={-30}>
           <div style={abStyles.imgA}>
-            <Image src={IMG("1600585154340-be6161a56a0c", 800)} alt="" fill sizes="(max-width: 1023px) 100vw, 45vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+            <Image src={IMG("1797677021497-8037fcb4240c", 800)} alt="" fill sizes="(max-width: 1023px) 100vw, 45vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
           </div>
           <div style={abStyles.imgB}>
-            <Image src={IMG("1600607687939-ce8a6c25118c", 700)} alt="" fill sizes="(max-width: 1023px) 60vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+            <Image src={IMG("1723810738106-76eba8306dbf", 700)} alt="" fill sizes="(max-width: 1023px) 60vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
           </div>
           <div style={abStyles.expBadge}>
             <span style={{ fontFamily: "var(--font-display)", fontSize: 34, fontWeight: 600 }}>{towns}</span>

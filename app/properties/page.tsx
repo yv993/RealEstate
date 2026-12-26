@@ -22,7 +22,7 @@ export default async function PropertiesPage() {
         eyebrow="Our portfolio"
         title="Property List"
         sub="Search, filter, or see every home on the map."
-        img="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1900&q=80"
+        img="https://images.unsplash.com/photo-1798110537002-844539472503?auto=format&fit=crop&w=1900&q=80"
       />
       <div className="catalog-section">
         <Catalog properties={properties} />

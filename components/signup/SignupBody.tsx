@@ -140,7 +140,7 @@ export function SignupBody() {
 
       {/* Image aside */}
       <aside className="su-aside signup-aside" style={suStyles.aside}>
-        <Image src={IMG("1600585154340-be6161a56a0c", 1200)} alt="" fill sizes="50vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={suStyles.asideImg} />
+        <Image src={IMG("1797677019067-2a393ebda6b0", 1200)} alt="" fill sizes="50vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={suStyles.asideImg} />
         <div style={suStyles.asideScrim} />
         <div style={suStyles.asideContent}>
           <span style={suStyles.asideBadge}>

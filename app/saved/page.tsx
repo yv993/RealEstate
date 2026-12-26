@@ -19,7 +19,7 @@ export default async function SavedPage() {
         eyebrow="Your shortlist"
         title="Saved Properties"
         sub="Everything you've hearted, gathered in one calm place."
-        img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1900&q=80"
+        img="https://images.unsplash.com/photo-1797677102756-c3ec5d6b0335?auto=format&fit=crop&w=1900&q=80"
       />
       <div className="catalog-section">
         <SavedList properties={properties} />

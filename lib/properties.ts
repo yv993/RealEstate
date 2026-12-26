@@ -23,7 +23,7 @@ function mapRow(r: Record<string, unknown>): Property {
     baths: Number(r.baths ?? 0),
     area: Number(r.area ?? 0),
     badge: String(r.badge ?? "For Sale"),
-    img: String(r.img ?? IMG("1568605114967-8130f3a36994")),
+    img: String(r.img ?? IMG("1798110596006-66b13f20c04d")),
     description: String(r.description ?? ""),
     yearBuilt: Number(r.year_built ?? r.yearBuilt ?? 0),
     garage: Number(r.garage ?? 0),

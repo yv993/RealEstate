@@ -21,7 +21,7 @@ export default async function RentPage() {
         eyebrow="For rent"
         title="Homes for Rent"
         sub="Furnished apartments and houses across Armenia — move in and feel at home."
-        img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=80"
+        img="https://images.unsplash.com/photo-1723810737893-d99e970751b2?auto=format&fit=crop&w=1900&q=80"
       />
       <div className="catalog-section">
         <Catalog properties={properties} initialListingType="rent" />

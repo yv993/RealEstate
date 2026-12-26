@@ -17,7 +17,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Get a Consultation"
         sub="Tell us about the home you are looking for."
-        img="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1900&q=80"
+        img="https://images.unsplash.com/photo-1723639906393-21b1c747c6ad?auto=format&fit=crop&w=1900&q=80"
       />
       <ContactBody />
       <Footer />
