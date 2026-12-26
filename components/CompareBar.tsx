@@ -11,7 +11,7 @@ export function CompareBar() {
   if (!ready || count === 0) return null;
 
   return (
-    <div style={styles.wrap}>
+    <div className="compare-bar" style={styles.wrap}>
       <span style={styles.icon}>
         <Scale size={18} />
       </span>

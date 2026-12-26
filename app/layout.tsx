@@ -53,8 +53,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Runs before paint to set the theme class, preventing a flash of the wrong theme.
-  const themeScript = `(function(){try{var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(t!=='light'&&m)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+  // Runs before paint: sets the theme class (no flash of the wrong theme) and, until the visitor
+  // has answered it, the class that shows the storage notice.
+  const themeScript = `(function(){try{var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(t!=='light'&&m)){document.documentElement.classList.add('dark');}if(!localStorage.getItem('tner:cookie')){document.documentElement.classList.add('cookie-ask');}}catch(e){}})();`;
 
   return (
     <html lang="en" className={`${manrope.variable} ${playfair.variable}`} suppressHydrationWarning>
@@ -63,6 +64,7 @@ export default function RootLayout({
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
+        <CookieConsent />
         <ScrollProgress />
         <FavoritesProvider>
           <CompareProvider>
@@ -71,7 +73,6 @@ export default function RootLayout({
                 <ScrollProvider>{children}</ScrollProvider>
                 <CompareBar />
                 <FloatingContact />
-                <CookieConsent />
                 <CursorLoader />
               </ToastProvider>
             </CurrencyProvider>
