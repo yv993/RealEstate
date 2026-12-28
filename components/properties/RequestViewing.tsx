@@ -5,7 +5,6 @@ import { CalendarCheck, Check, Info, Loader2 } from "lucide-react";
 import { useToast } from "@/lib/toast";
 import { track } from "@/lib/track";
 import { ConceptNote } from "../ConceptNote";
-import { Magnetic } from "../motion/Magnetic";
 
 type Status = "idle" | "open" | "sending" | "sent" | "demo" | "error";
 
@@ -79,17 +78,15 @@ export function RequestViewing({
 
   if (status === "idle") {
     return (
-      <Magnetic style={{ width: "100%" }}>
-        <button className="btn btn-primary btn-pill" style={{ width: "100%", justifyContent: "center" }} onClick={() => setStatus("open")}>
+      <button className="btn btn-primary btn-pill" style={{ width: "100%", justifyContent: "center" }} onClick={() => setStatus("open")}>
           <CalendarCheck size={16} />
           {ctaLabel}
         </button>
-      </Magnetic>
     );
   }
 
   return (
-    <form onSubmit={submit} style={rvStyles.form} noValidate>
+    <form onSubmit={submit} className="grown" style={rvStyles.form} noValidate>
       <ConceptNote>A sample home on a concept site: you can try the form, but no agent will answer.</ConceptNote>
       <input className="field" style={rvStyles.input} aria-label="Your name" name="name" autoComplete="name" placeholder="Your name" value={form.name} onChange={(e) => set("name", e.target.value)} />
       <input className="field" style={rvStyles.input} aria-label="Email" type="email" name="email" autoComplete="email" placeholder="you@email.com" value={form.email} onChange={(e) => set("email", e.target.value)} />

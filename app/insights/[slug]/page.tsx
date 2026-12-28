@@ -7,7 +7,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ARTICLES, getArticle, readingMinutes } from "@/lib/insights";
 import { SCENES, sceneOg, sceneUrl } from "@/lib/scenes";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { PLAIN } from "@/lib/image";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -86,7 +86,7 @@ export default async function ArticlePage({ params }: Params) {
             </span>
           </div>
           <div style={heroImg}>
-            <Image src={sceneUrl(a.scene, 1400)} alt={SCENES[a.scene].alt} fill priority sizes="(max-width: 800px) 100vw, 760px" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+            <Image src={sceneUrl(a.scene, 1400)} alt={SCENES[a.scene].alt} fill priority sizes="(max-width: 800px) 100vw, 760px" placeholder={PLAIN} style={{ objectFit: "cover" }} />
           </div>
 
           {a.sections.map((s, i) => (

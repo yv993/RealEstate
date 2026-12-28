@@ -55,6 +55,5 @@ const style: CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   cursor: "pointer",
-  backdropFilter: "blur(4px)",
   zIndex: 2,
 };

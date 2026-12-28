@@ -73,7 +73,9 @@
   --header-h:    72px;
 
   /* ---- Motion (subtle, consistent) ------------------------------------- */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);   /* colours */
+  --grow: cubic-bezier(0.22, 1, 0.36, 1);      /* grows or shrinks in its place */
+  --travel: cubic-bezier(0.45, 0.05, 0.1, 1);  /* crosses the screen */
   --t-fast: 200ms;
   --t-card: 350ms;
 
@@ -184,7 +186,7 @@ a:hover { color: var(--accent-hover); }
   border-radius: var(--radius-btn);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all var(--t-fast) var(--ease);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform 140ms var(--grow);
   line-height: 1;
   white-space: nowrap;
   display: inline-flex;
@@ -231,7 +233,7 @@ a:hover { color: var(--accent-hover); }
   padding: 5px 10px;
   border-radius: var(--radius-pill);
 }
-.badge-dark    { background: rgba(24,24,24,0.62); color: #fff; backdrop-filter: blur(4px); }
+.badge-dark    { background: rgba(24,24,24,0.68); color: #fff; }
 .badge-success { background: var(--success); color: #fff; }
 
 /* ==========================================================================
@@ -258,13 +260,8 @@ a:hover { color: var(--accent-hover); }
 /* ==========================================================================
    Motion — keyframes for ambient animation (GSAP drives scroll reveals)
    ========================================================================== */
-@keyframes kenburns { from { transform: scale(1.06); } to { transform: scale(1.16); } }
-@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-@keyframes pulse-ring { 0% { transform: scale(0.7); opacity: 0.7; } 80%,100% { transform: scale(2.4); opacity: 0; } }
-@keyframes drift { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* underline link hover for nav */
 .navlink { position: relative; }
@@ -275,19 +272,20 @@ a:hover { color: var(--accent-hover); }
 }
 .navlink:hover::after, .navlink.active::after { transform: scaleX(1); }
 
-.page-enter { animation: fadeUp 600ms var(--ease) both; }
 
 /* Cross-page fade (opacity only — safe for position:fixed elements). */
 #main-content:focus { outline: none; }
 /* Blocks that slide in from the side wait 30px outside the window. On a phone that made the whole
    page wider than the screen. "clip", not "hidden": sticky parts inside keep working. */
 #main-content { overflow-x: clip; }
-.page-fade { animation: pageFade 350ms var(--ease) both; }
+/* Another page = its content fades in. The header stays where it is. */
+.page-fade > :not(header) { animation: pageFade 200ms ease-out backwards; }
 @keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .page-fade { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .page-fade > * { animation: none !important; } }
 
 /* Toast notifications */
-.evg-toast { animation: toastIn 260ms var(--ease) both; }
+.evg-toast { animation: toastIn 200ms var(--grow) both; }
+.evg-toast[data-leaving] { opacity: 0; transform: translateX(16px); animation: none; transition: opacity 140ms ease-out, transform 140ms var(--grow); }
 @keyframes toastIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .evg-toast { animation: none; } }
 
@@ -341,12 +339,7 @@ a:hover { color: var(--accent-hover); }
   border-radius: 8px;
 }
 
-/* GSAP reveal — hide before JS paints to avoid flash, restore if no JS */
-.gsap-reveal { opacity: 0; }
-.no-js .gsap-reveal { opacity: 1; }
-
 @media (prefers-reduced-motion: reduce) {
-  .gsap-reveal { opacity: 1 !important; transform: none !important; }
   html { scroll-behavior: auto; }
 }
 
@@ -403,9 +396,44 @@ a:hover { color: var(--accent-hover); }
   .cat-grid { grid-template-columns: repeat(2, 1fr) !important; }
 }
 @media (max-width: 639px) {
-  .cat-bar { grid-template-columns: 1fr !important; }
+  .cat-bar { grid-template-columns: 1fr !important; row-gap: 0 !important; padding: 12px !important; position: relative; z-index: 3; }
   .cat-grid { grid-template-columns: 1fr !important; }
   .catalog-section { padding: 36px 20px 60px; }
+}
+
+/* The filters: always there on wide screens. On a phone they unfold under their button, so the
+   homes stay in view and you see what a choice does to them. */
+.cat-more, .cat-more-in { display: contents; }
+.cat-more-btn, .cat-sort-phone { display: none; }
+@media (max-width: 639px) {
+  .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .cat-modes { margin: 0 !important; }
+  .cat-modes button { min-height: 44px; padding: 8px clamp(12px, 4.4vw, 18px) !important; }
+  .cat-more-btn {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 54px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--fg1); cursor: pointer;
+    font: 600 14px var(--font-sans); transition: border-color var(--t-fast) var(--ease), transform 140ms var(--grow);
+  }
+  .cat-more-btn[aria-expanded="true"] { border-color: var(--accent); }
+  .cat-more-btn:active { transform: scale(0.97); }
+  .cat-count { display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; padding: 0 5px; background: var(--accent); color: #fff; font-size: 12px; }
+  .cat-more {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; visibility: hidden; clip-path: inset(0);
+    transition: grid-template-rows 180ms var(--grow), visibility 0s 180ms;
+  }
+  /* Once open it stops cutting, so the lists inside can hang over the homes. */
+  .cat-more[data-open="true"] {
+    grid-template-rows: 1fr; visibility: visible; clip-path: inset(-20px -20px -600px -20px);
+    transition: grid-template-rows 260ms var(--grow), visibility 0s, clip-path 0s 260ms;
+  }
+  .cat-more-in { display: block; min-height: 0; }
+  .cat-bar .cat-more-in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-content: start; }
+  .cat-bar .cat-more-in > * { margin-top: 10px; }
+  .cat-sort-phone { display: block; grid-column: 1 / -1; }
+  #cat-price .cat-more-in > div { padding: 12px 16px 8px !important; margin-bottom: 14px !important; }
+  .cat-sort, .cat-word { display: none; }
+  .cat-tools { margin-bottom: 16px !important; flex-wrap: nowrap !important; }
+  .cat-tools button { min-height: 44px; }
 }
 
 /* ---- About: team photo hover zoom ---- */
@@ -446,16 +474,12 @@ a:hover { color: var(--accent-hover); }
 }
 
 /* Location / insight card: lift + image zoom on hover (consistent with property/agent cards) */
-.loc-card { transition: transform var(--t-card) var(--ease), box-shadow var(--t-card) var(--ease); }
-.loc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg) !important; }
-.loc-card .loc-img { transition: transform 600ms var(--ease); }
-.loc-card:hover .loc-img { transform: scale(1.05); }
-
-/* Agent card image zoom on hover */
-.agent-card { transition: transform var(--t-card) var(--ease), box-shadow var(--t-card) var(--ease); }
-.agent-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg) !important; }
-.agent-card .agent-img { transition: transform 500ms var(--ease); }
-.agent-card:hover .agent-img { transform: scale(1.04); }
+.loc-card, .agent-card { transition: box-shadow var(--t-fast) var(--ease); }
+.loc-card .loc-img, .agent-card .agent-img { transition: transform 350ms var(--grow); }
+@media (hover: hover) and (pointer: fine) {
+  .loc-card:hover, .agent-card:hover { box-shadow: var(--shadow-lg) !important; }
+  .loc-card:hover .loc-img, .agent-card:hover .agent-img { transform: scale(1.035); }
+}
 
 /* spinner used by loading buttons */
 .spin { animation: spin-slow 0.8s linear infinite; }
@@ -477,12 +501,16 @@ a:hover { color: var(--accent-hover); }
 .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---- Property card hover (CSS-only, so the card can be server-rendered) ---- */
-.pcard-article { transition: transform var(--t-card) var(--ease), box-shadow var(--t-card) var(--ease); }
-.pcard:hover .pcard-article { transform: translateY(-4px); box-shadow: var(--shadow-lg) !important; }
-.pcard-img { transition: transform 500ms var(--ease); }
-.pcard:hover .pcard-img { transform: scale(1.05); }
-.pcard-cue { opacity: 0; transform: translateY(8px) scale(0.9); transition: opacity 260ms var(--ease), transform 260ms var(--ease); }
-.pcard:hover .pcard-cue { opacity: 1; transform: translateY(0) scale(1); }
+.pcard-img { transition: transform 350ms var(--grow); }
+.pcard-article { transition: transform 140ms var(--grow), box-shadow var(--t-fast) var(--ease); }
+.pcard:active:not(:has(button:active)) .pcard-article { transform: scale(0.985); }
+.pcard-cue { opacity: 0; transition: opacity var(--t-fast) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  /* The photo is what will grow, so the photo is what answers. */
+  .pcard:hover .pcard-img { transform: scale(1.035); }
+  .pcard:hover .pcard-article { box-shadow: var(--shadow-lg) !important; }
+  .pcard:hover .pcard-cue, .pcard:focus-visible .pcard-cue { opacity: 1; }
+}
 
 /* skeleton shimmer for loading states */
 .skeleton {
@@ -507,7 +535,7 @@ a:hover { color: var(--accent-hover); }
 }
 
 /* Subtle press feedback on buttons. */
-.btn:active { transform: translateY(1px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
 
 /* On-brand text selection. */
 ::selection { background: var(--accent-tint); color: var(--accent-hover); }
@@ -526,54 +554,6 @@ a:hover { color: var(--accent-hover); }
   --accent-glow: rgba(198, 160, 106, 0.22);
 }
 
-/* ---- SpotlightCard: cursor-following accent glow (fine pointer only) ---- */
-.spotlight-card { position: relative; border-radius: var(--radius-card); }
-.spotlight-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 1;
-  transition: opacity 320ms var(--ease);
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 72%);
-}
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-card:hover .spotlight-glow { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .spotlight-glow { display: none; }
-}
-
-/* ---- Optional custom cursor (desktop only; toggled by Cursor.tsx) ---- */
-.evg-cursor-ring,
-.evg-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 999px;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  will-change: transform;
-}
-.evg-cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid var(--fg1);
-}
-.evg-cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--accent);
-}
-/* Hide the native cursor only when the custom one is active (fine pointers). */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
-}
 
 /* ==========================================================================
    Home adviser chat (components/chat/ChatPanel.tsx) + corner "Ask the adviser"
@@ -581,6 +561,11 @@ a:hover { color: var(--accent-hover); }
    ========================================================================== */
 .chat-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* The compare bar is as wide as a phone: the round button stands above it, not under it. */
+@media (max-width: 767px) {
+  body:has(.compare-bar) .fc { bottom: 104px !important; }
+  .cookie-ask body:has(.compare-bar) .fc { bottom: calc(var(--ask) + 92px) !important; }
+}
 .fc-ask {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 48px; padding: 0 18px 0 14px;
@@ -601,9 +586,7 @@ a:hover { color: var(--accent-hover); }
   background: var(--surface); color: var(--fg1);
   border: 1px solid var(--border); border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
-  animation: chatIn 220ms var(--ease) both;
 }
-@keyframes chatIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 .chat-head { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .chat-chip { width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; }
@@ -726,7 +709,6 @@ a:hover { color: var(--accent-hover); }
   .chat-head-people { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chat-panel { animation: none; }
   .chat-dots i { animation: none; opacity: 0.6; }
 }
 
@@ -752,7 +734,6 @@ a:hover { color: var(--accent-hover); }
   display: flex; align-items: center; gap: 12px; padding: 14px 16px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
-  animation: chatIn 260ms var(--ease) both;
 }
 .cookie-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 999px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; }
 .cookie-text { flex: 1; min-width: 0; margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg1); }
@@ -794,8 +775,66 @@ a:hover { color: var(--accent-hover); }
   .cookie-ask .hero-chips { margin-bottom: 12px !important; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-text { transition: min-height 350ms var(--ease); }
+  .hero-text { transition: min-height 260ms var(--grow); }
 }
+
+/* ==========================================================================
+   Movement dictionary (lib/move.ts, MOVEMENT.md)
+   open = grows out of what you pressed · close = goes back into it
+   next = one strip, sideways, the way you pressed · filter = those that stay glide
+   ========================================================================== */
+/* The gallery locks the page: keep the scrollbar's room, or everything jumps sideways. */
+html { scrollbar-gutter: stable; }
+
+/* Lists and menus: a solid sheet that unrolls out of its button. Solid from the first moment, so
+   its words never lie over the words of the page. A transition, not a keyframe: a quick second
+   press turns it round. */
+.pop {
+  clip-path: var(--shut, inset(0 0 100% 0 round 12px)); visibility: hidden;
+  transition: clip-path 130ms var(--grow), visibility 0s 130ms;
+}
+.pop[data-open="true"] {
+  clip-path: inset(-40px -40px -40px -40px round 12px); visibility: visible; pointer-events: auto;
+  transition: clip-path 220ms var(--grow), visibility 0s;
+}
+.nav-menu { --shut: inset(0 32px 100% calc(100% - 72px) round 12px); position: absolute; top: 100%; left: 0; right: 0; }
+@media (min-width: 1024px) { .nav-menu { display: none !important; } }
+
+/* A form or an answer that takes the place of its button. */
+.grown { transform-origin: 50% 0; animation: grown 200ms var(--grow) both; }
+@keyframes grown { from { opacity: 0; transform: scale(0.96); } }
+
+/* Questions: the answer unfolds under its question. */
+.unfold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 180ms var(--grow), visibility 0s 180ms; }
+.unfold[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 260ms var(--grow), visibility 0s; }
+.unfold-in { overflow: hidden; min-height: 0; }
+
+/* The strip of pictures. */
+.slides { position: absolute; inset: 0; display: block; overflow: hidden; overflow: clip; }
+.slides-pull { touch-action: pan-y pinch-zoom; }
+.slides-track { position: absolute; inset: 0; display: block; will-change: transform; transition: transform 420ms var(--travel); }
+/* Each photo is its own layer, so a neighbour that comes or goes does not redraw the others. */
+.slide { position: absolute; top: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+.lightbox-strip { z-index: 0; }
+
+/* A photo on its way from one frame to another. */
+.photo-flight { position: fixed; top: 0; left: 0; overflow: hidden; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.photo-flight > div { position: absolute; will-change: transform; }
+.photo-flight img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+[data-flying] .slides, [data-flying] .pcard-img { opacity: 0; }
+
+/* Back in the list: "you were here". */
+[data-home-card] { border-radius: var(--radius-card); }
+[data-home-card][data-was-open] { animation: wasOpen 1600ms ease-out both; }
+@keyframes wasOpen { 0%, 45% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+
+/* The keyboard gets the result at once. */
+html[data-input="key"] :is(.pop, .unfold, .cat-more, .slides-track, .hero-text) { transition: none !important; }
+html[data-input="key"] .grown { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .cookie-ask .cookie-note { animation: none; }
+  .pop, .pop[data-open="true"], .unfold, .unfold[data-open="true"], .cat-more, .cat-more[data-open="true"], .slides-track, .hero-text { transition: none !important; }
+  .grown { animation: none; }
+  .btn:active:not(:disabled), .pcard:active .pcard-article { transform: none !important; }
+  .pcard-img, .loc-img, .agent-img { transform: none !important; }
 }

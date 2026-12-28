@@ -1,14 +1,12 @@
 import { CSSProperties } from "react";
 import { homeStats } from "@/lib/data";
 import { getProperties } from "@/lib/properties";
-import { CountUp } from "../motion/CountUp";
-import { RevealStagger } from "../motion/RevealStagger";
 
 export async function StatsBand() {
   const stats = homeStats(await getProperties());
   return (
     <section style={statStyles.band}>
-      <RevealStagger className="wrap stat-row" style={statStyles.row} y={20} stagger={0.1}>
+      <div className="wrap stat-row" style={statStyles.row}>
         {stats.map((s, i) => (
           <div
             key={s.label}
@@ -16,12 +14,12 @@ export async function StatsBand() {
             style={{ ...statStyles.cell, borderLeft: i ? "1px solid var(--border)" : "none" }}
           >
             <div style={statStyles.num}>
-              <CountUp end={s.value} />
+              {s.value.toLocaleString("en-US")}
             </div>
             <div className="t-meta">{s.label}</div>
           </div>
         ))}
-      </RevealStagger>
+      </div>
     </section>
   );
 }

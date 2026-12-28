@@ -1,21 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, BedDouble, Bath, Maximize, Maximize2, Car, CalendarDays, Home, Check, MapPin, Heart, Share2, CheckCheck, ShieldCheck } from "lucide-react";
 import { formatDay } from "@/lib/checker/date";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { PLAIN } from "@/lib/image";
 import { photoAlt } from "@/lib/scenes";
 import { type Property } from "@/lib/data";
 import { Price } from "../Price";
 import { useFavorites } from "@/lib/favorites";
 import { recordRecent } from "@/lib/recent";
 import { agentForProperty } from "@/lib/agents";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import { Reveal } from "../motion/Reveal";
-import { RevealStagger } from "../motion/RevealStagger";
+import { boxOf, ratioOf } from "@/lib/move";
+import { Slides } from "../move/Slides";
+import type { Shot } from "./Lightbox";
 import { RequestViewing } from "./RequestViewing";
 import { MapView } from "./MapView";
 import { LazyOnVisible } from "../motion/LazyOnVisible";
@@ -28,7 +28,8 @@ const MortgageCalculator = dynamic(() => import("./MortgageCalculator").then((m)
 });
 
 // Only loaded the moment the user opens the fullscreen gallery.
-const Lightbox = dynamic(() => import("./Lightbox").then((m) => m.Lightbox), { ssr: false });
+const loadLightbox = () => import("./Lightbox").then((m) => m.Lightbox);
+const Lightbox = dynamic(loadLightbox, { ssr: false });
 
 export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] }) {
   const images = p.gallery && p.gallery.length ? p.gallery : [p.img];
@@ -37,13 +38,20 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
   const [copied, setCopied] = useState(false);
   const { isFavorite, toggle, ready } = useFavorites();
   const fav = ready && isFavorite(p.id);
-  const dir = useRef(1);
-  const mainRef = useRef<HTMLImageElement>(null);
-  const galleryRef = useRef<HTMLDivElement>(null);
+  const [dir, setDir] = useState<1 | -1 | undefined>();
+  const frameRef = useRef<HTMLButtonElement>(null);
+  const from = useRef<Shot | null>(null);
 
-  const selectThumb = (i: number) => {
-    dir.current = i >= active ? 1 : -1;
+  const show = useCallback((i: number, d?: 1 | -1) => {
+    setDir(d);
     setActive(i);
+  }, []);
+
+  // Open the big gallery out of the photo that was pressed.
+  const openGallery = () => {
+    const img = frameRef.current?.querySelector<HTMLImageElement>("img[data-now]");
+    from.current = img && frameRef.current ? { src: img.currentSrc, ratio: ratioOf(img), box: boxOf(frameRef.current) } : null;
+    setLightbox(true);
   };
 
   // Remember this property as recently viewed.
@@ -73,25 +81,15 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
 
   const agent = agentForProperty(p.id);
 
-  // Entrance: main image + thumbnails fade/scale in.
+  // The pictures on both sides are the likely next ones: fetch them once the page has settled.
+  const [warm, setWarm] = useState(false);
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".pd-main", { opacity: 0, scale: 1.04, duration: 0.8, ease: "power3.out" });
-      gsap.from(".pd-thumb", { opacity: 0, y: 14, duration: 0.5, stagger: 0.07, ease: "power3.out", delay: 0.15 });
-    }, galleryRef);
-    return () => ctx.revert();
+    const t = window.setTimeout(() => {
+      setWarm(true);
+      void loadLightbox();
+    }, 1800);
+    return () => window.clearTimeout(t);
   }, []);
-
-  // Slide the main image in from the side whenever a thumbnail is selected.
-  useEffect(() => {
-    if (prefersReducedMotion() || !mainRef.current) return;
-    gsap.fromTo(
-      mainRef.current,
-      { opacity: 0.2, xPercent: dir.current * 14 },
-      { opacity: 1, xPercent: 0, duration: 0.5, ease: "power3.out" }
-    );
-  }, [active]);
 
   const stats = [
     { Icon: BedDouble, label: "Bedrooms", value: p.beds },
@@ -109,7 +107,7 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
 
   return (
     <div className="wrap" style={{ paddingTop: "calc(var(--header-h) + 28px)", paddingBottom: 80 }}>
-      <nav aria-label="Breadcrumb" style={dStyles.crumbs}>
+      <nav aria-label="Breadcrumb" data-crumbs style={dStyles.crumbs}>
         <Link href="/" style={dStyles.crumbLink}>Home</Link>
         <ChevronRight size={14} />
         <Link href={p.listingType === "rent" ? "/rent" : "/properties"} style={dStyles.crumbLink}>
@@ -121,22 +119,30 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
 
       <div className="pd-grid" style={dStyles.grid}>
         {/* Gallery */}
-        <div ref={galleryRef}>
-          <button style={dStyles.mainWrap} onClick={() => setLightbox(true)} aria-label="Open fullscreen gallery">
+        <div>
+          <button ref={frameRef} data-home-photo={p.id} style={dStyles.mainWrap} onClick={openGallery} onPointerEnter={() => setWarm(true)} aria-label="Open fullscreen gallery">
             <span style={dStyles.zoomCue} aria-hidden>
               <Maximize2 size={16} />
             </span>
-            <Image
-              ref={mainRef}
-              className="pd-main"
-              src={images[active]}
-              alt={photoAlt(images[active], p.title, active)}
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 60vw"
-              placeholder="blur"
-              blurDataURL={BLUR_DATA_URL}
-              style={dStyles.mainImg}
+            <Slides
+              index={active}
+              dir={dir}
+              count={images.length}
+              warm={warm}
+              onIndex={show}
+              render={(i, now) => (
+                <Image
+                  data-now={now ? "" : undefined}
+                  src={images[i]}
+                  alt={now ? photoAlt(images[i], p.title, i) : ""}
+                  fill
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : "eager"}
+                  sizes="(max-width: 1023px) 100vw, 60vw"
+                  placeholder={PLAIN}
+                  style={dStyles.mainImg}
+                />
+              )}
             />
             <span className={badgeClass} style={{ ...dStyles.badge, ...badgeStyle }}>
               {p.badge}
@@ -147,18 +153,18 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
               <button
                 key={src + i}
                 className="pd-thumb"
-                onClick={() => selectThumb(i)}
+                onClick={() => show(i, i > active ? 1 : -1)}
                 aria-label={`View image ${i + 1}`}
                 style={{ ...dStyles.thumb, ...(i === active ? dStyles.thumbOn : {}) }}
               >
-                <Image src={src} alt="" fill sizes="120px" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={dStyles.thumbImg} />
+                <Image src={src} alt="" fill sizes="120px" placeholder={PLAIN} style={dStyles.thumbImg} />
               </button>
             ))}
           </div>
         </div>
 
         {/* Info card */}
-        <Reveal style={dStyles.infoCard} x={24}>
+        <div style={dStyles.infoCard}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div className="t-label" style={{ color: "var(--accent)" }}>
               {p.type}
@@ -221,20 +227,20 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
               <div className="t-meta" style={{ fontSize: 12.5 }}>{agent.role}</div>
             </div>
           </Link>
-        </Reveal>
+        </div>
       </div>
 
       {/* Description + features */}
       <div className="pd-lower" style={dStyles.lower}>
-        <Reveal>
+        <div>
           <h2 className="h-section" style={{ fontSize: 24, marginBottom: 14 }}>
             About this property
           </h2>
           <p className="lead" style={{ maxWidth: "60ch" }}>
             {p.description}
           </p>
-        </Reveal>
-        <Reveal delay={0.1} style={dStyles.featCard}>
+        </div>
+        <div style={dStyles.featCard}>
           <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 16px" }}>Features</h3>
           <div style={dStyles.featGrid}>
             {p.features.map((f) => (
@@ -246,34 +252,34 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
               </div>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
 
       {p.listingType === "sale" && (
-        <Reveal style={{ marginTop: 40 }}>
+        <div style={{ marginTop: 40 }}>
           <MortgageCalculator price={p.price} />
-        </Reveal>
+        </div>
       )}
 
-      <Reveal style={{ marginTop: 40 }}>
+      <div style={{ marginTop: 40 }}>
         <h2 className="h-section" style={{ fontSize: 22, marginBottom: 16 }}>
           Location
         </h2>
         <LazyOnVisible minHeight={320}>
           <MapView properties={[p]} single height={320} zoom={13} />
         </LazyOnVisible>
-      </Reveal>
+      </div>
 
       {similar.length > 0 && (
         <div style={{ marginTop: 56 }}>
           <h2 className="h-section" style={{ fontSize: 24, marginBottom: 24 }}>
             Similar properties
           </h2>
-          <RevealStagger className="similar-grid" style={dStyles.similarGrid} stagger={0.1} y={28}>
+          <div className="similar-grid" style={dStyles.similarGrid}>
             {similar.map((sp) => (
               <PropertyCard key={sp.id} p={sp} />
             ))}
-          </RevealStagger>
+          </div>
         </div>
       )}
 
@@ -282,8 +288,14 @@ export function PropertyDetail({ p, all = [] }: { p: Property; all?: Property[] 
           images={images}
           index={active}
           title={p.title}
-          onClose={() => setLightbox(false)}
-          onIndex={(i) => setActive(i)}
+          onClose={() => {
+            setLightbox(false);
+            frameRef.current?.focus({ preventScroll: true });
+          }}
+          onIndex={show}
+          dir={dir}
+          from={from.current}
+          home={frameRef}
         />
       )}
     </div>
@@ -295,7 +307,7 @@ const dStyles: Record<string, CSSProperties> = {
   crumbLink: { color: "var(--fg2)" },
   grid: { display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 40, alignItems: "start" },
   mainWrap: { position: "relative", display: "block", width: "100%", padding: 0, border: 0, borderRadius: "var(--radius-card)", overflow: "hidden", aspectRatio: "16 / 11", background: "var(--border)", boxShadow: "var(--shadow-md)", cursor: "zoom-in" },
-  zoomCue: { position: "absolute", top: 16, right: 16, zIndex: 2, width: 36, height: 36, borderRadius: 999, background: "rgba(15,18,14,0.55)", color: "#fff", display: "grid", placeItems: "center", backdropFilter: "blur(4px)" },
+  zoomCue: { position: "absolute", top: 16, right: 16, zIndex: 2, width: 36, height: 36, borderRadius: 999, background: "rgba(15,18,14,0.55)", color: "#fff", display: "grid", placeItems: "center" },
   similarGrid: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 },
   mainImg: { width: "100%", height: "100%", objectFit: "cover", display: "block" },
   badge: { position: "absolute", top: 16, left: 16 },

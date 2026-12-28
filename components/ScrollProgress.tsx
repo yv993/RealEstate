@@ -12,7 +12,7 @@ export function ScrollProgress() {
     const onScroll = () => {
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
-      el.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : "0%";
+      el.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -26,4 +26,4 @@ export function ScrollProgress() {
   return <div ref={ref} aria-hidden style={bar} />;
 }
 
-const bar: CSSProperties = { position: "fixed", top: 0, left: 0, height: 3, width: "0%", background: "var(--accent)", zIndex: 100, pointerEvents: "none", transition: "width 80ms linear" };
+const bar: CSSProperties = { position: "fixed", top: 0, left: 0, height: 3, width: "100%", transform: "scaleX(0)", transformOrigin: "0 0", background: "var(--accent)", zIndex: 100, pointerEvents: "none" };

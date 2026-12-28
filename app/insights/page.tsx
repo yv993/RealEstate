@@ -5,10 +5,9 @@ import { Clock } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/motion/Reveal";
 import { ARTICLES, readingMinutes } from "@/lib/insights";
 import { SCENES, sceneUrl } from "@/lib/scenes";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { PLAIN } from "@/lib/image";
 
 export const metadata = {
   title: "Insights — The Armenian Property Market — Tner",
@@ -31,10 +30,10 @@ export default function InsightsPage() {
       <div className="section wrap">
         <div className="insights-grid" style={grid}>
           {ARTICLES.map((a) => (
-            <Reveal key={a.slug}>
+            <div key={a.slug}>
               <Link href={`/insights/${a.slug}`} className="loc-card" style={card}>
                 <div style={imgWrap}>
-                  <Image src={sceneUrl(a.scene, 800)} alt={SCENES[a.scene].alt} fill sizes="(max-width: 1023px) 100vw, 33vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} className="loc-img" style={{ objectFit: "cover" }} />
+                  <Image src={sceneUrl(a.scene, 800)} alt={SCENES[a.scene].alt} fill sizes="(max-width: 1023px) 100vw, 33vw" placeholder={PLAIN} className="loc-img" style={{ objectFit: "cover" }} />
                 </div>
                 <div style={{ padding: "20px 22px 22px" }}>
                   <div style={meta}>
@@ -49,7 +48,7 @@ export default function InsightsPage() {
                   <p className="t-meta" style={{ lineHeight: 1.6 }}>{a.excerpt}</p>
                 </div>
               </Link>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

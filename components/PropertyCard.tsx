@@ -3,9 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { BedDouble, Bath, Maximize, MapPin, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { type Property } from "@/lib/data";
-import { BLUR_DATA_URL } from "@/lib/image";
-import { Tilt } from "./motion/Tilt";
-import { SpotlightCard } from "./motion/SpotlightCard";
+import { PLAIN } from "@/lib/image";
 import { FavoriteButton } from "./FavoriteButton";
 import { CompareButton } from "./CompareButton";
 import { Price } from "./Price";
@@ -13,7 +11,8 @@ import { InterestButton } from "./InterestButton";
 import { formatDay } from "@/lib/checker/date";
 
 // Shared component: server-rendered wherever possible. Hover is pure CSS; the only
-// interactive bits are small client islands. Tilt/SpotlightCard are client wrappers.
+// interactive bits are small client islands. components/move/HomeFlight.tsx makes the photo
+// (.pcard-media) grow into the home's page and come back.
 export function PropertyCard({ p }: { p: Property }) {
   const badgeClass =
     p.badge === "Available" ? "badge badge-success" : p.badge === "New" ? "badge" : "badge badge-dark";
@@ -23,18 +22,16 @@ export function PropertyCard({ p }: { p: Property }) {
       : {};
 
   return (
-    <SpotlightCard>
-      <Tilt max={5} scale={1.015}>
+    <div data-home-card={p.id} className="pcard-seat">
         <Link href={`/properties/${p.id}`} className="pcard" style={{ textDecoration: "none" }}>
           <div className="pcard-article" style={pcStyles.card}>
-            <div style={pcStyles.media}>
+            <div className="pcard-media" style={pcStyles.media}>
               <Image
                 src={p.img}
                 alt={p.title}
                 fill
                 sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                placeholder="blur"
-                blurDataURL={BLUR_DATA_URL}
+                placeholder={PLAIN}
                 className="pcard-img"
                 style={{ objectFit: "cover" }}
               />
@@ -82,8 +79,7 @@ export function PropertyCard({ p }: { p: Property }) {
             </div>
           </div>
         </Link>
-      </Tilt>
-    </SpotlightCard>
+    </div>
   );
 }
 

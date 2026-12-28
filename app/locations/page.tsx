@@ -5,11 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/motion/Reveal";
 import { getProperties } from "@/lib/properties";
 import { AREAS } from "@/lib/locations";
 import { SCENES, sceneUrl } from "@/lib/scenes";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { PLAIN } from "@/lib/image";
 
 export const metadata = {
   title: "Neighbourhoods & Regions in Armenia — Tner",
@@ -34,10 +33,10 @@ export default async function LocationsPage() {
       <div className="section wrap">
         <div className="locations-grid" style={grid}>
           {areas.map((a) => (
-            <Reveal key={a.slug}>
+            <div key={a.slug}>
               <Link href={`/locations/${a.slug}`} className="loc-card" style={card}>
                 <div style={imgWrap}>
-                  <Image src={sceneUrl(a.scene, 900)} alt={SCENES[a.scene].alt} fill sizes="(max-width: 1023px) 100vw, 33vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} className="loc-img" style={{ objectFit: "cover" }} />
+                  <Image src={sceneUrl(a.scene, 900)} alt={SCENES[a.scene].alt} fill sizes="(max-width: 1023px) 100vw, 33vw" placeholder={PLAIN} className="loc-img" style={{ objectFit: "cover" }} />
                   <div style={scrim} />
                   <div style={content}>
                     <div style={{ fontSize: 12.5, fontWeight: 600, opacity: 0.9 }}>{a.count} {a.count === 1 ? "property" : "properties"}</div>
@@ -49,7 +48,7 @@ export default async function LocationsPage() {
                   </span>
                 </div>
               </Link>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

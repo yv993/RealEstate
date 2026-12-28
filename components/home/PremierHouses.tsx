@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getProperties } from "@/lib/properties";
 import { PropertyCard } from "../PropertyCard";
-import { Reveal } from "../motion/Reveal";
-import { RevealStagger } from "../motion/RevealStagger";
 
 export async function PremierHouses() {
   // The same source as the lists, so a home the agent called "not free" leaves this row too.
@@ -13,29 +11,29 @@ export async function PremierHouses() {
     <section className="section wrap">
       <div style={prStyles.head}>
         <div>
-          <Reveal as="p" className="eyebrow">
+          <p className="eyebrow">
             Our portfolio
-          </Reveal>
-          <Reveal as="h2" className="h-section" style={{ fontSize: 34 }} delay={0.05}>
+          </p>
+          <h2 className="h-section" style={{ fontSize: 34 }}>
             Explore our premier houses
-          </Reveal>
-          <Reveal as="p" className="lead" style={{ marginTop: 12 }} delay={0.1}>
+          </h2>
+          <p className="lead" style={{ marginTop: 12 }}>
             Six of the sample homes. Open one for photos, the map, a mortgage calculator and a
             viewing request.
-          </Reveal>
+          </p>
         </div>
-        <Reveal delay={0.1} style={{ flexShrink: 0 }}>
+        <div style={{ flexShrink: 0 }}>
           <Link href="/properties" className="btn btn-primary btn-pill">
             See All Properties
             <ArrowUpRight size={16} />
           </Link>
-        </Reveal>
+        </div>
       </div>
-      <RevealStagger className="premier-grid" style={prStyles.grid} stagger={0.1} y={34}>
+      <div className="premier-grid" style={prStyles.grid}>
         {list.map((p) => (
           <PropertyCard key={p.id} p={p} />
         ))}
-      </RevealStagger>
+      </div>
     </section>
   );
 }

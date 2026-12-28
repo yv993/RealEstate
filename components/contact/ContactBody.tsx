@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState, ReactNode, CSSProperties } from "react";
 import { Phone, Mail, MapPin, Check, Info, ArrowUpRight } from "lucide-react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useToast } from "@/lib/toast";
 import { track } from "@/lib/track";
 import { SAMPLE_EMAIL, SAMPLE_PHONE } from "@/lib/site";
 import { ConceptNote } from "../ConceptNote";
-import { Reveal } from "../motion/Reveal";
 
 type FormState = { name: string; email: string; phone: string; interest: string; message: string };
 
@@ -108,19 +106,12 @@ export function ContactBody() {
     // The form is gone and the page is shorter: bring the answer into view and read it out.
     successRef.current.focus({ preventScroll: true });
     successRef.current.scrollIntoView({ block: "center", behavior: "auto" });
-    if (!prefersReducedMotion()) {
-      gsap.fromTo(
-        successRef.current.children,
-        { opacity: 0, y: 16, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.6)", stagger: 0.08 }
-      );
-    }
   }, [sent]);
 
   return (
     <section className="contact-section">
       <div className="contact-grid" style={ctStyles.grid}>
-        <Reveal style={ctStyles.left} x={-24}>
+        <div style={ctStyles.left}>
           <p className="eyebrow">Get in touch</p>
           <h2 className="h-section" style={{ fontSize: 34 }}>
             Let&apos;s find your next address
@@ -143,9 +134,9 @@ export function ContactBody() {
               </div>
             ))}
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1} style={ctStyles.formCard} x={24}>
+        <div style={ctStyles.formCard}>
           {sent ? (
             <div ref={successRef} style={ctStyles.success} role="status" tabIndex={-1}>
               <span style={{ ...ctStyles.successIcon, ...(sent === "demo" ? ctStyles.demoIcon : {}) }}>
@@ -226,7 +217,7 @@ export function ContactBody() {
               </button>
             </form>
           )}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

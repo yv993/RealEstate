@@ -5,8 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { User, Mail, Lock, Heart, Info, ArrowUpRight } from "lucide-react";
 import { IMG } from "@/lib/data";
-import { BLUR_DATA_URL } from "@/lib/image";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { PLAIN } from "@/lib/image";
 import { ConceptNote } from "../ConceptNote";
 
 type FormState = { name: string; email: string; password: string; agree: boolean };
@@ -29,20 +28,7 @@ export function SignupBody() {
   const [form, setForm] = useState<FormState>({ name: "", email: "", password: "", agree: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((p) => ({ ...p, [k]: v }));
-
-  // Entrance animation for the whole panel.
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".su-aside", { opacity: 0, x: 40, duration: 0.9 }, 0)
-        .from(".su-anim", { opacity: 0, y: 22, duration: 0.7, stagger: 0.08 }, 0.2);
-    }, el);
-    return () => ctx.revert();
-  }, []);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +42,7 @@ export function SignupBody() {
   };
 
   return (
-    <div ref={rootRef} className="signup-grid" style={suStyles.grid}>
+    <div className="signup-grid" style={suStyles.grid}>
       {/* Form side */}
       <div style={suStyles.formSide}>
         <div style={suStyles.formInner}>
@@ -78,21 +64,21 @@ export function SignupBody() {
             </div>
           ) : (
             <>
-              <p className="eyebrow su-anim">Create account</p>
-              <h1 className="h-hero su-anim" style={{ fontSize: 38, marginBottom: 10 }}>
+              <p className="eyebrow">Create account</p>
+              <h1 className="h-hero" style={{ fontSize: 38, marginBottom: 10 }}>
                 Join Tner
               </h1>
-              <p className="lead su-anim" style={{ marginBottom: 26 }}>
+              <p className="lead" style={{ marginBottom: 26 }}>
                 Save homes, compare them, and ask for a viewing, all in one calm place.
               </p>
 
-              <div className="su-anim">
+              <div >
                 <ConceptNote style={{ marginBottom: 22 }}>
                   Concept site: this form is a sample and makes no account. Please do not type a password you use elsewhere.
                 </ConceptNote>
               </div>
 
-              <form onSubmit={submit} noValidate className="su-anim">
+              <form onSubmit={submit} noValidate >
                 <Field label="Full name" err={errors.name}>
                   <div style={suStyles.inputWrap}>
                     <User size={17} color="var(--fg2)" style={suStyles.inputIcon} />
@@ -130,7 +116,7 @@ export function SignupBody() {
                 </button>
               </form>
 
-              <p className="su-anim t-meta" style={{ textAlign: "center", marginTop: 20 }}>
+              <p className="t-meta" style={{ textAlign: "center", marginTop: 20 }}>
                 Questions? <Link href="/contact">Contact us</Link>
               </p>
             </>
@@ -139,8 +125,8 @@ export function SignupBody() {
       </div>
 
       {/* Image aside */}
-      <aside className="su-aside signup-aside" style={suStyles.aside}>
-        <Image src={IMG("1797677019067-2a393ebda6b0", 1200)} alt="" fill sizes="50vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={suStyles.asideImg} />
+      <aside className="signup-aside" style={suStyles.aside}>
+        <Image src={IMG("1797677019067-2a393ebda6b0", 1200)} alt="" fill sizes="50vw" placeholder={PLAIN} style={suStyles.asideImg} />
         <div style={suStyles.asideScrim} />
         <div style={suStyles.asideContent}>
           <span style={suStyles.asideBadge}>
@@ -172,7 +158,7 @@ const suStyles: Record<string, CSSProperties> = {
   success: { textAlign: "center", padding: "20px 0" },
   successIcon: { width: 68, height: 68, borderRadius: 999, background: "var(--accent-tint)", color: "var(--accent-hover)", display: "inline-grid", placeItems: "center" },
   aside: { position: "relative", overflow: "hidden", borderRadius: "0 0 0 0" },
-  asideImg: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", animation: "kenburns 22s var(--ease) infinite alternate" },
+  asideImg: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" },
   asideScrim: { position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(15,18,14,0.30), rgba(15,18,14,0.72))" },
   asideContent: { position: "relative", zIndex: 2, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 48, color: "#fff" },
   asideBadge: { display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", padding: "8px 14px", borderRadius: 999, background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.25)", backdropFilter: "blur(6px)", fontSize: 13, fontWeight: 500, marginBottom: 18 },

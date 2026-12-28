@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Sparkles, X, ArrowUp, Headset, ShieldCheck, MapPin, CircleAlert } from "lucide-react";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { PLAIN } from "@/lib/image";
+import { popIn } from "@/lib/move";
 import { useCurrency } from "@/lib/currency";
 import { formatDay } from "@/lib/checker/date";
 import type { HomeCard, Part } from "@/lib/chat/reply";
@@ -52,6 +53,11 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   const userCount = msgs.filter((m) => m.role === "user").length;
   const atLimit = userCount >= MAX_MESSAGES;
   const canType = status === "connected" && !atLimit;
+
+  // Open = it grows out of the round button in the corner.
+  useLayoutEffect(() => {
+    if (panelRef.current) popIn(panelRef.current);
+  }, []);
 
   // Ask the server whether the adviser is switched on (a yes or no only).
   useEffect(() => {
@@ -377,7 +383,7 @@ function HomeCardView({ home, onClick }: { home: HomeCard; onClick: () => void }
   return (
     <Link href={`/properties/${home.id}`} className="chat-home" onClick={onClick}>
       <span className="chat-home-img">
-        <Image src={home.img} alt="" fill sizes="96px" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+        <Image src={home.img} alt="" fill sizes="96px" placeholder={PLAIN} style={{ objectFit: "cover" }} />
       </span>
       <span className="chat-home-body">
         <span className="chat-home-title">{home.title}</span>

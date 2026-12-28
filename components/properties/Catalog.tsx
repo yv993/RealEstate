@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, CSSProperties } from "react";
-import { ChevronDown, Search, X, LayoutGrid, Map as MapIcon, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X, LayoutGrid, Map as MapIcon, ChevronLeft, ChevronRight } from "lucide-react";
 import { type Property } from "@/lib/data";
 import { PropertyCard } from "../PropertyCard";
 import { MapView } from "./MapView";
 import { PriceRange } from "./PriceRange";
 import { useCurrency } from "@/lib/currency";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { useGlide } from "../move/useGlide";
 
 const SORTS = ["Newest", "Price: Low to High", "Price: High to Low"];
 const PAGE_SIZE = 9;
 // Links carry "200" (the home page search too) or, from older links, "200+"; the lists show "200+".
 const plus = (v: string) => (v ? v.replace("+", "") + "+" : "");
 type Mode = "all" | "buy" | "rent";
+// Phone: were the filters open? Kept for the way back from a home, so the list is as tall as it was.
+let filtersWereOpen = false;
 
 function Dropdown({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -22,8 +24,17 @@ function Dropdown({ label, value, options, onChange }: { label: string; value: s
     const h = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !ref.current?.contains(document.activeElement)) return;
+      setOpen(false);
+      ref.current.querySelector("button")?.focus();
+    };
     document.addEventListener("mousedown", h);
-    return () => document.removeEventListener("mousedown", h);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", h);
+      document.removeEventListener("keydown", esc);
+    };
   }, []);
   return (
     <div ref={ref} style={{ position: "relative" }}>
@@ -31,15 +42,13 @@ function Dropdown({ label, value, options, onChange }: { label: string; value: s
         <span style={{ color: value ? "var(--fg1)" : "var(--fg2)" }}>{value || label}</span>
         <ChevronDown size={16} color="var(--fg2)" />
       </button>
-      {open && (
-        <div style={catStyles.panel}>
-          {options.map((o) => (
-            <button key={o} aria-pressed={o === value} style={{ ...catStyles.opt, ...(o === value ? catStyles.optOn : {}) }} onClick={() => { onChange(o === value ? "" : o); setOpen(false); }}>
-              {o}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="pop" data-open={open} inert={!open} style={catStyles.panel}>
+        {options.map((o) => (
+          <button key={o} aria-pressed={o === value} style={{ ...catStyles.opt, ...(o === value ? catStyles.optOn : {}) }} onClick={() => { onChange(o === value ? "" : o); setOpen(false); ref.current?.querySelector("button")?.focus({ preventScroll: true }); }}>
+            {o}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -55,7 +64,15 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
   const [view, setView] = useState<"list" | "map">("list");
   const [page, setPage] = useState(1);
   const [hydrated, setHydrated] = useState(false);
+  // Phone only: the filters unfold under their button. Wider screens always show them (globals.css, .cat-more).
+  const [showFilters, setShowFilters] = useState(filtersWereOpen);
+  useEffect(() => {
+    filtersWereOpen = showFilters;
+  }, [showFilters]);
   const gridRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLDivElement>(null);
+  // The page number from the address bar survives the first run of the "back to page 1" rule.
+  const keepPage = useRef(true);
   const set = (k: string, v: string) => setF((p) => ({ ...p, [k]: v }));
 
   // Price bounds for the current Buy/Rent/All mode.
@@ -84,6 +101,8 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     setF({ loc: sp.get("loc") ?? "", type: sp.get("type") ?? "", beds: sp.get("beds") ?? "", area: sp.get("area") ?? "" });
     if (sp.get("sort")) setSort(sp.get("sort")!);
     if (sp.get("view") === "map") setView("map");
+    // So that going back from a home finds the card it came from.
+    if (Number(sp.get("page")) > 1) setPage(Number(sp.get("page")));
     // Read each price end on its own: links from the home search carry only one ("Under $200k").
     const num = (v: string | null) => (v !== null && v.trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
     const pmin = num(sp.get("pmin"));
@@ -106,9 +125,10 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     if (price && Number.isFinite(price[1]) && price[1] !== bounds.max) sp.set("pmax", String(price[1]));
     if (sort !== "Newest") sp.set("sort", sort);
     if (view !== "list") sp.set("view", view);
+    if (page > 1) sp.set("page", String(page));
     const qs = sp.toString();
     window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
-  }, [mode, query, f, price, sort, view, hydrated, bounds]);
+  }, [mode, query, f, price, sort, view, page, hydrated, bounds]);
 
   // Reset the price range only when the visitor switches Buy/Rent/All. (An effect on [mode] also
   // fired when the link's own ?mode= was read on load, and wiped the link's price.)
@@ -140,12 +160,20 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
   }, [all, f, query, sort, mode, effPrice]);
 
   // Reset to page 1 whenever the result set changes.
-  useEffect(() => setPage(1), [f, query, sort, mode, price]);
+  useEffect(() => {
+    if (!hydrated) return;
+    if (keepPage.current) {
+      keepPage.current = false;
+      return;
+    }
+    setPage(1);
+  }, [f, query, sort, mode, price, hydrated]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageClamped = Math.min(page, totalPages);
   const startIdx = (pageClamped - 1) * PAGE_SIZE;
   const visible = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+  const filterCount = [f.loc, f.type, f.beds, f.area, price].filter(Boolean).length;
   const hasFilters = query || f.loc || f.type || f.beds || f.area || price;
 
   const clearAll = () => {
@@ -154,27 +182,32 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
     setPrice(null);
   };
 
-  // Re-animate cards when the visible set changes.
-  useEffect(() => {
-    const el = gridRef.current;
-    if (!el) return;
-    if (prefersReducedMotion()) {
-      gsap.set(el.children, { opacity: 1, y: 0 });
-      return;
-    }
-    gsap.fromTo(el.children, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.06, overwrite: true });
-  }, [pageClamped, sort, f, query, mode, view, effPrice]);
+  // Filter = homes that stay glide, the others fade where they are. Next page = the strip.
+  const filterKey = JSON.stringify([f, query, sort, mode, price, view]);
+  useGlide(gridRef, ghostRef, visible.map((p) => p.id).join(), filterKey, pageClamped, hydrated);
 
   const locs = [...new Set(all.map((p) => p.location.split(",").pop()!.trim()))];
 
   return (
     <>
-      <div style={catStyles.modeRow}>
-        {([{ k: "all", label: "All" }, { k: "buy", label: "Buy" }, { k: "rent", label: "Rent" }] as { k: Mode; label: string }[]).map((m) => (
-          <button key={m.k} onClick={() => pickMode(m.k)} aria-pressed={mode === m.k} style={{ ...catStyles.modeBtn, ...(mode === m.k ? catStyles.modeBtnOn : {}) }}>
-            {m.label}
-          </button>
-        ))}
+      <div className="cat-head">
+        <div className="cat-modes" style={catStyles.modeRow}>
+          {([{ k: "all", label: "All" }, { k: "buy", label: "Buy" }, { k: "rent", label: "Rent" }] as { k: Mode; label: string }[]).map((m) => (
+            <button key={m.k} onClick={() => pickMode(m.k)} aria-pressed={mode === m.k} style={{ ...catStyles.modeBtn, ...(mode === m.k ? catStyles.modeBtnOn : {}) }}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <button className="cat-more-btn" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters} aria-controls="cat-more cat-price">
+          <SlidersHorizontal size={16} aria-hidden />
+          Filters
+          {filterCount > 0 && (
+            <span className="cat-count">
+              {filterCount}
+              <span className="sr-only"> set</span>
+            </span>
+          )}
+        </button>
       </div>
 
       <div className="cat-bar" style={catStyles.barCard}>
@@ -182,19 +215,31 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
           <Search size={16} color="var(--fg2)" />
           <input style={catStyles.searchInput} placeholder="Search by name or location…" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
-        <Dropdown label="Location" value={f.loc} options={locs} onChange={(v) => set("loc", v)} />
-        <Dropdown label="Type" value={f.type} options={["Apartment", "House", "Villa", "Estate"]} onChange={(v) => set("type", v)} />
-        <Dropdown label="Bedrooms" value={plus(f.beds)} options={["3+", "4+", "5+"]} onChange={(v) => set("beds", v.replace("+", ""))} />
-        <Dropdown label="Min area" value={plus(f.area)} options={["100+", "200+", "300+", "400+"]} onChange={(v) => set("area", v.replace("+", ""))} />
+        <div className="cat-more" id="cat-more" data-open={showFilters}>
+          <div className="cat-more-in">
+            <Dropdown label="Location" value={f.loc} options={locs} onChange={(v) => set("loc", v)} />
+            <Dropdown label="Type" value={f.type} options={["Apartment", "House", "Villa", "Estate"]} onChange={(v) => set("type", v)} />
+            <Dropdown label="Bedrooms" value={plus(f.beds)} options={["3+", "4+", "5+"]} onChange={(v) => set("beds", v.replace("+", ""))} />
+            <Dropdown label="Min area" value={plus(f.area)} options={["100+", "200+", "300+", "400+"]} onChange={(v) => set("area", v.replace("+", ""))} />
+            <div className="cat-sort-phone">
+              <Dropdown label="Sort" value={sort} options={SORTS} onChange={(v) => setSort(v || "Newest")} />
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div style={catStyles.priceCard}>
-        <PriceRange min={bounds.min} max={bounds.max} step={bounds.step} value={shownPrice} onChange={(v) => setPrice(v)} format={format} />
+      <div className="cat-more" id="cat-price" data-open={showFilters}>
+        <div className="cat-more-in">
+          <div style={catStyles.priceCard}>
+            <PriceRange min={bounds.min} max={bounds.max} step={bounds.step} value={shownPrice} onChange={(v) => setPrice(v)} format={format} />
+          </div>
+        </div>
       </div>
 
-      <div style={catStyles.toolbar}>
+      <div className="cat-tools" style={catStyles.toolbar}>
         <span className="t-meta">
-          {filtered.length} {filtered.length === 1 ? "property" : "properties"} available
+          {filtered.length} {filtered.length === 1 ? "property" : "properties"}
+          <span className="cat-word"> available</span>
           {hasFilters && (
             <button onClick={clearAll} style={catStyles.clear}>
               <X size={13} />
@@ -211,7 +256,7 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
               <MapIcon size={16} />
             </button>
           </div>
-          <div style={{ width: 200 }}>
+          <div className="cat-sort" style={{ width: 200 }}>
             <Dropdown label="Sort" value={sort} options={SORTS} onChange={(v) => setSort(v || "Newest")} />
           </div>
         </div>
@@ -222,10 +267,13 @@ export function Catalog({ properties, initialListingType }: { properties: Proper
           <MapView properties={filtered} height={600} />
         </div>
       ) : (
-        <div ref={gridRef} className="cat-grid" style={catStyles.grid}>
-          {visible.map((p) => (
-            <PropertyCard key={p.id} p={p} />
-          ))}
+        <div style={catStyles.gridWrap}>
+          <div ref={gridRef} className="cat-grid" style={{ ...catStyles.grid, position: "relative", margin: 0 }}>
+            {visible.map((p) => (
+              <PropertyCard key={p.id} p={p} />
+            ))}
+          </div>
+          <div ref={ghostRef} style={catStyles.ghosts} aria-hidden />
         </div>
       )}
 
@@ -277,6 +325,8 @@ const catStyles: Record<string, CSSProperties> = {
   viewBtnOn: { background: "var(--accent)", color: "#fff" },
   clear: { display: "inline-flex", alignItems: "center", gap: 4, marginLeft: 14, padding: 0, border: 0, background: "transparent", color: "var(--accent)", fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, cursor: "pointer" },
   grid: { maxWidth: "var(--content-max)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 },
+  gridWrap: { position: "relative", maxWidth: "var(--content-max)", margin: "0 auto" },
+  ghosts: { position: "absolute", inset: 0, pointerEvents: "none", zIndex: 1 },
   empty: { textAlign: "center", padding: "70px 0", maxWidth: 420, margin: "0 auto" },
   pager: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 44 },
   pagerBtn: { width: 42, height: 42, padding: 0, justifyContent: "center" },

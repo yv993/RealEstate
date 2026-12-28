@@ -5,7 +5,6 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
 import { PropertyCard } from "@/components/PropertyCard";
-import { RevealStagger } from "@/components/motion/RevealStagger";
 import { getProperties } from "@/lib/properties";
 import { AREAS, getArea } from "@/lib/locations";
 import { SCENES, sceneOg, sceneUrl } from "@/lib/scenes";
@@ -85,11 +84,11 @@ export default async function AreaPage({ params }: Params) {
           {inArea.length > 0 ? `Homes in ${area.name}` : `No listings in ${area.name} right now`}
         </h2>
         {inArea.length > 0 ? (
-          <RevealStagger className="locarea-grid" style={areaGrid} stagger={0.1} y={28}>
+          <div className="locarea-grid" style={areaGrid}>
             {inArea.map((p) => (
               <PropertyCard key={p.id} p={p} />
             ))}
-          </RevealStagger>
+          </div>
         ) : (
           <p className="t-meta" style={{ marginBottom: 20 }}>
             New listings appear here as they come to market.{" "}

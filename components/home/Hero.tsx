@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, CSSProperties } from "react";
+import { useEffect, useMemo, useState, CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Home, Tag, MapPin, BedDouble, ChevronDown, Search, ArrowLeft, ArrowRight } from "lucide-react";
 import { PROPERTIES } from "@/lib/data";
 import { SCENES, sceneUrl } from "@/lib/scenes";
-import { BLUR_DATA_URL } from "@/lib/image";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import { useIsomorphicLayoutEffect } from "../motion/useIsoLayoutEffect";
-import { Magnetic } from "../motion/Magnetic";
-import { PointerParallax } from "../motion/PointerParallax";
+import { PLAIN } from "@/lib/image";
+import { Meet } from "../move/Meet";
+import { Slides } from "../move/Slides";
 
 // Four real places in Armenia. `focus` is the part of the picture a phone keeps
 // (left-right only: on a wide screen the full width always shows).
@@ -23,51 +21,41 @@ const SLIDES: { src: string; alt: string; focus: string }[] = [
 ];
 
 function HeroSlideshow() {
-  const [idx, setIdx] = useState(0);
+  const [at, setAt] = useState<{ i: number; dir?: 1 | -1 }>({ i: 0 });
+  const [warm, setWarm] = useState(false);
+  const idx = at.i;
   const n = SLIDES.length;
-  const imgs = useRef<(HTMLImageElement | null)[]>([]);
-
-  const go = (next: number) => setIdx((next + n) % n);
-
-  // Auto-advance.
+  // The next picture should be there when the arrow is pressed: fetch it once the page has settled.
   useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % n), 5500);
-    return () => clearInterval(t);
-  }, [n]);
-
-  // Slide + Ken-Burns the active image in.
-  useEffect(() => {
-    const el = imgs.current[idx];
-    if (!el || prefersReducedMotion()) return;
-    gsap.fromTo(
-      el,
-      { xPercent: 5, scale: 1.12, opacity: 0 },
-      { xPercent: 0, scale: 1, opacity: 1, duration: 6, ease: "power2.out", overwrite: true }
-    );
-  }, [idx]);
+    const t = window.setTimeout(() => setWarm(true), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
+  // "Next" is the same strip as in the gallery of a home. It never moves by itself.
+  const go = (i: number, dir?: 1 | -1) => setAt({ i: (i + n) % n, dir });
 
   return (
-    <div style={ssStyles.clip}>
-      <PointerParallax className="hero-photo" strength={12} scale={1.06} style={{ position: "absolute", inset: 0 }}>
-        {SLIDES.map((slide, i) => (
-          <Image
-            key={slide.src}
-            ref={(el) => {
-              imgs.current[i] = el;
-            }}
-            src={slide.src}
-            alt={i === idx ? slide.alt : ""}
-            fill
-            priority={i === 0}
-            sizes="(max-width: 639px) 720px, 100vw"
-            placeholder="blur"
-            blurDataURL={BLUR_DATA_URL}
-            style={{ ...ssStyles.img, objectPosition: `${slide.focus} 50%`, opacity: i === idx ? 1 : 0 }}
-          />
-        ))}
-      </PointerParallax>
+    <div style={ssStyles.clip} onPointerEnter={() => setWarm(true)}>
+      <Meet settle className="hero-photo" style={{ position: "absolute", inset: 0 }}>
+        <Slides
+          index={idx}
+          dir={at.dir}
+          count={n}
+          warm={warm}
+          render={(i, now) => (
+            <Image
+              src={SLIDES[i].src}
+              alt={now ? SLIDES[i].alt : ""}
+              fill
+              priority={i === 0}
+              sizes="(max-width: 639px) 720px, 100vw"
+              placeholder={PLAIN}
+              style={{ ...ssStyles.img, objectPosition: `${SLIDES[i].focus} 50%` }}
+            />
+          )}
+        />
+      </Meet>
       <div className="hero-scrim" style={ssStyles.scrim} />
-      <div className="hero-controls" style={ssStyles.controls}>
+      <div className="hero-controls" style={ssStyles.controls} onPointerEnter={() => setWarm(true)}>
         <div style={ssStyles.dots}>
           {SLIDES.map((_, i) => (
             <button
@@ -79,10 +67,10 @@ function HeroSlideshow() {
           ))}
         </div>
         <div style={{ display: "flex", gap: 10 }}>
-          <button style={ssStyles.arrow} onClick={() => go(idx - 1)} aria-label="Previous slide">
+          <button style={ssStyles.arrow} onClick={() => go(idx - 1, -1)} aria-label="Previous slide">
             <ArrowLeft size={18} />
           </button>
-          <button style={ssStyles.arrow} onClick={() => go(idx + 1)} aria-label="Next slide">
+          <button style={ssStyles.arrow} onClick={() => go(idx + 1, 1)} aria-label="Next slide">
             <ArrowRight size={18} />
           </button>
         </div>
@@ -92,23 +80,8 @@ function HeroSlideshow() {
 }
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-
-  useIsomorphicLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-chip", { opacity: 0, y: 16, duration: 0.5, stagger: 0.08 }, 0.1)
-        .from(".hero-title", { opacity: 0, y: 30, duration: 0.9 }, 0.2)
-        .from(".hero-sub", { opacity: 0, y: 22, duration: 0.8 }, 0.4)
-        .from(".hero-search", { opacity: 0, y: 34, duration: 0.9 }, 0.55);
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={ref} className="hero" style={heroStyles.wrap}>
+    <section className="hero" style={heroStyles.wrap}>
       <HeroSlideshow />
       <div className="wrap hero-text" style={heroStyles.content}>
         <div className="hero-chips" style={heroStyles.chips}>
@@ -130,9 +103,7 @@ export function Hero() {
       </div>
       <div className="wrap">
         <div className="hero-search">
-          <PointerParallax strength={-8}>
-            <SearchCard />
-          </PointerParallax>
+          <SearchCard />
         </div>
       </div>
     </section>
@@ -227,12 +198,10 @@ function SearchCard() {
             </button>
           ))}
         </div>
-        <Magnetic>
-          <button type="submit" className="btn btn-primary btn-pill">
-            <Search size={16} />
-            Search Properties
-          </button>
-        </Magnetic>
+        <button type="submit" className="btn btn-primary btn-pill">
+          <Search size={16} />
+          Search Properties
+        </button>
       </div>
     </form>
   );
@@ -240,11 +209,11 @@ function SearchCard() {
 
 const ssStyles: Record<string, CSSProperties> = {
   clip: { position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 },
-  img: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "opacity 1.1s var(--ease)" },
+  img: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" },
   scrim: { position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(15,18,14,0.76) 0%, rgba(15,18,14,0.66) max(55%, 640px), rgba(15,18,14,0.6) max(70%, 760px), rgba(15,18,14,0.14) max(100%, 1400px))" }, // the lengths keep it dark behind the text on phones
   controls: { position: "absolute", right: 32, top: 96, zIndex: 3, display: "flex", alignItems: "center", gap: 16 },
   dots: { display: "flex", gap: 8 },
-  dot: { width: 8, height: 8, borderRadius: 999, border: 0, background: "rgba(255,255,255,0.5)", cursor: "pointer", padding: 0, transition: "all 250ms var(--ease)" },
+  dot: { width: 8, height: 8, borderRadius: 999, border: 0, background: "rgba(255,255,255,0.5)", cursor: "pointer", padding: 0, transition: "width 200ms var(--grow), background-color 200ms" },
   dotOn: { width: 24, background: "#fff" },
   arrow: { width: 42, height: 42, borderRadius: 999, border: "1px solid rgba(255,255,255,0.4)", background: "rgba(255,255,255,0.14)", color: "#fff", display: "grid", placeItems: "center", cursor: "pointer", backdropFilter: "blur(6px)" },
 };

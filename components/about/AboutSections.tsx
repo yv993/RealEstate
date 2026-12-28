@@ -3,22 +3,20 @@ import Image from "next/image";
 import { Check, Gem, Compass, Handshake } from "lucide-react";
 import { IMG, homeStats } from "@/lib/data";
 import { getProperties } from "@/lib/properties";
-import { BLUR_DATA_URL } from "@/lib/image";
-import { Reveal } from "../motion/Reveal";
-import { RevealStagger } from "../motion/RevealStagger";
-import { CountUp } from "../motion/CountUp";
+import { PLAIN } from "@/lib/image";
+import { Meet } from "../move/Meet";
 
 export async function AboutStory() {
   const towns = homeStats(await getProperties())[1].value;
   return (
     <section className="section wrap">
       <div className="about-story" style={abStyles.story}>
-        <Reveal style={abStyles.storyImgs} x={-30}>
-          <div style={abStyles.imgA}>
-            <Image src={IMG("1797677021497-8037fcb4240c", 800)} alt="" fill sizes="(max-width: 1023px) 100vw, 45vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
-          </div>
+        <div style={abStyles.storyImgs}>
+          <Meet style={abStyles.imgA}>
+            <Image src={IMG("1797677021497-8037fcb4240c", 800)} alt="" fill sizes="(max-width: 1023px) 100vw, 45vw" placeholder={PLAIN} style={{ objectFit: "cover" }} />
+          </Meet>
           <div style={abStyles.imgB}>
-            <Image src={IMG("1723810738106-76eba8306dbf", 700)} alt="" fill sizes="(max-width: 1023px) 60vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+            <Image src={IMG("1723810738106-76eba8306dbf", 700)} alt="" fill sizes="(max-width: 1023px) 60vw, 25vw" placeholder={PLAIN} style={{ objectFit: "cover" }} />
           </div>
           <div style={abStyles.expBadge}>
             <span style={{ fontFamily: "var(--font-display)", fontSize: 34, fontWeight: 600 }}>{towns}</span>
@@ -28,8 +26,8 @@ export async function AboutStory() {
               across Armenia
             </span>
           </div>
-        </Reveal>
-        <Reveal delay={0.1} style={abStyles.storyText} x={30}>
+        </div>
+        <div style={abStyles.storyText}>
           <p className="eyebrow">Who we are</p>
           <h2 className="h-section" style={{ fontSize: 36 }}>
             A boutique agency built on trust, not noise.
@@ -53,7 +51,7 @@ export async function AboutStory() {
               </div>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -69,14 +67,14 @@ export function Values() {
     <section style={{ background: "var(--band)" }}>
       <div className="section wrap">
         <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 48px" }}>
-          <Reveal as="p" className="eyebrow" style={{ justifyContent: "center" }}>
+          <p className="eyebrow" style={{ justifyContent: "center" }}>
             Our principles
-          </Reveal>
-          <Reveal as="h2" className="h-section" style={{ fontSize: 34 }} delay={0.05}>
+          </p>
+          <h2 className="h-section" style={{ fontSize: 34 }}>
             What guides every decision we make
-          </Reveal>
+          </h2>
         </div>
-        <RevealStagger className="values-grid" style={abStyles.valGrid} stagger={0.12} y={30}>
+        <div className="values-grid" style={abStyles.valGrid}>
           {items.map((it) => (
             <div key={it.h} style={abStyles.valCard}>
               <span style={abStyles.valIcon}>
@@ -88,7 +86,7 @@ export function Values() {
               </p>
             </div>
           ))}
-        </RevealStagger>
+        </div>
       </div>
     </section>
   );
@@ -98,7 +96,7 @@ export async function AboutStats() {
   const stats = homeStats(await getProperties());
   return (
     <section style={abStyles.statBand}>
-      <RevealStagger className="wrap stat-row" style={abStyles.statRow} y={20} stagger={0.1}>
+      <div className="wrap stat-row" style={abStyles.statRow}>
         {stats.map((s, i) => (
           <div
             key={s.label}
@@ -106,12 +104,12 @@ export async function AboutStats() {
             style={{ ...abStyles.statCell, borderLeft: i ? "1px solid rgba(255,255,255,0.14)" : "none" }}
           >
             <div style={abStyles.statNum}>
-              <CountUp end={s.value} />
+              {s.value.toLocaleString("en-US")}
             </div>
             <div style={{ color: "var(--on-charcoal-2)", fontSize: 14 }}>{s.label}</div>
           </div>
         ))}
-      </RevealStagger>
+      </div>
     </section>
   );
 }
@@ -126,27 +124,27 @@ export function Team() {
   return (
     <section className="section wrap">
       <div style={{ maxWidth: 600, marginBottom: 44 }}>
-        <Reveal as="p" className="eyebrow">
+        <p className="eyebrow">
           The people
-        </Reveal>
-        <Reveal as="h2" className="h-section" style={{ fontSize: 34 }} delay={0.05}>
+        </p>
+        <h2 className="h-section" style={{ fontSize: 34 }}>
           A small team, entirely on your side
-        </Reveal>
-        <Reveal as="p" className="lead" style={{ marginTop: 12 }} delay={0.1}>
+        </h2>
+        <p className="lead" style={{ marginTop: 12 }}>
           Sample profiles: the names are made up and the photos are stock photos.
-        </Reveal>
+        </p>
       </div>
-      <RevealStagger className="team-grid" style={abStyles.teamGrid} stagger={0.1} y={28}>
+      <div className="team-grid" style={abStyles.teamGrid}>
         {team.map((m) => (
           <div key={m.n} className="team-card" style={abStyles.teamCard}>
             <div style={abStyles.teamImgWrap}>
-              <Image src={m.img} alt={m.n} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} className="team-img" style={abStyles.teamImg} />
+              <Image src={m.img} alt={m.n} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" placeholder={PLAIN} className="team-img" style={abStyles.teamImg} />
             </div>
             <div style={{ fontSize: 17, fontWeight: 600, marginTop: 16 }}>{m.n}</div>
             <div className="t-meta">{m.r}</div>
           </div>
         ))}
-      </RevealStagger>
+      </div>
     </section>
   );
 }

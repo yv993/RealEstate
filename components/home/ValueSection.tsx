@@ -6,9 +6,8 @@ import { IMG, homeStats } from "@/lib/data";
 import { getProperties } from "@/lib/properties";
 import { SCENES, sceneUrl } from "@/lib/scenes";
 import { Price } from "../Price";
-import { Reveal } from "../motion/Reveal";
-import { PointerParallax } from "../motion/PointerParallax";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { Meet } from "../move/Meet";
+import { PLAIN } from "@/lib/image";
 
 export async function ValueSection() {
   const homes = await getProperties();
@@ -18,33 +17,33 @@ export async function ValueSection() {
   return (
     <section className="section wrap">
       <div style={valStyles.headRow}>
-        <Reveal as="h2" className="h-section" style={{ fontSize: 34, maxWidth: 520 }} x={-28}>
+        <h2 className="h-section" style={{ fontSize: 34, maxWidth: 520 }}>
           The right home in Armenia is closer than you think.
-        </Reveal>
-        <Reveal delay={0.1} style={valStyles.headRight} x={28}>
+        </h2>
+        <div style={valStyles.headRight}>
           <span style={valStyles.headIcon} aria-hidden>
             <KeyRound size={18} />
           </span>
           <p className="t-meta" style={{ margin: 0, maxWidth: 240 }}>
             Apartments, houses, villas and estates, to buy or to rent, on one map.
           </p>
-        </Reveal>
+        </div>
       </div>
 
       <div className="val-grid" style={valStyles.grid}>
-        <Reveal className="val-big" style={valStyles.bigImgWrap} x={-26}>
-          <PointerParallax strength={8} scale={1.06} style={{ position: "absolute", inset: 0 }}>
-            <Image src={sceneUrl("villa", 1000)} alt={SCENES.villa.alt} fill sizes="(max-width: 1023px) 100vw, 40vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={valStyles.bigImg} />
-          </PointerParallax>
+        <div className="val-big" style={valStyles.bigImgWrap}>
+          <Meet style={{ position: "absolute", inset: 0 }}>
+            <Image src={sceneUrl("villa", 1000)} alt={SCENES.villa.alt} fill sizes="(max-width: 1023px) 100vw, 40vw" placeholder={PLAIN} style={valStyles.bigImg} />
+          </Meet>
           <div style={valStyles.pill}>
             <span style={valStyles.pillIcon} aria-hidden>
               <MapPin size={15} />
             </span>
             Homes in {towns} towns and cities
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1} style={valStyles.smallCard}>
+        <div style={valStyles.smallCard}>
           <h3 style={valStyles.smallHead}>Big things can happen in small spaces.</h3>
           <p className="t-meta" style={{ margin: 0 }}>
             With thoughtful design and smart organization, you can maximize every inch — making room for creativity.
@@ -52,11 +51,11 @@ export async function ValueSection() {
           <Link href="/properties" className="btn btn-outline btn-pill" style={{ marginTop: 18, alignSelf: "flex-start" }}>
             Details
           </Link>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.2} style={valStyles.priceCard} x={26}>
+        <div style={valStyles.priceCard}>
           <div style={{ position: "relative", width: "100%", height: 150 }}>
-            <Image src={IMG("1760290015028-30961439b717", 700)} alt="Stone cottage with wooden shutters" fill sizes="(max-width: 1023px) 100vw, 25vw" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+            <Image src={IMG("1760290015028-30961439b717", 700)} alt="Stone cottage with wooden shutters" fill sizes="(max-width: 1023px) 100vw, 25vw" placeholder={PLAIN} style={{ objectFit: "cover" }} />
           </div>
           <div style={{ padding: "16px 18px 18px" }}>
             <span className="t-label" style={{ color: "var(--fg2)" }}>Homes to buy from</span>
@@ -66,7 +65,7 @@ export async function ValueSection() {
               <ArrowUpRight size={16} />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

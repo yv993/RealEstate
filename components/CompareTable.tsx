@@ -6,7 +6,7 @@ import { CSSProperties } from "react";
 import { X, Scale } from "lucide-react";
 import { useCompare } from "@/lib/compare";
 import { type Property } from "@/lib/data";
-import { BLUR_DATA_URL } from "@/lib/image";
+import { PLAIN } from "@/lib/image";
 import { Price } from "./Price";
 
 const ROWS: { label: string; val: (p: Property) => React.ReactNode }[] = [
@@ -69,7 +69,7 @@ export function CompareTable({ properties }: { properties: Property[] }) {
                     </button>
                     <Link href={`/properties/${p.id}`} style={{ textDecoration: "none", color: "inherit" }}>
                       <div style={s.imgWrap}>
-                        <Image src={p.img} alt={p.title} fill sizes="240px" placeholder="blur" blurDataURL={BLUR_DATA_URL} style={{ objectFit: "cover" }} />
+                        <Image src={p.img} alt={p.title} fill sizes="240px" placeholder={PLAIN} style={{ objectFit: "cover" }} />
                       </div>
                       <div style={{ fontWeight: 600, fontSize: 15, marginTop: 10 }}>{p.title}</div>
                     </Link>

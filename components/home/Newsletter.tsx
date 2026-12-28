@@ -4,7 +4,6 @@ import { useState, CSSProperties } from "react";
 import { Mail, ArrowRight, Check, Info, Loader2 } from "lucide-react";
 import { useToast } from "@/lib/toast";
 import { track } from "@/lib/track";
-import { Reveal } from "../motion/Reveal";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
@@ -40,7 +39,7 @@ export function Newsletter() {
 
   return (
     <section style={{ background: "var(--band)", padding: "64px 0" }}>
-      <Reveal as="div" className="wrap" style={card}>
+      <div className="wrap" style={card}>
         <div style={{ flex: 1, minWidth: 260 }}>
           <p className="eyebrow">Newsletter</p>
           <h2 className="h-section" style={{ fontSize: 30 }}>
@@ -104,7 +103,7 @@ export function Newsletter() {
             </form>
           )}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

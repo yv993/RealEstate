@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, CSSProperties } from "react";
 import Link from "next/link";
 import { Home, Search, Menu, X, Heart } from "lucide-react";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { ThemeToggle } from "./ThemeToggle";
 import { CurrencyToggle } from "./CurrencyToggle";
 import { useFavorites } from "@/lib/favorites";
@@ -19,7 +18,7 @@ const NAV = [
 export function Nav({ active }: { active?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const barRef = useRef<HTMLElement>(null);
+  const burger = useRef<HTMLButtonElement>(null);
   const { count, ready } = useFavorites();
 
   useEffect(() => {
@@ -29,27 +28,20 @@ export function Nav({ active }: { active?: string }) {
     return () => window.removeEventListener("scroll", h);
   }, []);
 
-  useEffect(() => {
-    const el = barRef.current;
-    if (!el || prefersReducedMotion()) return;
-    gsap.fromTo(
-      el,
-      { y: -90 },
-      { y: 0, duration: 0.9, ease: "power3.out", delay: 0.05 }
-    );
-  }, []);
-
   // Close the mobile menu on Escape.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burger.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
     <header
-      ref={barRef}
       style={{
         ...navStyles.bar,
         boxShadow: scrolled ? "var(--shadow-sm)" : "none",
@@ -91,6 +83,7 @@ export function Nav({ active }: { active?: string }) {
             Sign Up
           </Link>
           <button
+            ref={burger}
             className="evg-burger"
             style={navStyles.burger}
             onClick={() => setOpen(!open)}
@@ -101,27 +94,25 @@ export function Nav({ active }: { active?: string }) {
           </button>
         </div>
       </div>
-      {open && (
-        <div style={navStyles.mobileMenu}>
-          {NAV.map((n) => (
-            <Link
-              key={n.label}
-              href={n.href}
-              onClick={() => setOpen(false)}
-              style={{ ...navStyles.mLink, ...(active === n.label ? { color: "var(--accent)" } : {}) }}
-            >
-              {n.label}
-            </Link>
-          ))}
-          <Link href="/signup" className="btn btn-primary" style={{ justifyContent: "center", marginTop: 8 }}>
-            Sign Up
+      <div className="pop nav-menu" data-open={open} inert={!open} style={navStyles.mobileMenu}>
+        {NAV.map((n) => (
+          <Link
+            key={n.label}
+            href={n.href}
+            onClick={() => setOpen(false)}
+            style={{ ...navStyles.mLink, ...(active === n.label ? { color: "var(--accent)" } : {}) }}
+          >
+            {n.label}
           </Link>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--border)" }}>
-            <span className="t-meta">Currency</span>
-            <CurrencyToggle />
-          </div>
+        ))}
+        <Link href="/signup" className="btn btn-primary" style={{ justifyContent: "center", marginTop: 8 }}>
+          Sign Up
+        </Link>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--border)" }}>
+          <span className="t-meta">Currency</span>
+          <CurrencyToggle />
         </div>
-      )}
+      </div>
     </header>
   );
 }

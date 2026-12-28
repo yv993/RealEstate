@@ -3,11 +3,10 @@ import { Manrope, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import { ScrollProvider } from "@/components/motion/ScrollProvider";
-import { CursorLoader } from "@/components/motion/CursorLoader";
 import { CompareBar } from "@/components/CompareBar";
 import { FloatingContact } from "@/components/FloatingContact";
 import { CookieConsent } from "@/components/CookieConsent";
+import { HomeFlight } from "@/components/move/HomeFlight";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { FavoritesProvider } from "@/lib/favorites";
 import { CompareProvider } from "@/lib/compare";
@@ -65,15 +64,15 @@ export default function RootLayout({
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <CookieConsent />
+        <HomeFlight />
         <ScrollProgress />
         <FavoritesProvider>
           <CompareProvider>
             <CurrencyProvider>
               <ToastProvider>
-                <ScrollProvider>{children}</ScrollProvider>
+                {children}
                 <CompareBar />
                 <FloatingContact />
-                <CursorLoader />
               </ToastProvider>
             </CurrencyProvider>
           </CompareProvider>

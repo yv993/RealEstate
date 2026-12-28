@@ -1,19 +1,15 @@
 import { CSSProperties } from "react";
 import Link from "next/link";
 import { Navigation } from "lucide-react";
-import { Reveal } from "../motion/Reveal";
-import { PointerParallax } from "../motion/PointerParallax";
 
 export function MapBand() {
   return (
     <section style={mapStyles.band}>
       <div className="wrap map-grid" style={mapStyles.grid}>
-        <Reveal style={mapStyles.mapWrap} x={-30}>
-          <PointerParallax strength={6} scale={1.05}>
-            <MapGraphic />
-          </PointerParallax>
-        </Reveal>
-        <Reveal delay={0.1} style={mapStyles.textCol} x={30}>
+        <div style={mapStyles.mapWrap}>
+          <MapGraphic />
+        </div>
+        <div style={mapStyles.textCol}>
           <p className="eyebrow">Where to look</p>
           <h2 className="h-section" style={{ fontSize: 32 }}>
             Find Value Across Every Region of Armenia
@@ -31,13 +27,13 @@ export function MapBand() {
               Browse by neighbourhood
             </Link>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
 }
 
-// Animated SVG "map" with drawn routes + pulsing pin
+// SVG "map" with a route and a pin. It is read, so it stands still.
 function MapGraphic() {
   return (
     <svg viewBox="0 0 520 340" style={{ width: "100%", display: "block" }} role="img" aria-label="Map">
@@ -63,11 +59,9 @@ function MapGraphic() {
         stroke="var(--accent)"
         strokeWidth="3"
         strokeLinecap="round"
-        strokeDasharray="240"
-        style={{ animation: "drift 2.6s var(--ease) forwards" }}
       />
       <g transform="translate(300,150)">
-        <circle r="10" fill="var(--accent)" opacity="0.25" style={{ transformOrigin: "center", animation: "pulse-ring 2.4s ease-out infinite" }} />
+        <circle r="10" fill="var(--accent)" opacity="0.25" />
         <circle r="6" fill="var(--accent)" />
         <circle r="2.4" fill="#fff" />
       </g>

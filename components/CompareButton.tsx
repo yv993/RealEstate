@@ -45,7 +45,6 @@ const style: CSSProperties = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backdropFilter: "blur(4px)",
   zIndex: 2,
 };
 
