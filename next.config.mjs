@@ -35,6 +35,9 @@ const nextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
+    // Photos come in ready sizes from where they are kept, not from Vercel's conversion (see the file).
+    loader: "custom",
+    loaderFile: "./lib/photoLoader.ts",
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "cdn.simpleicons.org" },

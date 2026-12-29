@@ -4,6 +4,8 @@ import { useActionState, useEffect, useState, CSSProperties } from "react";
 import Image from "next/image";
 import { Plus, Pencil, Trash2, Upload, Loader2, X } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { UPLOAD_WIDTHS } from "@/lib/photoAt";
+import { shrinkPhoto } from "@/lib/shrinkPhoto";
 import { saveListing, deleteListing, type ActionState } from "@/app/(admin)/admin/(protected)/listings/actions";
 
 type Row = {
@@ -79,10 +81,18 @@ export function ListingsManager() {
     setUploading(true);
     setError("");
     try {
-      const path = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
-      const { error: upErr } = await supabase.storage.from("property-images").upload(path, file);
+      // Two light sizes instead of the camera's own file: photoAt() picks between them.
+      const sizes = await shrinkPhoto(file);
+      const bucket = supabase.storage.from("property-images");
+      const name = `${Date.now()}-${file.name.replace(/\.[^.]*$/, "").replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+      const path = `${name}-${UPLOAD_WIDTHS.large}.jpg`;
+      const saved = await Promise.all([
+        bucket.upload(path, sizes.large.file, { contentType: "image/jpeg" }),
+        bucket.upload(`${name}-${UPLOAD_WIDTHS.small}.jpg`, sizes.small.file, { contentType: "image/jpeg" }),
+      ]);
+      const upErr = saved.find((s) => s.error)?.error;
       if (upErr) throw upErr;
-      const { data } = supabase.storage.from("property-images").getPublicUrl(path);
+      const { data } = bucket.getPublicUrl(path);
       set("img", data.publicUrl);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Image upload failed");

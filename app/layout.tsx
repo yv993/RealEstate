@@ -59,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

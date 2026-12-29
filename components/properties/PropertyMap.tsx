@@ -7,6 +7,7 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { type Property } from "@/lib/data";
 import { useCurrency } from "@/lib/currency";
+import { photoAt } from "@/lib/photoAt";
 
 // Bronze/green brand pin as an inline SVG divIcon (avoids Leaflet's image-asset issues).
 function pin(active: boolean) {
@@ -84,7 +85,7 @@ export function PropertyMap({ properties, height = 560, single = false, zoom }: 
             <Popup>
               <Link href={`/properties/${p.id}`} style={{ textDecoration: "none", color: "inherit", display: "block", width: 180 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.img} alt={p.title} style={{ width: "100%", height: 96, objectFit: "cover", borderRadius: 8, display: "block", marginBottom: 8 }} />
+                <img src={photoAt(p.img, 384)} alt={p.title} style={{ width: "100%", height: 96, objectFit: "cover", borderRadius: 8, display: "block", marginBottom: 8 }} />
                 <div style={{ fontWeight: 700, fontSize: 14, color: "#1A1A1A" }}>{p.title}</div>
                 <div style={{ fontSize: 12.5, color: "#6B6B6B" }}>{p.location}</div>
                 <div style={{ fontWeight: 700, fontSize: 14, color: "#94733F", marginTop: 4 }}>
